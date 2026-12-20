@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rachnamudra — Interior Design</title>
+<meta name="claude:search" content="A scroll-driven interior design website for Rachnamudra Architectural Design and Build. Scrolling walks the visitor through a 3D concrete-and-wood residence room by room, from the living space and dining room to the kitchen, suites, bath and a final glass-walled view, with large thin titles over each room. Below are services, a room gallery, the studio introduction and a contact form that opens WhatsApp. Similar to cinematic architecture studio portfolio sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1d1917,#efe9e3);--soft:light-dark(#6b625c,#b3a9a1);--line:light-dark(#e7e0d8,#2d2724);--rust:#9b3412;--maroon:#7a1d12;--gold:#f2b705;--char:#1b1715}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2{font-weight:300;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 405 383"><path d="M0 0h145v55H57v328H0zM232 0h173v383h-57V55H232zM115 103h55v120h63V103h57v175H115zM115 331h175v52H115z"/></symbol></svg>
+
+<style>
+#hd{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:18px clamp(16px,3vw,36px);color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+#hd.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+#hd .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+#hd .logo svg{width:22px;height:21px;fill:currentColor}
+#hd.solid .logo svg{fill:var(--rust)}
+#hd nav{display:flex;gap:clamp(18px,3.4vw,52px)}
+#hd nav a{text-decoration:none;opacity:.9}#hd nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+#hd .rt{display:flex;justify-content:end;align-items:center;gap:16px;text-align:right;line-height:1.35}
+#mbtn{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+#mbtn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#mbtn i{display:grid;grid-template-columns:repeat(2,6px);gap:4px}#mbtn i b{width:6px;height:6px;border:1.5px solid currentColor;border-radius:50%}
+@media(max-width:860px){#hd{grid-template-columns:1fr auto}#hd nav,#hd .rt span{display:none}}
+#menu{position:fixed;inset:0;z-index:30;background:var(--maroon);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,8vw,120px);gap:10px;opacity:0;pointer-events:none;transition:opacity .35s}
+#menu.on{opacity:1;pointer-events:auto}
+#menu a{font-size:clamp(40px,8vw,96px);font-weight:200;text-transform:uppercase;text-decoration:none;line-height:1.05;letter-spacing:-.02em}
+#menu a:hover{color:var(--gold)}
+#menu button{position:absolute;top:18px;right:clamp(16px,3vw,36px);width:44px;height:44px;border:1px solid #fff6;border-radius:50%;background:none;color:#fff;font-size:22px;cursor:pointer}
+#menu .mono{margin-top:28px;opacity:.75;line-height:2}
+</style>
+<header id="hd">
+  <a class="logo mono" href="#top"><svg><use href="#mark"/></svg>Rachnamudra</a>
+  <nav class="mono"><a href="#projects">Projects</a><a href="#studio">Studio</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <div class="rt mono"><span>Architectural<br>Design &amp; Build</span><button id="mbtn" aria-label="Open menu"><i><b></b><b></b><b></b><b></b></i></button></div>
+</header>
+<div id="menu" role="dialog" aria-label="Menu">
+  <button id="mclose" aria-label="Close menu">×</button>
+  <a href="#top">The walk</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#studio">Studio</a><a href="#contact">Contact</a>
+  <p class="mono">96238 16826 · 91194 21762<br>rachnamudradesigns@gmail.com</p>
+</div>
+
+<style>
+#walk{position:relative;height:calc(100vh + 7 * 110vh)}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#6f9fb4,#f2d2a6 60%,#8b8277)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0007,#0000 22%,#0000 70%,#0005),linear-gradient(90deg,#0006,#0000 45%,#0000 55%,#0006)}
+.rm{position:absolute;z-index:2;color:#fff;max-width:min(88vw,760px);opacity:0;will-change:opacity,transform;text-shadow:0 2px 30px #0005}
+.rm h2,.rm h1{font-size:clamp(46px,8.4vw,128px);margin:.18em 0 .28em}
+.rm .mono{font-size:clamp(11px,1vw,13px)}
+.L{left:clamp(16px,5vw,72px);top:22%}
+.R{right:clamp(16px,5vw,72px);top:26%;text-align:right}
+.RB{right:clamp(16px,5vw,72px);bottom:16%;text-align:right}
+.Cn{left:50%;top:50%;text-align:center;translate:-50% -50%}
+.rm h1{font-size:clamp(44px,9vw,150px);letter-spacing:-.01em;white-space:nowrap}
+.Cn{max-width:94vw}
+#cue{position:absolute;z-index:2;left:50%;bottom:28px;translate:-50% 0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .4s}
+#cue i{width:1px;height:42px;background:linear-gradient(#fff,#fff0);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#idx{position:absolute;z-index:2;right:clamp(14px,2vw,28px);top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:12px}
+#idx b{width:18px;height:1px;background:#fff6;transition:width .3s,background .3s}#idx b.on{width:34px;background:var(--gold)}
+@media(max-width:600px){#idx{display:none}.R,.RB{text-align:left;left:16px;right:auto}}
+#load{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#f4efe8;color:var(--rust);transition:opacity .8s}
+#load div{display:grid;justify-items:center;gap:18px}#load svg{width:64px;height:61px;fill:currentColor;animation:pulse 1.6s infinite}
+#load p{color:#5d544e;margin:0}
+@keyframes pulse{50%{opacity:.35}}
+</style>
+<section id="walk">
+ <div id="stage">
+  <canvas id="gl" aria-label="3D walkthrough of a residence"></canvas>
+  <div class="rm Cn" data-i="0"><p class="mono">Rachnamudra — Interior design</p><h1>Rachnamudra</h1><p class="mono">A home, unfolding in one continuous walk</p></div>
+  <div class="rm L" data-i="1"><p class="mono">01 / Living</p><h2>The living<br>space</h2><p class="mono">Light, volume and a place to gather.</p></div>
+  <div class="rm R" data-i="2"><p class="mono">02 / Dining</p><h2>The dining<br>room</h2><p class="mono">One long table, made for long evenings.</p></div>
+  <div class="rm L" data-i="3"><p class="mono">03 / Kitchen</p><h2>The kitchen</h2><p class="mono">Built in, quiet, made to be used.</p></div>
+  <div class="rm R" data-i="4"><p class="mono">04 / Suite</p><h2>Primary<br>suite</h2><p class="mono">Warm wood against cool concrete.</p></div>
+  <div class="rm L" data-i="5"><p class="mono">05 / Garden</p><h2>The garden<br>room</h2><p class="mono">Where the interior meets the green.</p></div>
+  <div class="rm RB" data-i="6"><p class="mono">06 / Bath</p><h2>The bath</h2><p class="mono">Stone, water and soft light.</p></div>
+  <div class="rm Cn" data-i="7"><p class="mono">07 / View</p><h2>The grand<br>view</h2><p class="mono">Your space. Our expertise. Seamlessly delivered.</p></div>
+  <div id="cue" class="mono">Scroll to walk through<i></i></div>
+  <div id="idx"></div>
+  <div id="load"><div><svg><use href="#mark"/></svg><p class="mono">Building the residence…</p></div></div>
+ </div>
+</section>
+
+<style>
+#services{padding:clamp(72px,11vw,150px) 0}
+#services .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(48px,7vw,90px)}
+#services h2{font-size:clamp(38px,5.6vw,80px)}
+#services .top p{color:var(--soft);font-size:17px;max-width:46ch;margin:0}
+.k{color:var(--rust);margin:0 0 22px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.g4 article{border-top:2px solid var(--gold);padding-top:26px}
+.g4 svg{width:64px;height:64px;stroke:var(--rust);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:22px}
+.g4 h3{font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:22px;margin:0 0 10px}
+.g4 p{margin:0;color:var(--soft)}
+@media(max-width:900px){#services .top{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.g4{grid-template-columns:1fr}}
+</style>
+<section id="services">
+ <div class="wrap">
+  <div class="top">
+   <div><p class="mono k">Services</p><h2>Your space.<br>Our expertise.<br>Seamlessly delivered.</h2></div>
+   <p>From the first sketch to the last fitting, one studio carries the whole job: the building, the rooms inside it, the paperwork and the work on site.</p>
+  </div>
+  <div class="g4">
+   <article><svg viewBox="0 0 64 64"><path d="M6 56h52M12 56V30l20-16 20 16v26M24 56V40h16v16M32 14V6M18 34h8v6h-8zM38 34h8v6h-8z"/></svg><h3>Architecture</h3><p>Homes and buildings designed from the site up: layouts, elevations and structure drawn together.</p></article>
+   <article><svg viewBox="0 0 64 64"><path d="M8 44h40v8H8zM12 52v4M44 52v4M8 44v-8a4 4 0 0 1 8 0v8M40 44v-8a4 4 0 0 1 8 0v8M16 40h24M54 56V22M54 22c-6 0-8 4-8 8h16c0-4-2-8-8-8z"/></svg><h3>Interiors</h3><p>Furniture, lighting, materials and joinery chosen as one, room by room.</p></article>
+   <article><svg viewBox="0 0 64 64"><path d="M8 8h48v48H8zM8 30h20M28 8v14M28 30v26M28 40h28M42 40v16M36 8v12h20"/></svg><h3>Planning</h3><p>Space planning, working drawings and approvals settled before work begins.</p></article>
+   <article><svg viewBox="0 0 64 64"><path d="M10 56h44M18 56V14h4v42M22 14h30M48 14v10M46 24h4v6h-4zM22 22l8-8M22 30l16-16M14 56V44h8"/></svg><h3>Execution</h3><p>Our own team on site, building what was drawn. Design and build under one name.</p></article>
+  </div>
+ </div>
+</section>
+
+<style>
+#projects{background:var(--char);color:#f3ede6;padding:clamp(72px,10vw,130px) 0}
+#projects .hd2{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+#projects h2{font-size:clamp(38px,5.6vw,80px)}
+#projects .k{color:var(--gold)}
+#projects .note{color:#a89e95;font-size:13px;margin:14px 0 0}
+.ctl{display:flex;gap:10px}
+.ctl button{width:48px;height:48px;border-radius:50%;border:1px solid #fff4;background:none;color:#fff;font-size:20px;cursor:pointer}
+.ctl button:hover{border-color:var(--gold);color:var(--gold)}
+#gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(16px,4vw,40px) 12px;scrollbar-width:thin;max-width:1320px;margin:0 auto}
+#gal figure{flex:0 0 min(78vw,520px);scroll-snap-align:start;margin:0;cursor:pointer}
+#gal .ph{aspect-ratio:16/10;background:#2a2421;overflow:hidden}
+#gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+#gal figure:hover img{transform:scale(1.04)}
+#gal figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #fff2;margin-top:14px}
+#gal figcaption b{font-weight:300;font-size:22px;text-transform:uppercase}
+</style>
+<section id="projects">
+ <div class="wrap hd2">
+  <div><p class="mono k">Projects</p><h2>Inside the<br>residence</h2><p class="note">Concept rooms rendered live from the walkthrough above. Replace with project photography.</p></div>
+  <div class="ctl"><button id="pv" aria-label="Previous room">←</button><button id="nx" aria-label="Next room">→</button></div>
+ </div>
+ <div id="gal"></div>
+</section>
+
+<style>
+#studio{padding:clamp(72px,11vw,150px) 0}
+#studio .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.markbox{background:light-dark(#f6f1eb,#1e1917);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.markbox svg{width:52%;height:auto;fill:var(--rust)}
+.markbox span{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--soft)}
+#studio h2{font-size:clamp(38px,5.4vw,76px);margin-bottom:28px}
+#studio h2 em{font-style:normal;color:var(--rust)}
+#studio p.lead{font-size:18px;max-width:56ch;margin:0 0 34px;color:var(--soft)}
+.who{border-top:2px solid var(--gold);padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.who b{display:block;font-weight:500;font-size:20px;color:var(--rust);text-transform:uppercase;letter-spacing:.01em}
+.who a{text-decoration:none;align-self:end}.who a:hover{color:var(--rust)}
+@media(max-width:860px){#studio .wrap{grid-template-columns:1fr}.markbox{max-width:420px}}
+</style>
+<section id="studio">
+ <div class="wrap">
+  <div class="markbox"><svg><use href="#mark"/></svg><span class="mono">Architectural · Design &amp; Build</span></div>
+  <div>
+   <p class="mono k">Studio</p>
+   <h2>A new name.<br><em>A new chapter.</em></h2>
+   <p class="lead">Rachnamudra Architectural Design &amp; Build brings architecture, interiors, planning and site execution into one studio. The same team draws, engineers and builds each project, so the space you approve on paper is the space you walk into.</p>
+   <div class="who">
+    <div><b>Er. Rushikesh Pandurang Shitole</b><span class="mono">M.Tech Structure (pursuing) · B.E. Civil</span></div>
+    <a class="mono" href="https://www.instagram.com/rachnamudra_designs/">@rachnamudra_designs ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#contact{background:var(--maroon);color:#fff;padding:clamp(72px,10vw,130px) 0}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px)}
+#contact h2{font-size:clamp(40px,6vw,88px);margin-bottom:36px}
+#contact .k{color:var(--gold)}
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.cl li{display:grid;gap:4px;border-top:1px solid #fff3;padding-top:14px}
+.cl .mono{opacity:.7}.cl a{font-size:20px;text-decoration:none}.cl a:hover{color:var(--gold)}
+form{display:grid;gap:16px;align-content:start}
+label{display:grid;gap:8px}
+input,select,textarea{font:16px Inter,sans-serif;color:#fff;background:#ffffff12;border:1px solid #fff3;padding:14px;border-radius:0;width:100%}
+select option{color:#1d1917}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:transparent}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#wa{display:inline-flex;justify-content:center;align-items:center;min-height:52px;background:var(--gold);color:#1d1917;text-decoration:none;font-weight:500}
+#wa:hover{background:#fff}
+form small{opacity:.7}
+@media(max-width:860px){#contact .wrap,.two{grid-template-columns:1fr}}
+</style>
+<section id="contact">
+ <div class="wrap">
+  <div>
+   <p class="mono k">Contact</p>
+   <h2>Let’s design<br>your space</h2>
+   <ul class="cl">
+    <li><span class="mono">Call</span><a href="tel:+919623816826">+91 96238 16826</a><a href="tel:+919119421762">+91 91194 21762</a></li>
+    <li><span class="mono">Email</span><a href="mailto:rachnamudradesigns@gmail.com">rachnamudradesigns@gmail.com</a></li>
+    <li><span class="mono">Instagram</span><a href="https://www.instagram.com/rachnamudra_designs/">rachnamudra_designs</a></li>
+   </ul>
+  </div>
+  <form id="f">
+   <div class="two">
+    <label><span class="mono">Name</span><input id="fn" autocomplete="name"></label>
+    <label><span class="mono">Phone</span><input id="fp" type="tel" autocomplete="tel"></label>
+   </div>
+   <label><span class="mono">I need help with</span><select id="fs"><option>Interiors</option><option>Architecture</option><option>Planning</option><option>Execution</option><option>Complete design &amp; build</option></select></label>
+   <label><span class="mono">About the project</span><textarea id="fm" placeholder="Site location, size, what you have in mind…"></textarea></label>
+   <a id="wa" class="mono" href="https://wa.me/919623816826" target="_blank" rel="noopener">Send on WhatsApp</a>
+   <small>Opens WhatsApp with your message ready to send.</small>
+  </form>
+ </div>
+</section>
+
+<style>
+footer{padding:44px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .b{display:flex;align-items:center;gap:14px}footer svg{width:34px;height:32px;fill:var(--rust)}
+footer .b strong{display:block;color:var(--rust);font-weight:500;letter-spacing:.08em}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a{text-decoration:none;color:var(--soft)}footer nav a:hover{color:var(--rust)}
+footer p{color:var(--soft);margin:0}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="b"><svg><use href="#mark"/></svg><div><strong>RACHNAMUDRA</strong><span class="mono" style="color:var(--soft)">Architectural · Design &amp; Build</span></div></div>
+  <nav class="mono"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+  <p class="mono">© 2026 Rachnamudra</p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ---------- page UI ---------- */
+const $=id=>document.getElementById(id);
+const hd=$('hd'),walk=$('walk'),menu=$('menu');
+$('mbtn').onclick=()=>menu.classList.add('on');
+$('mclose').onclick=()=>menu.classList.remove('on');
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('on')));
+document.querySelector('#hd .logo').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+menu.querySelector('a[href="#top"]').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('on')});
+
+const wa=$('wa');
+function waLink(){const t=`Hello Rachnamudra, I'm ${$('fn').value||'—'}${$('fp').value?' ('+$('fp').value+')':''}.\nI need help with: ${$('fs').value}.\n${$('fm').value}`;wa.href='https://wa.me/919623816826?text='+encodeURIComponent(t)}
+$('f').addEventListener('input',waLink);$('f').addEventListener('submit',e=>e.preventDefault());waLink();
+
+const rooms=[...document.querySelectorAll('.rm')];
+const idx=$('idx');idx.innerHTML=rooms.map(()=>'<b></b>').join('');const ticks=[...idx.children];
+const titles=['Entry','The living space','The dining room','The kitchen','Primary suite','The garden room','The bath','The grand view'];
+const N=8;
+const wTot=()=>walk.offsetHeight-innerHeight;
+function goRoom(i){scrollTo({top:walk.offsetTop+wTot()*i/(N-1),behavior:'smooth'})}
+ticks.forEach((t,i)=>{t.style.cursor='pointer';t.onclick=()=>goRoom(i)});
+
+let fT=0,fC=0;
+function readScroll(){const r=walk.getBoundingClientRect();fT=Math.min(Math.max(-r.top/wTot(),0),1)*(N-1);hd.classList.toggle('solid',r.bottom<70)}
+addEventListener('scroll',readScroll,{passive:true});readScroll();
+
+function overlay(f){
+  rooms.forEach((el,i)=>{const d=f-i,o=Math.max(0,1-Math.abs(d)*2.1);el.style.opacity=o;el.style.transform=`translateY(${-d*60}px)`;el.style.visibility=o>0?'visible':'hidden'});
+  const n=Math.round(f);ticks.forEach((t,i)=>t.classList.toggle('on',i===n));
+  $('cue').style.opacity=f<.25?1:0;
+}
+
+/* gallery controls */
+const gal=$('gal');
+const step=d=>{const c=gal.querySelector('figure');gal.scrollBy({left:d*(c?c.offsetWidth+18:400),behavior:'smooth'})};
+$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+function fallback(){$('load').style.opacity=0;setTimeout(()=>$('load').remove(),800);
+  gal.innerHTML=titles.slice(1).map((t,i)=>`<figure><div class="ph"></div><figcaption><b>${t}</b><span class="mono">0${i+1}</span></figcaption></figure>`).join('');
+  (function loop(){fC+=(fT-fC)*.12;overlay(fC);requestAnimationFrame(loop)})();}
+
+if(!window.THREE){fallback()}else{try{build()}catch(err){console.error(err);fallback()}}
+
+function build(){
+const T=THREE,cv=$('gl');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+const DPR=Math.min(devicePixelRatio||1,1.5);R.setPixelRatio(DPR);
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.86;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene();S.fog=new T.Fog(0xe9d5b9,140,950);
+const cam=new T.PerspectiveCamera(58,1,.05,1400);
+const H=3.4,PI=Math.PI,rnd=Math.random;
+
+/* sky */
+const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,
+ uniforms:{top:{value:new T.Color(0x6e9db3)},mid:{value:new T.Color(0xcad6cf)},hor:{value:new T.Color(0xf3d3a8)}},
+ vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 top,mid,hor;varying vec3 vP;void main(){float h=max(vP.y,0.);vec3 c=mix(hor,mid,smoothstep(0.,.16,h));c=mix(c,top,smoothstep(.16,.75,h));gl_FragColor=vec4(c,1.);}'});
+const sky=new T.Mesh(new T.SphereGeometry(1000,32,16),skyMat);S.add(sky);
+
+
+/* canvas textures */
+function tex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');f(x,w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();return t}
+function noise(x,w,h,a){const d=x.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){const n=(rnd()-.5)*a;p[i]+=n;p[i+1]+=n;p[i+2]+=n}x.putImageData(d,0,0)}
+function blot(x,w,h,n,col,r0,r1){for(let i=0;i<n;i++){const X=rnd()*w,Y=rnd()*h,r=r0+rnd()*(r1-r0);for(const dx of[-w,0,w])for(const dy of[-h,0,h]){const g=x.createRadialGradient(X+dx,Y+dy,0,X+dx,Y+dy,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(X+dx-r,Y+dy-r,2*r,2*r)}}}
+const concT=tex(512,512,(x,w,h)=>{x.fillStyle='#b6b0a8';x.fillRect(0,0,w,h);blot(x,w,h,40,'rgba(70,62,55,.10)',20,90);blot(x,w,h,30,'rgba(255,255,255,.09)',20,80);noise(x,w,h,24);
+ x.fillStyle='rgba(80,74,68,.4)';for(const p of[0,256]){x.fillRect(p,0,1.5,h);x.fillRect(0,p,w,1.5)}
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){const X=64+i*128,Y=64+j*128;x.fillStyle='rgba(40,36,33,.75)';x.beginPath();x.arc(X,Y,3.6,0,7);x.fill();x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(X+1,Y+1.4,4.6,0,3);x.fill()}});
+const floorT=tex(512,512,(x,w,h)=>{x.fillStyle='#cdc7be';x.fillRect(0,0,w,h);blot(x,w,h,30,'rgba(90,80,70,.08)',40,140);noise(x,w,h,10);x.fillStyle='rgba(90,80,70,.18)';x.fillRect(0,0,w,1);x.fillRect(0,0,1,h)});
+const woodT=tex(512,512,(x,w,h)=>{x.fillStyle='#a9743f';x.fillRect(0,0,w,h);for(let i=0;i<170;i++){const y=rnd()*h;x.strokeStyle=`rgba(${rnd()<.5?'85,48,20':'200,150,95'},${.08+rnd()*.18})`;x.lineWidth=.6+rnd()*2.2;x.beginPath();x.moveTo(0,y);for(let X=0;X<=w;X+=32)x.lineTo(X,y+Math.sin(X*.02+i)*2.5);x.stroke()}
+ x.fillStyle='rgba(60,35,15,.45)';for(let y=0;y<h;y+=64)x.fillRect(0,y,w,1.5);noise(x,w,h,14)});
+const rugT=tex(256,256,(x,w,h)=>{x.fillStyle='#8f867a';x.fillRect(0,0,w,h);noise(x,w,h,34)});
+const rug2T=tex(256,256,(x,w,h)=>{x.fillStyle='#bdb3a4';x.fillRect(0,0,w,h);noise(x,w,h,26)});
+const grassT=tex(256,256,(x,w,h)=>{x.fillStyle='#71844a';x.fillRect(0,0,w,h);blot(x,w,h,26,'rgba(160,170,90,.25)',10,40);noise(x,w,h,46)});
+const artT=tex(256,320,(x,w,h)=>{x.fillStyle='#e8e0d3';x.fillRect(0,0,w,h);x.fillStyle='#2a2522';x.beginPath();x.ellipse(110,170,70,96,.3,0,7);x.fill();x.fillStyle='#9b3412';x.beginPath();x.arc(170,110,34,0,7);x.fill();x.strokeStyle='#2a2522';x.lineWidth=5;x.beginPath();x.moveTo(30,270);x.bezierCurveTo(90,230,160,300,230,250);x.stroke();noise(x,w,h,10)});
+const art2T=tex(320,200,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#d9d2c4');g.addColorStop(.55,'#a9a193');g.addColorStop(1,'#59524a');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#3b3631';x.beginPath();x.moveTo(0,140);x.lineTo(80,95);x.lineTo(150,125);x.lineTo(230,80);x.lineTo(320,120);x.lineTo(320,200);x.lineTo(0,200);x.fill();noise(x,w,h,12)});
+const rep=(t,a,b)=>{const c=t.clone();c.needsUpdate=true;c.repeat.set(a,b);return c};
+
+/* materials */
+const M=o=>new T.MeshStandardMaterial(Object.assign({envMapIntensity:.4,roughness:.85},o));
+const conc=(w,h)=>M({map:rep(concT,w/2.4,h/2.4),roughness:.93});
+const oak=M({map:rep(woodT,1,1),color:0xd9c3a6,roughness:.6}),walnut=M({map:rep(woodT,1,1),color:0x8a6a52,roughness:.55});
+const linen=M({color:0xd9d0c3,roughness:1}),white=M({color:0xefebe4,roughness:1}),sheet=M({color:0xf5f2ec,roughness:1}),taupe=M({color:0xb7aa98,roughness:1});
+const tan=M({color:0x9a5f34,roughness:.5}),black=M({color:0x1d1c1b,roughness:.35,metalness:.7}),char=M({color:0x2e2b29,roughness:.7});
+const stone=M({color:0xdcd6cc,roughness:.32,envMapIntensity:.7}),dstone=M({color:0x3b3734,roughness:.3,envMapIntensity:.7});
+const ceramic=M({color:0xf2f0eb,roughness:.12,envMapIntensity:.9}),potM=M({color:0x8e8479,roughness:.95}),terra=M({color:0xa46a48,roughness:.9});
+const glow=new T.MeshBasicMaterial({color:0xfff0d6}),amber=M({color:0x4a2e10,emissive:0xffa245,emissiveIntensity:1.7,roughness:.2});
+const lampG=M({color:0xf5e8d2,emissive:0xffdca6,emissiveIntensity:1.3});
+const mirror=M({color:0xb9c2c3,metalness:.2,roughness:.08,emissive:0x262a2b});
+const glass=new T.MeshStandardMaterial({color:0xe2ece9,transparent:true,opacity:.1,roughness:.05,metalness:0,envMapIntensity:1.2,depthWrite:false,side:T.DoubleSide});
+const leaves=[0x58723a,0x6a8644,0x7d9152,0x4e6934,0x8a9a62].map(c=>M({color:c,roughness:.9,flatShading:true}));
+const bark=M({color:0x5b4a3c,roughness:1});
+
+/* helpers */
+function B(w,h,d,m,x,y,z,p=S,sh=true){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=sh;p.add(o);return o}
+function C(rt,rb,h,m,x,y,z,p=S,seg=24){const o=new T.Mesh(new T.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+function Sp(r,m,x,y,z,p=S,sx=1,sy=1,sz=1){const o=new T.Mesh(new T.SphereGeometry(r,20,14),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+function Ico(r,m,x,y,z,p=S){const o=new T.Mesh(new T.IcosahedronGeometry(r,1),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+function G(x,z,ry=0){const g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;S.add(g);return g}
+function plane(w,h,m,x,y,z,ry){const o=new T.Mesh(new T.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.y=ry;o.receiveShadow=true;S.add(o);return o}
+
+/* ---------- house shell ---------- */
+const glz=[-1,1,-1,1,-1,1,-1,0];
+function glassWall(s,zc){for(let k=0;k<=5;k++)B(.07,H,.09,black,s*5,H/2,zc+6-k*2.4);B(.1,.08,12,black,s*5,H-.04,zc);B(.12,.05,12,black,s*5,.025,zc);
+ const gp=plane(12,H,glass,s*5,H/2,zc,PI/2);gp.receiveShadow=false}
+function partition(z){B(3.7,H,.3,conc(3.7,H),-3.45,H/2,z);B(3.7,H,.3,conc(3.7,H),3.45,H/2,z);B(3.2,H-2.6,.3,conc(3.2,H-2.6),0,2.6+(H-2.6)/2,z)}
+for(let i=0;i<N;i++){const z0=-12*i,zc=z0-6,g=glz[i];
+ for(const s of[-1,1]){if(g===s||g===0)glassWall(s,zc);else B(.3,H,12,conc(12,H),s*5.15,H/2,zc)}
+ if(i<N-1)partition(z0-12);
+ B(.09,.02,8.6,glow,-2.6,H-.012,zc,S,false);B(.09,.02,8.6,glow,2.6,H-.012,zc,S,false);
+}
+B(10.6,H,.3,conc(10.6,H),0,H/2,.15);
+for(let k=0;k<=5;k++)B(.07,H,.09,black,-5+k*2,H/2,-96);B(10,.08,.1,black,0,H-.04,-96);
+plane(10,H,glass,0,H/2,-96,0);
+B(10.6,.2,96.3,M({map:rep(floorT,10.6/4,96/4),color:0xb3aca2,roughness:.32}),0,-.1,-48);
+B(11.6,.32,97,conc(11.6,97),0,H+.16,-48);
+const woodFloor=M({map:rep(woodT,5,6),color:0x8f8478,roughness:.5});
+B(9.9,.012,11.7,woodFloor,0,.006,-54,S,false).receiveShadow=true;
+B(9.9,.012,11.7,woodFloor,0,.006,-66,S,false).receiveShadow=true;
+
+/* ---------- outside ---------- */
+const gr=new T.Mesh(new T.PlaneGeometry(1400,700),M({map:rep(grassT,280,140),color:0x9aa07a}));gr.rotation.x=-PI/2;gr.position.set(0,-.3,244);gr.receiveShadow=true;S.add(gr);
+for(const s of[-1,1]){B(9.7,.1,96,M({map:rep(grassT,4,40)}),s*10.15,-.05,-48);B(.4,2.9,98,conc(98,2.9),s*15.2,1.45,-49)}
+B(10.6,.2,10,M({color:0xcfc6b8,roughness:.6}),0,-.1,-101);
+B(31,.2,.4,conc(31,.2),0,.1,-106);
+const water=new T.Mesh(new T.PlaneGeometry(1600,900),M({color:0x6c8f99,roughness:.25}));water.rotation.x=-PI/2;water.position.set(0,-4,-556);S.add(water);
+const mtn=[0x6f818b,0x7b8b92,0x667780],hill=M({color:0x6b7a58,roughness:1,flatShading:true});
+for(let i=0;i<14;i++){const c=new T.Mesh(new T.ConeGeometry(60+rnd()*70,50+rnd()*90,7),M({color:mtn[i%3],roughness:1,flatShading:true}));c.position.set(-420+i*65+rnd()*30,-4+20,-330-rnd()*120);c.position.y=c.geometry.parameters.height/2-6;c.rotation.y=rnd()*6;S.add(c)}
+for(let i=0;i<8;i++){const c=new T.Mesh(new T.ConeGeometry(30+rnd()*30,14+rnd()*14,8),hill);c.position.set(-250+i*70,0,-170-rnd()*40);c.position.y=c.geometry.parameters.height/2-5;S.add(c)}
+for(const s of[-1,1])for(let i=0;i<6;i++){const c=new T.Mesh(new T.ConeGeometry(50+rnd()*60,60+rnd()*70,7),M({color:mtn[i%3],roughness:1,flatShading:true}));c.position.set(s*(230+rnd()*120),0,40-i*70);c.position.y=c.geometry.parameters.height/2-4;S.add(c)}
+function tree(x,z,s){C(.06*s,.1*s,1.7*s,bark,x,.85*s,z,S,7);const n=2+(rnd()*2|0);for(let k=0;k<n;k++)Ico((.7+rnd()*.6)*s,leaves[rnd()*5|0],x+(rnd()-.5)*.9*s,(1.7+rnd()*1.1)*s,z+(rnd()-.5)*.9*s)}
+for(let i=0;i<56;i++){const s=rnd()<.5?-1:1;tree(s*(7.2+rnd()*7),-rnd()*95,.8+rnd()*.9)}
+for(let i=0;i<110;i++){const s=rnd()<.5?-1:1;const o=Ico(.3+rnd()*.45,leaves[rnd()*5|0],s*(5.9+rnd()*8.8),.18,-rnd()*95);o.scale.y=.7}
+for(let i=0;i<40;i++)Ico(.3+rnd()*.5,leaves[rnd()*5|0],6+rnd()*8.5,.2,-60-rnd()*12);
+for(let i=0;i<30;i++){const s=rnd()<.5?-1:1;tree(s*(17+rnd()*20),-rnd()*100,1.6+rnd()*1.2)}
+
+/* ---------- furniture ---------- */
+function sofa(g,w,d=1,mat=linen){B(w,.4,d,mat,0,.2,0,g);B(w,.5,.24,mat,0,.62,-d/2+.12,g);for(const s of[-1,1])B(.22,.6,d,mat,s*(w/2-.11),.3,0,g);
+ const wi=w-.44,n=Math.max(1,Math.round(wi/.95)),cw=wi/n;for(let k=0;k<n;k++){const x=-wi/2+cw*(k+.5);B(cw-.04,.16,d-.3,white,x,.48,.1,g);const p=B(cw-.14,.42,.16,white,x,.76,-d/2+.32,g);p.rotation.x=-.15}}
+function lounge(g){for(const s of[-1,1]){B(.03,.03,.82,black,s*.33,.06,0,g);B(.03,.03,.7,black,s*.33,.56,.02,g);B(.03,.5,.03,black,s*.33,.31,.32,g);B(.03,.5,.03,black,s*.33,.31,-.32,g)}
+ const a=B(.62,.08,.62,tan,0,.38,.06,g);a.rotation.x=-.1;const b=B(.62,.56,.08,tan,0,.66,-.3,g);b.rotation.x=-.28}
+function chair(g){B(.46,.04,.45,oak,0,.46,0,g);B(.46,.36,.03,oak,0,.72,-.21,g);for(const a of[-1,1])for(const b of[-1,1])B(.03,.44,.03,oak,a*.2,.22,b*.19,g)}
+function pendant(x,y,z){B(.006,H-y,.006,black,x,y+(H-y)/2,z,S,false);Sp(.17,amber,x,y,z).castShadow=false}
+function plant(g,s=1,kind=0){C(.27*s,.2*s,.5*s,kind?terra:potM,0,.25*s,0,g);if(kind===2){C(.03*s,.04*s,1.2*s,bark,0,1.0*s,0,g,6);for(let k=0;k<5;k++)Ico((.32+rnd()*.2)*s,leaves[3],(rnd()-.5)*.6*s,(1.5+rnd()*.6)*s,(rnd()-.5)*.6*s,g)}
+ else{for(let k=0;k<9;k++){const o=Ico((.16+rnd()*.14)*s,leaves[rnd()*5|0],(rnd()-.5)*.55*s,(.65+rnd()*1.1)*s,(rnd()-.5)*.55*s,g);o.scale.set(1,.45,1.4);o.rotation.set(rnd(),rnd()*3,rnd())}}}
+function bed(g,w=1.9,l=2.15,head=oak){B(w+.1,.28,l,oak,0,.14,0,g);B(w,.24,l-.1,white,0,.4,.03,g);B(w+.06,.12,l*.64,sheet,0,.56,l*.17,g);B(w+.07,.09,.26,white,0,.6,-l*.15,g);
+ for(const s of[-1,1]){Sp(1,sheet,s*w/4,.64,-l/2+.3,g,.42,.13,.22);Sp(1,taupe,s*w/4.5,.72,-l/2+.48,g,.32,.12,.14)}B(w+.5,1.05,.08,head,0,.62,-l/2-.05,g)}
+function lampM(g,x,y,z){C(.03,.05,.28,ceramic,x,y+.14,z,g,12);const sh=new T.Mesh(new T.SphereGeometry(.17,20,10,0,PI*2,0,PI/2),lampG);sh.position.set(x,y+.28,z);g.add(sh)}
+function rug(w,d,x,z,t=rugT){B(w,.014,d,M({map:rep(t,w,d),roughness:1}),x,.007,z,S,false).receiveShadow=true}
+function art(w,h,t,x,y,z,ry){B(.04,h+.06,w+.06,black,x,y,z).rotation.y=0;const p=plane(w,h,M({map:t,roughness:.9}),x+(ry>0?.025:-.025),y,z,ry)}
+function books(g,x,y,z,n){const cs=[0x9b3412,0xd8cfc0,0x2e2b29,0x7d6a55,0xb59f7c];let o=0;for(let k=0;k<n;k++){const t=.03+rnd()*.03;B(.22,.22+rnd()*.06,t,M({color:cs[k%5],roughness:.9}),x,y+.12,z+o,g);o+=t+.004}}
+function shelf(g){const w=3.2,h=2.4,d=.34;for(let k=0;k<5;k++)B(d,.035,w,oak,0,.35+k*.5,0,g);for(const z of[-w/2,0,w/2])B(d,2.05,.035,oak,0,1.37,z,g);
+ C(.08,.1,.32,char,0,.53,-1.1,g);C(.12,.09,.22,ceramic,0,.48,-.5,g);books(g,0,.37,.3,8);C(.07,.07,.42,ceramic,0,1.07,1.1,g);Sp(.13,terra,0,.97,.4,g);books(g,0,.87,-1.3,6);C(.15,.11,.12,char,0,1.43,-.6,g);books(g,0,1.37,.6,10);C(.06,.09,.3,terra,0,1.98,-1.2,g);C(.1,.1,.06,ceramic,0,1.9,.9,g)}
+function stool(g,x,z){for(const a of[-1,1])for(const b of[-1,1])B(.025,.74,.025,black,x+a*.13,.37,z+b*.13,g);C(.2,.2,.06,tan,x,.77,z,g);B(.3,.02,.02,black,x,.28,z+.13,g)}
+function tub(x,z){const pts=[[0,.02],[.55,.02],[.63,.3],[.64,.56],[.57,.58],[.5,.3],[.4,.2],[0,.18]].map(p=>new T.Vector2(p[0],p[1]));const o=new T.Mesh(new T.LatheGeometry(pts,48),M({color:0xf3f1ec,roughness:.15,envMapIntensity:.9,side:T.DoubleSide}));o.scale.set(1,1,1.7);o.position.set(x,0,z);o.castShadow=o.receiveShadow=true;S.add(o);
+ const w=new T.Mesh(new T.CircleGeometry(.5,40),M({color:0xbfd3d4,metalness:.3,roughness:.05,envMapIntensity:1,transparent:true,opacity:.85}));w.rotation.x=-PI/2;w.scale.set(1,1.7,1);w.position.set(x,.44,z);S.add(w)}
+function arcLamp(x,z,ry){const g=G(x,z,ry);C(.16,.16,.04,dstone,0,.02,0,g);const cu=new T.QuadraticBezierCurve3(new T.Vector3(0,0,0),new T.Vector3(0,2.6,0),new T.Vector3(0,2.05,1.5));const t=new T.Mesh(new T.TubeGeometry(cu,24,.013,6),black);t.castShadow=true;g.add(t);
+ const sh=new T.Mesh(new T.SphereGeometry(.22,20,10,0,PI*2,0,PI/2),black);sh.position.set(0,1.98,1.5);g.add(sh);Sp(.07,glow,0,1.92,1.5,g).castShadow=false}
+
+/* room 0 entry — glass left */
+B(.5,.42,2.8,conc(2.8,.42),4.65,.21,-6);C(.18,.12,.12,char,4.65,.48,-5.4);books(G(4.65,-6.6),0,.42,0,5);
+art(1.7,1.1,art2T,4.97,1.75,-6,-PI/2);
+plant(G(3.9,-10.4),1.35);plant(G(-3.9,-2.8),1.3,2);plant(G(-4,-10.2),1,1);
+/* room 1 living — glass right */
+rug(3.6,4.6,-2.7,-18);sofa(G(-4.35,-18,PI/2),3.1);
+B(1.1,.3,1.7,dstone,-2.85,.15,-18);books(G(-2.85,-18.4),0,.3,0,4);C(.1,.12,.18,ceramic,-2.85,.39,-17.6);
+lounge(G(-1.5,-17.2,-PI/2));lounge(G(-1.5,-18.9,-PI/2));
+art(1.9,1.05,artT,-4.97,2.05,-18,PI/2);
+{const g=G(-4.4,-15.7);C(.14,.14,.03,black,0,.015,0,g);B(.02,1.5,.02,black,0,.75,0,g);C(.15,.22,.3,lampG,0,1.55,0,g)}
+plant(G(-4.3,-22.8),1.5);plant(G(4.1,-13.3),1.2,1);
+/* room 2 dining — glass left */
+{const g=G(-2.4,-30,PI/2);B(3.6,.06,1.05,oak,0,.74,0,g);for(const s of[-1,1])B(.08,.71,.86,oak,s*1.45,.355,0,g);C(.12,.08,.22,ceramic,.3,.88,0,g);C(.08,.06,.16,char,-.4,.85,.1,g)}
+for(const dz of[-1.1,0,1.1]){chair(G(-1.55,-30+dz,-PI/2));chair(G(-3.25,-30+dz,PI/2))}
+for(const dz of[-1.1,0,1.1])pendant(-2.4,2.05,-30+dz);
+shelf(G(4.8,-30,0));plant(G(4.0,-25.6),1.5,2);plant(G(-4.2,-34.9),1.1,1);
+/* room 3 kitchen — glass right */
+B(.66,2.75,8.6,char,-4.67,1.375,-42);B(.03,.95,2.6,M({color:0x6b5a48,emissive:0x5a3e22,emissiveIntensity:.6}),-4.32,1.45,-41.4,S,false);
+C(.1,.12,.25,ceramic,-4.45,1.1,-41);C(.08,.08,.35,terra,-4.45,1.15,-42.1);B(.02,.6,.6,black,-4.33,1.5,-44.6);
+{const g=G(-2.3,-42);B(1.0,.86,3.6,walnut,0,.43,0,g);B(1.12,.05,3.72,stone,0,.885,0,g);C(.18,.12,.1,ceramic,0,.96,-.8,g);Sp(.06,M({color:0xd28a2c}),.05,.95,-.75,g);Sp(.06,M({color:0x86a040}),-.06,.95,-.86,g)}
+for(const dz of[-1,0,1])stool(G(-1.5,-42+dz),0,0);
+B(.08,.05,2.6,black,-2.3,2.2,-42);B(.06,.01,2.5,glow,-2.3,2.17,-42,S,false);for(const dz of[-1.1,1.1])B(.006,H-2.2,.006,black,-2.3,2.2+(H-2.2)/2,-42+dz,S,false);
+plant(G(4.0,-46.6),1.3);plant(G(4.0,-37.4),1,1);
+/* room 4 suite — glass left */
+B(.12,1.25,4.6,walnut,4.92,.625,-54);
+{const g=G(3.75,-54,-PI/2);bed(g,1.9,2.15,walnut);for(const s of[-1,1]){B(.5,.42,.42,oak,s*1.35,.21,-.86,g);lampM(g,s*1.35,.42,-.86)}}
+rug(3.4,3.8,2.7,-54,rug2T);lounge(G(-3.4,-51.5,PI/2));plant(G(-3.9,-58.6),1.4,2);plant(G(4.3,-49.3),1,1);
+/* room 5 garden room — glass right */
+B(.45,.55,5.6,oak,-4.78,.275,-66);
+{const g=G(-3.47,-66,PI/2);bed(g,2.0,2.15,oak)}lampM(G(-4.78,-63.9),0,.55,0);C(.1,.1,.2,char,-4.78,.65,-68.4);
+rug(3.2,3.6,-2.6,-66,rug2T);plant(G(3.9,-61.6),1.6,2);plant(G(4.1,-70.6),1.2);
+/* room 6 bath — glass left */
+{const g=G(5.0,-78,PI);B(.55,.22,3.0,stone,.3,.85,0,g);for(const s of[-1,1]){B(.36,.012,.5,M({color:0x9b958d,roughness:.2}),.32,.962,s*.75,g);B(.02,.2,.02,black,.06,1.06,s*.75,g);B(.14,.015,.015,black,.13,1.15,s*.75,g)}
+ B(.03,1.05,2.7,mirror,.02,1.82,0,g);B(.02,.02,2.7,glow,.04,1.27,0,g);B(.4,.04,.04,black,.2,.45,1.2,g)}
+B(.012,1.0,.6,M({color:0xf3f0ea}),4.97,1.82,-75.6);
+tub(-2.7,-79.2);
+{const g=G(-4.4,-82.8);g.rotation.z=.12;for(const s of[-1,1])B(.025,1.7,.025,black,0,.85,s*.22,g);for(let k=0;k<5;k++)B(.02,.02,.46,black,0,.3+k*.32,0,g);B(.05,.6,.4,white,.03,1.1,0,g)}
+plant(G(-4.1,-73.5),1.2,2);C(.2,.2,.42,oak,-1.6,.21,-80.6);
+/* room 7 grand view — all glass */
+rug(5.4,4.2,0,-92.6);sofa(G(0,-91.4,PI),4.4);sofa(G(2.9,-93.6,-PI/2),1.8);
+C(.6,.6,.32,stone,-.2,.16,-93.4,S,40);C(.12,.09,.14,char,-.1,.39,-93.3);books(G(-.4,-93.6),0,.32,0,3);
+lounge(G(-2.4,-94.2,PI*.62));arcLamp(-2.6,-91.2,-.9);plant(G(-4.3,-86.4),1.4,2);plant(G(4.3,-86.2),1.3);
+C(.3,.3,.75,M({color:0xb6ad9f,roughness:.8}),3.6,.375,-101);C(.3,.3,.75,M({color:0xb6ad9f,roughness:.8}),-3.6,.375,-101);
+
+/* ---------- lights ---------- */
+S.add(new T.HemisphereLight(0xfff1df,0x6f665b,.62),new T.AmbientLight(0xffeedd,.12));
+const sun=new T.DirectionalLight(0xffdfba,1.85);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:.5,far:90});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;S.add(sun,sun.target);
+const warm=new T.PointLight(0xffcf98,.75,15,2);S.add(warm);
+
+/* ---------- camera path ---------- */
+const K=[
+ [[0,1.65,-1.6],[0,1.55,-12]],
+ [[.5,1.6,-16],[-2.2,.9,-20.5]],
+ [[.6,1.6,-28],[-2.0,.9,-31.5]],
+ [[.7,1.6,-39.6],[-2.4,1.0,-43.5]],
+ [[-.8,1.6,-51.6],[2.6,.7,-55]],
+ [[.8,1.6,-63.6],[-2.6,.7,-67]],
+ [[-.3,1.6,-75.5],[2.2,1.1,-79]],
+ [[0,1.75,-87.5],[0,1.25,-130]]].map(k=>k.map(a=>new T.Vector3(...a)));
+const P=new T.Vector3(),Q=new T.Vector3(),tmp=new T.Vector3(),fw=new T.Vector3();
+const ease=u=>u-Math.sin(2*PI*u)/(2*PI)*.85;
+function pose(f,t=0){const i=Math.min(Math.floor(f),N-2),u=ease(Math.min(Math.max(f-i,0),1));
+ P.lerpVectors(K[i][0],K[i+1][0],u);Q.lerpVectors(K[i][1],K[i+1][1],u);
+ P.x+=Math.sin(t*.35)*.04;P.y+=Math.sin(t*.5)*.02;Q.x+=Math.sin(t*.27)*.12;
+ cam.position.copy(P);cam.lookAt(Q);sky.position.copy(P);
+ fw.subVectors(Q,P).normalize();sun.position.copy(P).add(tmp.set(16,11,7));sun.target.position.copy(P).addScaledVector(fw,7);
+ warm.position.set(0,2.9,-12*f-6)}
+function size(w,h,dpr){R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?74:58;cam.updateProjectionMatrix()}
+
+/* snapshots for the gallery */
+size(960,600,1);
+gal.innerHTML=titles.slice(1).map((t,i)=>{pose(i+1,0);R.render(S,cam);const src=cv.toDataURL('image/jpeg',.82);
+ return `<figure data-i="${i+1}"><div class="ph"><img alt="${t}" src="${src}"></div><figcaption><b>${t}</b><span class="mono">0${i+1} / View in walk</span></figcaption></figure>`}).join('');
+gal.querySelectorAll('figure').forEach(f=>f.onclick=()=>goRoom(+f.dataset.i));
+
+const fit=()=>size(cv.clientWidth||innerWidth,cv.clientHeight||innerHeight,DPR);fit();
+const ro=new ResizeObserver(fit);ro.observe(cv);
+
+let vis=true;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(walk);
+const clock=new T.Clock();let first=true;
+function loop(){requestAnimationFrame(loop);if(!vis&&!first)return;const t=clock.getElapsedTime();fC+=(fT-fC)*.085;if(Math.abs(fT-fC)<1e-4)fC=fT;
+ pose(fC,t);R.render(S,cam);overlay(fC);
+ if(first){first=false;const l=$('load');l.style.opacity=0;setTimeout(()=>l.remove(),900)}}
+loop();
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

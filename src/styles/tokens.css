@@ -1,0 +1,83 @@
+/* ==========================================================================
+   RoomSketch Design Tokens — Quiet Luxury Architectural SaaS
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-canvas: #f6f5f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f0eee9;
+  --bg-hover: #e9e6df;
+  --bg-active: #e2dfd7;
+  --bg-glass: rgba(246, 245, 242, 0.84);
+  --bg-glass-strong: rgba(255, 255, 255, 0.88);
+  --bg-dark: #141312;
+  --bg-dark-elevated: #1e1d1b;
+  --bg-dark-subtle: #282623;
+
+  /* Hairline Borders */
+  --border-subtle: #eae7e1;
+  --border-default: #dfdcd5;
+  --border-strong: #cbc6bc;
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --border-dark-strong: rgba(255, 255, 255, 0.18);
+
+  /* Ink / Typography Colors */
+  --ink-primary: #141312;
+  --ink-secondary: #58544e;
+  --ink-muted: #847e75;
+  --ink-faint: #a8a299;
+  --ink-inverse: #f6f5f2;
+  --ink-inverse-secondary: #b9b4ab;
+
+  /* Brand & Functional Accents */
+  --accent: #c2653a;
+  --accent-hover: #ad562e;
+  --accent-soft: #f6e9e1;
+  --accent-text: #964924;
+
+  --sage: #2e6651;
+  --sage-soft: #e6f0ec;
+  --amber: #b4731f;
+  --amber-soft: #f7efe2;
+  --blueprint: #285b86;
+  --blueprint-soft: #e7eff6;
+  --danger: #b43c35;
+  --danger-soft: #f8e9e8;
+
+  /* Fonts */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(20, 19, 18, 0.04);
+  --shadow-sm: 0 2px 8px rgba(20, 19, 18, 0.04), 0 1px 2px rgba(20, 19, 18, 0.03);
+  --shadow-md: 0 8px 24px rgba(20, 19, 18, 0.06), 0 2px 6px rgba(20, 19, 18, 0.03);
+  --shadow-lg: 0 20px 50px rgba(20, 19, 18, 0.1), 0 4px 12px rgba(20, 19, 18, 0.04);
+  --shadow-float: 0 12px 32px rgba(20, 19, 18, 0.14), 0 2px 6px rgba(20, 19, 18, 0.06);
+
+  /* Layout Dimensions */
+  --marketing-nav-h: 68px;
+  --app-topbar-h: 58px;
+  --app-sidebar-w: 244px;
+  --app-sidebar-collapsed-w: 68px;
+  --container-max: 1260px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 150ms var(--ease-out);
+  --t-med: 240ms var(--ease-out);
+  --t-slow: 420ms var(--ease-spring);
+}
