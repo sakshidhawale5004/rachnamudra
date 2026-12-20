@@ -292,7 +292,7 @@ export function HomePage() {
                 </span>
               </h2>
               <p className="m-lead" style={{ fontSize: 15.5, marginTop: 0, maxWidth: 460 }}>
-                Drag to orbit our courtyard pavilion study. Switch between <strong>Iso</strong>, <strong>Plan</strong>, and <strong>Elevation</strong>, dissect structural layers in <strong>Exploded</strong> mode, or shift between Daylight and warm <strong>2700K Dusk</strong> illumination.
+                Switch seamlessly between <strong>Iso</strong>, <strong>Plan</strong>, and <strong>Elevation</strong>, inspect the three-layer assembly in <strong>Exploded</strong> view, or shift between Daylight and warm <strong>2700K Dusk</strong> illumination — rendered in photorealistic architectural detail.
               </p>
               <div className="row wrap" style={{ gap: 12, marginTop: 4 }}>
                 <Link to="/drawings" className="btn btn-primary btn-lg btn-pill">

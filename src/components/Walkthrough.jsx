@@ -170,15 +170,15 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
             // Current room pushing FORWARD toward its doorway / vanishing point
             const push = smoothstep(0, 1, d);
             scale = 1.03 + push * 0.22;
-            // Fade out decisively during the transition so slides feel crisp
-            opacity = 1 - smoothstep(0.18, 0.78, d);
-            blur = smoothstep(0.28, 0.85, d) * 1.5;
+            // Fade out after incoming room is cleanly visible (prevents dark dips)
+            opacity = 1 - smoothstep(0.42, 0.96, d);
+            blur = smoothstep(0.32, 0.9, d) * 1.4;
           } else {
             // Next room gliding forward out of the doorway into crisp focus
             const enter = smoothstep(-1, 0, d);
             scale = 1.0 + enter * 0.03 + (1 - enter) * 0.05;
-            opacity = smoothstep(-0.76, -0.1, d);
-            blur = (1 - smoothstep(-0.62, -0.08, d)) * 1.2;
+            opacity = smoothstep(-0.88, -0.18, d);
+            blur = (1 - smoothstep(-0.68, -0.08, d)) * 1.1;
             originX = ROOMS[i].nextOrigin[0];
             originY = ROOMS[i].nextOrigin[1];
           }
@@ -197,8 +197,8 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
           : `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, 0) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
         img.style.filter =
           !reducedMotionRef.current && blur > 0.08
-            ? `blur(${blur.toFixed(2)}px) brightness(${(1 - blur * 0.025).toFixed(3)})`
-            : 'none';
+            ? `blur(${blur.toFixed(2)}px) brightness(${(1.06 - blur * 0.02).toFixed(3)}) saturate(1.05)`
+            : 'brightness(1.06) saturate(1.05)';
       }
 
       // Update room editorial titles
@@ -220,13 +220,13 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
         const align = ROOMS[activeIdx]?.align;
         if (align === 'left') {
           sideScrimRef.current.style.background =
-            'linear-gradient(90deg, rgba(12,10,8,0.52) 0%, rgba(12,10,8,0.18) 38%, rgba(12,10,8,0) 65%)';
+            'linear-gradient(90deg, rgba(12,10,8,0.4) 0%, rgba(12,10,8,0.14) 24%, rgba(12,10,8,0) 44%)';
         } else if (align === 'right' || align === 'right-bottom') {
           sideScrimRef.current.style.background =
-            'linear-gradient(270deg, rgba(12,10,8,0.54) 0%, rgba(12,10,8,0.18) 38%, rgba(12,10,8,0) 65%)';
+            'linear-gradient(270deg, rgba(12,10,8,0.4) 0%, rgba(12,10,8,0.14) 24%, rgba(12,10,8,0) 44%)';
         } else {
           sideScrimRef.current.style.background =
-            'radial-gradient(ellipse at 50% 50%, rgba(12,10,8,0.34) 0%, rgba(12,10,8,0.08) 55%, rgba(12,10,8,0.28) 100%)';
+            'radial-gradient(ellipse at 50% 50%, rgba(12,10,8,0.12) 0%, rgba(12,10,8,0) 54%)';
         }
       }
 

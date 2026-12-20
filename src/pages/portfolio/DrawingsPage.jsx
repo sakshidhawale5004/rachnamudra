@@ -39,7 +39,7 @@ export function DrawingsPage() {
                 <span className="font-editorial-italic" style={{ color: '#E8CFA3' }}>real-time 3D.</span>
               </h2>
               <p style={{ color: 'rgba(246,243,238,0.72)', fontSize: 15.5, lineHeight: 1.7 }}>
-                Orbit the courtyard residence model, inspect <strong>Plan</strong> and <strong>Elevation</strong> angles, separate the concrete roof slab, glazing mullions, interior hearth core, and oak deck in <strong>Exploded</strong> mode, or shift to <strong>Dusk · 2700K</strong>.
+                Switch between photorealistic <strong>Iso</strong>, <strong>Plan</strong>, and <strong>Elevation</strong> studies, inspect the floating concrete roof slab, brick core, and oak plinth in <strong>Exploded</strong> view, or toggle <strong>Dusk · 2700K</strong>.
               </p>
             </Reveal>
             <Reveal delay={1}>
