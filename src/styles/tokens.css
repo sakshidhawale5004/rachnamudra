@@ -1,94 +1,98 @@
 /* ==========================================================================
-   Rachnamudra Design Tokens — Architectural Design & Build
-   Exact palette anchored to the brand identity posters:
-   Rust Brick #9A3208 · Deep Mahogany #5B1404 · Warm Gold #EFA724 · Ivory #FAF8F5
+   Rachnamudra Design Tokens — Quiet-Luxury Architectural Monograph
+   Palette anchored to our architectural materiality:
+   Travertine Ivory #F6F3EE · Alabaster #FDFCFA · Limestone #ECE6DC
+   Obsidian Concrete #12100E · Terracotta Bronze #8A3A1B · Champagne Brass #C8A267
    ========================================================================== */
 
 :root {
   /* Brand Signature Palette */
-  --brand-rust: #9a3208;
-  --brand-rust-deep: #742204;
-  --brand-crimson: #551304;
-  --brand-gold: #efa724;
-  --brand-gold-warm: #f4c185;
-  --brand-gold-soft: #fdf4e3;
-  --brand-ink: #121110;
+  --brand-rust: #8a3a1b;
+  --brand-rust-deep: #6b2b12;
+  --brand-crimson: #451c0d;
+  --brand-gold: #c8a267;
+  --brand-gold-bright: #d9b882;
+  --brand-gold-warm: #e8cfa3;
+  --brand-gold-soft: #f6efe2;
+  --brand-ink: #12100e;
 
-  /* Core Surfaces */
-  --bg-canvas: #faf8f5;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f3efe9;
-  --bg-hover: #ebe5dc;
-  --bg-active: #e2dad0;
-  --bg-glass: rgba(250, 248, 245, 0.9);
-  --bg-glass-strong: rgba(255, 255, 255, 0.92);
-  --bg-dark: #1d1411;
-  --bg-dark-elevated: #2b1a14;
-  --bg-dark-subtle: #3a231b;
+  /* Core Architectural Surfaces */
+  --bg-canvas: #f6f3ee;
+  --bg-surface: #fdfcfa;
+  --bg-pure: #ffffff;
+  --bg-subtle: #eee9e1;
+  --bg-hover: #e6dfd5;
+  --bg-active: #dcd3c6;
+  --bg-glass: rgba(246, 243, 238, 0.84);
+  --bg-glass-strong: rgba(253, 252, 250, 0.92);
+  --bg-dark: #141210;
+  --bg-dark-elevated: #1c1916;
+  --bg-dark-subtle: #26221e;
 
   /* Hairline Borders */
-  --border-subtle: #ece6dd;
-  --border-default: #dfd6ca;
-  --border-strong: #c8bcb0;
-  --border-dark: rgba(255, 255, 255, 0.12);
-  --border-dark-strong: rgba(255, 255, 255, 0.22);
+  --border-subtle: rgba(18, 16, 14, 0.08);
+  --border-default: rgba(18, 16, 14, 0.13);
+  --border-strong: rgba(18, 16, 14, 0.24);
+  --border-gold: rgba(200, 162, 103, 0.28);
+  --border-dark: rgba(246, 243, 238, 0.1);
+  --border-dark-strong: rgba(246, 243, 238, 0.2);
 
   /* Ink / Typography Colors */
   --ink-primary: #141210;
-  --ink-secondary: #534c46;
-  --ink-muted: #7f766d;
-  --ink-faint: #a79e94;
-  --ink-inverse: #faf8f5;
-  --ink-inverse-secondary: #e8c9ad;
+  --ink-secondary: #514a43;
+  --ink-muted: #7c7369;
+  --ink-faint: #a49a8e;
+  --ink-inverse: #f6f3ee;
+  --ink-inverse-secondary: rgba(246, 243, 238, 0.68);
 
-  /* Functional Accents mapped to Rachnamudra identity */
-  --accent: #9a3208;
-  --accent-hover: #742204;
-  --accent-soft: #f9eae4;
-  --accent-text: #8c2804;
+  /* Functional Accents */
+  --accent: #8a3a1b;
+  --accent-hover: #6e2c12;
+  --accent-soft: #f2e8e2;
+  --accent-text: #7d3317;
 
-  --sage: #2b6247;
-  --sage-soft: #e6f0eb;
-  --amber: #b87a0c;
-  --amber-soft: #fdf4e3;
-  --blueprint: #26567d;
-  --blueprint-soft: #e7eff6;
-  --danger: #a82c24;
-  --danger-soft: #f9e8e6;
+  --sage: #2e5d46;
+  --sage-soft: #e7efe9;
+  --amber: #9e7330;
+  --amber-soft: #f6efe2;
+  --blueprint: #285272;
+  --blueprint-soft: #e7eff5;
+  --danger: #9e2d25;
+  --danger-soft: #f8eae8;
 
-  /* Fonts */
-  --font-display: 'Montserrat', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  /* Architectural Editorial Typography System */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Radii */
-  --radius-xs: 6px;
+  /* Radii — crisp architectural tailoring */
+  --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-2xl: 28px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
   --radius-pill: 999px;
 
-  /* Elevation */
-  --shadow-xs: 0 1px 2px rgba(20, 18, 16, 0.04);
-  --shadow-sm: 0 2px 10px rgba(20, 18, 16, 0.05), 0 1px 2px rgba(20, 18, 16, 0.03);
-  --shadow-md: 0 10px 28px rgba(85, 19, 4, 0.08), 0 2px 6px rgba(20, 18, 16, 0.04);
-  --shadow-lg: 0 22px 54px rgba(85, 19, 4, 0.14), 0 6px 16px rgba(20, 18, 16, 0.05);
-  --shadow-float: 0 14px 36px rgba(20, 18, 16, 0.18), 0 2px 6px rgba(20, 18, 16, 0.08);
+  /* Ambient Soft Elevation */
+  --shadow-xs: 0 1px 2px rgba(18, 16, 14, 0.03);
+  --shadow-sm: 0 4px 16px rgba(18, 16, 14, 0.045), 0 1px 2px rgba(18, 16, 14, 0.03);
+  --shadow-md: 0 14px 36px rgba(18, 16, 14, 0.07), 0 2px 6px rgba(18, 16, 14, 0.03);
+  --shadow-lg: 0 28px 68px rgba(18, 16, 14, 0.12), 0 6px 18px rgba(18, 16, 14, 0.04);
+  --shadow-float: 0 18px 44px rgba(12, 10, 8, 0.24), 0 2px 8px rgba(12, 10, 8, 0.08);
 
   /* Layout Dimensions */
-  --marketing-nav-h: 72px;
-  --app-topbar-h: 60px;
-  --app-sidebar-w: 248px;
-  --app-sidebar-collapsed-w: 70px;
-  --container-max: 1260px;
+  --marketing-nav-h: 76px;
+  --app-topbar-h: 62px;
+  --app-sidebar-w: 252px;
+  --app-sidebar-collapsed-w: 72px;
+  --container-max: 1280px;
 
   /* Transitions */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --t-fast: 150ms var(--ease-out);
-  --t-med: 240ms var(--ease-out);
-  --t-slow: 420ms var(--ease-spring);
+  --t-fast: 170ms var(--ease-out);
+  --t-med: 280ms var(--ease-out);
+  --t-slow: 520ms var(--ease-spring);
 }

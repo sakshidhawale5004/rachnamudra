@@ -1,90 +1,59 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
 import { PageHero } from '../../components/PageHero.jsx';
 import { BeforeAfterSlider } from '../../components/BeforeAfterSlider.jsx';
+import { Reveal } from '../../components/Reveal.jsx';
 import { Icon } from '../../components/Icons.jsx';
-import { useNavigate } from '../../router.jsx';
-import { SHOWCASE_ITEMS } from '../../data/projectsData.js';
-import { useWorkspace } from '../../data/workspaceStore.jsx';
+import { Link } from '../../router.jsx';
+import { TRANSFORMATION_PAIRS } from '../../data/portfolioData.js';
 
 export function ShowcasePage() {
-  const navigate = useNavigate();
-  const { setStudioPreset, toast } = useWorkspace();
-  const [filter, setFilter] = useState('All');
-  const [likedIds, setLikedIds] = useState({});
-
-  const cats = ['All', 'Minimalist', 'Scandinavian', 'Japandi', 'Mid-Century'];
-  const list = filter === 'All' ? SHOWCASE_ITEMS : SHOWCASE_ITEMS.filter((s) => s.style === filter);
-
   return (
     <MarketingShell>
       <PageHero
         variant="editorial"
-        crumb="Portfolio"
-        kicker="Before & After Transformations"
-        title="RACHNAMUDRA"
-        accentWord="built works."
-        subtitle="Drag any comparison slider to inspect the raw site shell beside the finished Rachnamudra interior, then open the room directly inside Studio."
-        image="/rooms/room-7-view.jpg"
+        crumb="Transformations"
+        kicker="Before & After Archive"
+        title="Raw shell to"
+        accentWord="finished sanctuary."
+        subtitle="Drag any divider across completed sites to compare the bare RCC structural frame beside Rachnamudra's finished millwork, stone, and lighting."
+        image="/portfolio/boutique-office-studio.jpg"
+        actions={
+          <Link to="/work" className="btn btn-gold btn-lg btn-pill">
+            Selected Works <Icon name="arrowRight" size={15} />
+          </Link>
+        }
       />
-      <section className="m-section" style={{ paddingTop: 40, paddingBottom: 40 }}>
+
+      <section className="mono-section-tight mono-section-ivory">
         <div className="container">
-
-          <div className="row wrap" style={{ gap: 8, marginBottom: 28 }}>
-            {cats.map((c) => (
-              <button key={c} className={`chip ${filter === c ? 'active' : ''}`} onClick={() => setFilter(c)}>
-                {c}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid-2" style={{ gap: 24 }}>
-            {list.map((item) => {
-              const liked = !!likedIds[item.id];
-              return (
-                <div key={item.id} className="card" style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div className="grid-2" style={{ gap: 28 }}>
+            {TRANSFORMATION_PAIRS.map((item, idx) => (
+              <Reveal key={item.id} delay={(idx % 2) + 1}>
+                <div className="card" style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 16, height: '100%' }}>
                   <BeforeAfterSlider
                     beforeSrc={item.before}
                     afterSrc={item.after}
-                    beforeLabel="Original"
-                    afterLabel={item.style}
+                    beforeLabel="Site Shell"
+                    afterLabel="Completed"
                     aspectRatio="16 / 10"
-                    initial={44}
+                    initial={45}
                   />
-                  <div className="row-between wrap" style={{ padding: '2px 6px 6px', gap: 10 }}>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 16 }}>{item.title}</div>
-                      <div className="text-xs muted">by {item.creator} · {item.room} · Est. {item.budget}</div>
+                  <div style={{ padding: '0 6px 6px' }} className="stack-sm">
+                    <div className="row-between wrap" style={{ gap: 8 }}>
+                      <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 25, fontWeight: 400 }}>{item.title}</h2>
+                      <span className="font-mono text-xs muted" style={{ letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                        {item.location}
+                      </span>
                     </div>
-                    <div className="row" style={{ gap: 8 }}>
-                      <button
-                        className="btn btn-secondary btn-sm"
-                        onClick={() => setLikedIds((p) => ({ ...p, [item.id]: !p[item.id] }))}
-                      >
-                        <Icon
-                          name="heart"
-                          size={14}
-                          fill={liked ? '#c2653a' : 'none'}
-                          style={{ color: liked ? '#c2653a' : 'inherit' }}
-                        />
-                        <span className="tabular">{item.likes + (liked ? 1 : 0)}</span>
-                      </button>
-                      <button
-                        className="btn btn-primary btn-sm"
-                        onClick={() => {
-                          setStudioPreset({ image: item.after, beforeImage: item.before, style: item.style });
-                          toast(`Loaded "${item.title}" in Studio`);
-                          navigate('/app/studio');
-                        }}
-                      >
-                        Remix
-                        <Icon name="arrowUpRight" size={14} />
-                      </button>
+                    <div className="font-mono text-xs" style={{ color: 'var(--brand-rust)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                      {item.scope}
                     </div>
+                    <p className="text-xs" style={{ lineHeight: 1.6, marginTop: 4 }}>{item.note}</p>
                   </div>
                 </div>
-              );
-            })}
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

@@ -62,7 +62,7 @@ export const SEED_PROJECTS = [
     budget: 46000,
     spent: 43200,
     updatedAt: 'Yesterday',
-    cover: '/rooms/room-4-suite.jpg',
+    cover: '/generated/style-midcentury.jpg',
     beforeImage: '/rooms/room-0-entry.jpg',
     rooms: [
       { id: 'rm-a1', name: 'Entry Portal', sqft: 220, style: 'Minimalist', status: 'Approved', image: '/rooms/room-0-entry.jpg', budget: 6400 },

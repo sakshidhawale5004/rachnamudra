@@ -3,346 +3,562 @@ import { MarketingShell } from '../../components/MarketingShell.jsx';
 import Walkthrough from '../../components/Walkthrough.jsx';
 import { ContourLines, GoldRuleLabel, PosterMonogramLockup } from '../../components/BrandMotifs.jsx';
 import { BeforeAfterSlider } from '../../components/BeforeAfterSlider.jsx';
-import { IsometricPavilion3D, TiltCard3D } from '../../components/Spatial3D.jsx';
+import { IsometricPavilion3D } from '../../components/Spatial3D.jsx';
+import { Reveal } from '../../components/Reveal.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
+import { PORTFOLIO_WORKS } from '../../data/portfolioData.js';
 import { STUDIO } from '../../data/studio.js';
 
-const DISCIPLINE_CARDS = [
+const DISCIPLINE_PLATES = [
   {
-    title: 'ARCHITECTURE',
-    image: '/rooms/room-0-entry.jpg',
-    desc: 'Homes, villas & commercial structures engineered from site survey to elevation.',
-    to: '/features',
-    dir: 'right',
+    index: '01',
+    title: 'Architecture',
+    subtitle: 'Courtyard villas & structural form',
+    image: '/portfolio/villa-courtyard-facade.jpg',
+    desc: 'Homes, villas, and commercial buildings engineered from plot survey and massing through RCC structural detailing.',
+    to: '/work',
   },
   {
-    title: 'INTERIORS',
-    image: '/rooms/room-1-living.jpg',
-    desc: 'Bespoke furniture, warm joinery, lighting coves & curated natural finishes.',
-    to: '/app/studio',
-    dir: 'left',
+    index: '02',
+    title: 'Interiors',
+    subtitle: 'Materiality, light & custom joinery',
+    image: '/portfolio/luxury-kitchen-walnut.jpg',
+    desc: 'Vein-cut travertine, fluted Indian walnut, limewash plaster, and concealed 2700K lighting choreographed room by room.',
+    to: '/work/travertine-culinary-suite',
   },
   {
-    title: 'PLANNING',
-    image: '/generated/floorplan-3d-cutaway.jpg',
-    desc: 'Space planning, Vastu-aware 2D/3D layouts & working drawings before site work.',
-    to: '/app/floor-plan',
-    dir: 'right',
+    index: '03',
+    title: 'Planning & Structure',
+    subtitle: 'Working drawings & 3D studies',
+    image: '/portfolio/structural-blueprint-model.jpg',
+    desc: 'Vastu-aware CAD layouts, scale massing studies, MEP coordination, and certified structural GFC sheets before excavation.',
+    to: '/drawings',
   },
   {
-    title: 'EXECUTION',
-    image: '/rooms/room-3-kitchen.jpg',
-    desc: 'Our own civil & site team building exactly what was drawn, seamlessly delivered.',
+    index: '04',
+    title: 'Execution',
+    subtitle: 'Turnkey civil & finish delivery',
+    image: '/portfolio/double-height-foyer.jpg',
+    desc: 'Our dedicated engineering and site teams executing every detail exactly as drawn, under one accountable studio.',
     to: '/enterprise',
-    dir: 'left',
   },
+];
+
+const FEATURED_SLUGS = [
+  'kaveri-courtyard-villa',
+  'sahayadri-sky-pavilion',
+  'vaastu-veranda-dining',
+  'aranya-executive-atelier',
 ];
 
 const SLIDER_PRESETS = [
   { id: 'living', label: 'Living Pavilion', after: '/rooms/room-1-living.jpg' },
-  { id: 'dining', label: 'Courtyard Dining', after: '/rooms/room-2-dining.jpg' },
-  { id: 'suite', label: 'Primary Suite', after: '/rooms/room-4-suite.jpg' },
-  { id: 'study', label: 'Walnut Lounge', after: '/generated/style-midcentury.jpg' },
+  { id: 'kitchen', label: 'Travertine Kitchen', after: '/portfolio/luxury-kitchen-walnut.jpg' },
+  { id: 'dining', label: 'Vaulted Dining', after: '/portfolio/restaurant-warm-minimal.jpg' },
+  { id: 'office', label: 'Walnut Atelier', after: '/portfolio/boutique-office-studio.jpg' },
+];
+
+const CRAFT_LINKS = [
+  {
+    num: '01',
+    title: 'Selected Works Archive',
+    desc: 'Browse 08 complete architectural, residential, hospitality & commercial case studies.',
+    to: '/work',
+  },
+  {
+    num: '02',
+    title: 'Plans & Structural Studies',
+    desc: 'Scale models, 3D axonometric cutaways, Vastu planning & GFC drawing standards.',
+    to: '/drawings',
+  },
+  {
+    num: '03',
+    title: 'Materiality & Finish Library',
+    desc: 'Travertine, board-formed concrete, fluted walnut, terracotta jaali & brushed brass.',
+    to: '/materials',
+  },
+  {
+    num: '04',
+    title: 'Light & Atmosphere Studies',
+    desc: 'Interactive solar-angle and 2700K cove-grazing studies across completed spaces.',
+    to: '/lighting',
+  },
 ];
 
 export function HomePage() {
   const walkRef = useRef(null);
   const [headerSolid, setHeaderSolid] = useState(false);
   const [activeSlide, setActiveSlide] = useState(SLIDER_PRESETS[0]);
+  const featuredWorks = PORTFOLIO_WORKS.filter((w) => FEATURED_SLUGS.includes(w.slug));
 
   return (
     <MarketingShell transparentHero headerSolid={headerSolid}>
-      {/* 1. Continuous Scroll-Driven Dolly-Zoom Walkthrough Hero (video.mp4 style) */}
+      {/* 1. Continuous Scroll-Driven Dolly-Zoom Walkthrough Hero */}
       <Walkthrough walkRef={walkRef} onHeaderSolidChange={setHeaderSolid} />
 
-      {/* 2. Poster-3 Diagonal Rust & Gold Signature Disciplines Section */}
-      <section className="rm-hero">
-        <ContourLines position="top-left" color="#EFA724" opacity={0.32} />
-        <ContourLines position="bottom-left" color="#EFA724" opacity={0.38} />
-        <div className="rm-hero-diagonal" />
-
-        <div className="container">
-          <div className="rm-hero-grid">
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-              <div className="rm-logo-tile">
-                <PosterMonogramLockup size={92} />
+      {/* 2. Studio Manifesto & Architectural Identity Band */}
+      <section className="mono-section mono-section-ivory">
+        <ContourLines position="top-right" color="#C8A267" opacity={0.18} />
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.45fr) minmax(260px, 0.75fr)', gap: 48, alignItems: 'center' }} className="home-manifesto-grid">
+            <Reveal className="stack-lg">
+              <div>
+                <GoldRuleLabel size={10} color="#7D3317" ruleColor="#C8A267">
+                  Architectural Monograph
+                </GoldRuleLabel>
               </div>
-              <div className="row" style={{ gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-                <span className="badge badge-neutral" style={{ background: 'rgba(255,255,255,0.92)', fontWeight: 600 }}>
-                  ARCHITECTURE | INTERIORS | PLANNING
+              <h2 className="mono-display-serif" style={{ color: 'var(--ink-primary)' }}>
+                Your space, engineered and crafted —{' '}
+                <span className="font-editorial-italic" style={{ color: 'var(--brand-rust)' }}>
+                  seamlessly delivered.
                 </span>
-              </div>
-            </div>
-
-            <div style={{ color: '#fff' }}>
-              <div className="rm-gold-bar" />
-              <h2 className="rm-poster-headline">
-                YOUR SPACE.
-                <br />
-                <span className="warm">OUR EXPERTISE.</span>
-                <br />
-                SEAMLESSLY
-                <br />
-                <span className="warm">DELIVERED.</span>
               </h2>
-              <p style={{ color: 'rgba(250,248,245,0.88)', marginTop: 18, maxWidth: 480, fontSize: 15.5, lineHeight: 1.6 }}>
-                End-to-end architectural design, civil structural engineering, bespoke interiors, and on-site turnkey execution — under one name.
+              <p className="m-lead" style={{ maxWidth: 590, marginTop: 4 }}>
+                Rachnamudra unites structural engineering rigor with serene architectural interiors and turnkey civil execution. From initial soil survey to final concealed cove light, every decision lives under one name.
               </p>
-              <div className="row wrap" style={{ marginTop: 26, gap: 12 }}>
+              <div className="row wrap" style={{ gap: 12, marginTop: 6 }}>
+                <Link to="/work" className="btn btn-primary btn-lg btn-pill">
+                  Explore Selected Works
+                  <Icon name="arrowRight" size={15} />
+                </Link>
                 <a
-                  href={`https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent('Hello Rachnamudra, I would like to discuss a design & build project.')}`}
+                  href={`https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent('Hello Rachnamudra, I would like to discuss an architectural design & build project.')}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-lg btn-pill"
-                  style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}
+                  className="btn btn-secondary btn-lg btn-pill"
                 >
-                  <Icon name="phone" size={16} />
-                  Start a Project
+                  Start a Consultation
                 </a>
-                <Link to="/app" className="btn btn-outline-light btn-lg btn-pill">
-                  Open Design Studio
-                  <Icon name="arrowRight" size={16} />
-                </Link>
               </div>
-            </div>
+            </Reveal>
+
+            <Reveal delay={1} style={{ display: 'flex', justifyContent: 'center' }}>
+              <div
+                className="folio-card"
+                style={{
+                  padding: '44px 34px',
+                  width: '100%',
+                  maxWidth: 344,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 20,
+                  textAlign: 'center',
+                }}
+              >
+                <span className="folio-corner tl" />
+                <span className="folio-corner tr" />
+                <span className="folio-corner bl" />
+                <span className="folio-corner br" />
+                <PosterMonogramLockup size={78} />
+                <div
+                  className="font-mono"
+                  style={{ fontSize: 9.5, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}
+                >
+                  Architecture · Interiors · Civil
+                </div>
+              </div>
+            </Reveal>
           </div>
 
-          <div className="rm-service-grid">
-            {DISCIPLINE_CARDS.map((card) => (
-              <TiltCard3D key={card.title} intensity={6}>
-                <Link to={card.to} className="rm-service-card" style={{ height: '100%' }}>
-                  <div className="aspect-16-10" style={{ borderRadius: 8 }}>
-                    <img src={card.image} alt={card.title} className="img-cover" />
+          <Reveal delay={2}>
+            <div className="manifesto-strip">
+              {[
+                ['08', 'Featured Built Works'],
+                ['M.Tech', 'Structural Engineering'],
+                ['2700K', 'Warm Light Calibration'],
+                ['01', 'Accountable Studio'],
+              ].map(([num, label]) => (
+                <div key={label} className="manifesto-stat">
+                  <span className="manifesto-stat-num">{num}</span>
+                  <span className="manifesto-stat-lbl">{label}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 3. Four Core Disciplines — Curated Gallery Plates */}
+      <section className="mono-section mono-section-surface">
+        <div className="container">
+          <Reveal>
+            <div className="row-between wrap" style={{ gap: 24, marginBottom: 56, alignItems: 'flex-end' }}>
+              <div style={{ maxWidth: 620 }}>
+                <span className="editorial-kicker" style={{ color: 'var(--brand-rust)' }}>
+                  Our Practice
+                </span>
+                <h2 className="mono-h2-serif" style={{ marginTop: 14 }}>
+                  Four disciplines, one{' '}
+                  <span className="font-editorial-italic">unbroken line.</span>
+                </h2>
+              </div>
+              <p className="text-sm" style={{ maxWidth: 340, lineHeight: 1.65 }}>
+                Architecture, interiors, spatial planning, and on-site civil build drawn together so nothing is lost between concept and construction.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="plates-grid">
+            {DISCIPLINE_PLATES.map((plate, idx) => (
+              <Reveal key={plate.index} delay={(idx % 2) + 1}>
+                <Link to={plate.to} className="plate-card">
+                  <div className="plate-media">
+                    <img src={plate.image} alt={plate.title} loading="lazy" />
+                    <span className="plate-index-tag">
+                      Plate {plate.index} · {plate.subtitle}
+                    </span>
                   </div>
-                  <div className="rm-service-card-label">
-                    {card.dir === 'left' && (
-                      <span className="rm-service-arrow">
-                        <Icon name="chevronLeft" size={16} />
-                        <Icon name="chevronLeft" size={16} style={{ marginLeft: -10 }} />
-                      </span>
-                    )}
-                    <span>{card.title}</span>
-                    {card.dir === 'right' && (
-                      <span className="rm-service-arrow">
-                        <Icon name="chevronRight" size={16} />
-                        <Icon name="chevronRight" size={16} style={{ marginLeft: -10 }} />
-                      </span>
-                    )}
+                  <div className="plate-meta">
+                    <h3 className="plate-title">{plate.title}</h3>
+                    <span className="plate-arrow">
+                      Explore <Icon name="arrowRight" size={13} />
+                    </span>
                   </div>
-                  <p className="text-xs muted" style={{ padding: '0 8px' }}>{card.desc}</p>
+                  <p className="text-sm" style={{ lineHeight: 1.62, maxWidth: 520 }}>
+                    {plate.desc}
+                  </p>
                 </Link>
-              </TiltCard3D>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 2b. Interactive 3D Architectural Massing Explorer */}
-      <section className="m-section" style={{ background: 'linear-gradient(155deg, #26120c 0%, #4a1507 52%, #180d09 100%)', color: '#faf8f5' }}>
+      {/* 4. Selected Built Works Spotlight (Obsidian Gallery) */}
+      <section className="mono-section mono-section-dark mono-grain-dark">
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <Reveal>
+            <div className="row-between wrap" style={{ gap: 24, marginBottom: 48, alignItems: 'flex-end' }}>
+              <div style={{ maxWidth: 620 }}>
+                <span className="editorial-kicker" style={{ color: '#E8CFA3' }}>
+                  Featured Commissions
+                </span>
+                <h2 className="mono-h2-serif" style={{ color: '#fdfcfa', marginTop: 14 }}>
+                  Selected built{' '}
+                  <span className="font-editorial-italic" style={{ color: '#E8CFA3' }}>
+                    works.
+                  </span>
+                </h2>
+              </div>
+              <Link to="/work" className="btn btn-gold btn-pill">
+                View All 08 Works
+                <Icon name="arrowRight" size={14} />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="plates-grid">
+            {featuredWorks.map((work, idx) => (
+              <Reveal key={work.slug} delay={(idx % 2) + 1}>
+                <Link to={`/work/${work.slug}`} className="plate-card">
+                  <div className="plate-media" style={{ borderColor: 'rgba(200,162,103,0.2)' }}>
+                    <img src={work.cover} alt={work.title} loading="lazy" />
+                    <span className="plate-index-tag">
+                      {work.index} · {work.category} · {work.year}
+                    </span>
+                  </div>
+                  <div className="plate-meta" style={{ borderBottomColor: 'rgba(246,243,238,0.12)' }}>
+                    <div>
+                      <h3 className="plate-title" style={{ color: '#fdfcfa' }}>{work.title}</h3>
+                      <div className="font-mono text-xs" style={{ color: 'rgba(232,207,163,0.72)', letterSpacing: '0.14em', textTransform: 'uppercase', marginTop: 4 }}>
+                        {work.location} · {work.area}
+                      </div>
+                    </div>
+                    <span className="plate-arrow" style={{ color: '#E8CFA3' }}>
+                      Dossier <Icon name="arrowRight" size={13} />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Interactive 3D Architectural Massing Study */}
+      <section className="mono-section mono-section-ivory">
         <div className="container">
-          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
-            <div className="stack-lg">
-              <GoldRuleLabel size={11} color="#f4c185">3D Spatial Massing</GoldRuleLabel>
-              <h2 className="m-h2" style={{ color: '#fff' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 0.92fr) minmax(0, 1.2fr)', gap: 52, alignItems: 'center' }} className="home-3d-grid">
+            <Reveal className="stack-lg">
+              <span className="editorial-kicker" style={{ color: 'var(--brand-rust)' }}>
+                3D Spatial Massing
+              </span>
+              <h2 className="mono-h2-serif">
                 Inspect structure, light &amp; form in{' '}
-                <span className="font-editorial-italic" style={{ color: '#f4c185', fontWeight: 500, fontSize: '1.14em' }}>
-                  interactive 3D.
+                <span className="font-editorial-italic" style={{ color: 'var(--brand-rust)' }}>
+                  real-time 3D.
                 </span>
               </h2>
-              <p style={{ color: 'rgba(250,248,245,0.82)', fontSize: 15.5, lineHeight: 1.65 }}>
-                Drag to orbit the architectural pavilion, jump between <strong>Isometric</strong>, <strong>Top Plan</strong>, and <strong>Elevation</strong>, or trigger <strong>Exploded</strong> view to examine the blueprint grid, oak floor deck, rust structural core, glazing envelope, and louvered roof slab.
+              <p className="m-lead" style={{ fontSize: 15.5, marginTop: 0, maxWidth: 460 }}>
+                Drag to orbit our courtyard pavilion study. Switch between <strong>Iso</strong>, <strong>Plan</strong>, and <strong>Elevation</strong>, dissect structural layers in <strong>Exploded</strong> mode, or shift between Daylight and warm <strong>2700K Dusk</strong> illumination.
               </p>
-              <div className="row wrap" style={{ gap: 10 }}>
-                <Link to="/app/floor-plan" className="btn btn-lg btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}>
-                  Open 2D / 3D Planner
+              <div className="row wrap" style={{ gap: 12, marginTop: 4 }}>
+                <Link to="/drawings" className="btn btn-primary btn-lg btn-pill">
+                  Plans &amp; Structure
+                  <Icon name="arrowRight" size={15} />
                 </Link>
-                <Link to="/enterprise" className="btn btn-outline-light btn-lg btn-pill">
-                  Explore Structural Process
+                <Link to="/enterprise" className="btn btn-secondary btn-lg btn-pill">
+                  Turnkey Process
                 </Link>
               </div>
-            </div>
-            <IsometricPavilion3D dark />
+            </Reveal>
+
+            <Reveal delay={1}>
+              <IsometricPavilion3D dark />
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 3. Poster-1 "A New Name. A New Chapter." Band */}
-      <section className="rm-chapter-band">
-        <ContourLines position="top-right" color="#EFA724" opacity={0.34} />
-        <ContourLines position="bottom-left" color="#EFA724" opacity={0.22} />
-
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
-            <div className="stack-lg">
-              <div>
-                <h2 className="rm-chapter-title" style={{ color: '#141210' }}>A NEW NAME.</h2>
-                <h2 className="rm-chapter-title" style={{ color: '#9A3208' }}>A NEW CHAPTER.</h2>
-              </div>
-              <p className="m-lead" style={{ fontSize: 16, marginTop: 0 }}>
-                Led personally by <strong>{STUDIO.leadName}</strong>, Rachnamudra unites structural engineering rigor with serene, timeless spatial design. Every column grid, false ceiling, stone slab, and lighting wash is resolved together before execution begins.
-              </p>
-
-              <div
-                className="card-subtle"
-                style={{
-                  padding: '20px 24px',
-                  borderLeft: '4px solid #9A3208',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 6,
-                }}
-              >
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, color: '#9A3208', letterSpacing: '0.01em' }}>
-                  {STUDIO.leadName.toUpperCase()}
-                </div>
-                <div style={{ fontSize: 13.5, fontWeight: 600, color: '#141210', letterSpacing: '0.04em' }}>
-                  M.TECH STRUCTURE (PURSUING)
-                </div>
-                <div>
-                  <GoldRuleLabel size={11.5}>B.E. CIVIL</GoldRuleLabel>
-                </div>
-              </div>
-
-              <div className="row wrap" style={{ gap: 10 }}>
-                <Link to="/about" className="btn btn-primary btn-pill">About the Studio</Link>
-                <Link to="/pricing" className="btn btn-secondary btn-pill">View Packages &amp; Fees</Link>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
-              <div
-                style={{
-                  width: '100%',
-                  maxWidth: 420,
-                  borderRadius: 24,
-                  overflow: 'hidden',
-                  boxShadow: 'var(--shadow-lg)',
-                  border: '1px solid var(--border-subtle)',
-                  background: '#fff',
-                }}
-              >
-                <img src="/brand/poster-chapter.jpg" alt="Rachnamudra — A New Name, A New Chapter" className="img-cover" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Interactive Before / After Transformation Slider */}
-      <section className="m-section" style={{ paddingTop: 56, paddingBottom: 36 }}>
+      {/* 6. Raw Shell to Finished Space — Gallery Transformation Slider */}
+      <section className="mono-section mono-section-surface">
         <div className="container">
-          <div className="card" style={{ padding: 18, borderRadius: 24, boxShadow: 'var(--shadow-md)' }}>
-            <div className="row-between wrap" style={{ padding: '4px 8px 16px', gap: 12 }}>
+          <Reveal>
+            <div className="row-between wrap" style={{ gap: 20, marginBottom: 30, alignItems: 'flex-end' }}>
               <div>
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, color: '#9A3208' }}>
-                  FROM RAW SHELL TO FINISHED SPACE
-                </div>
-                <div className="text-xs muted">Drag the divider to compare bare RCC site shell with completed Rachnamudra interiors.</div>
+                <span className="editorial-kicker" style={{ color: 'var(--brand-rust)' }}>
+                  Built Transformations
+                </span>
+                <h2 className="mono-h2-serif" style={{ marginTop: 12 }}>
+                  From raw RCC shell to{' '}
+                  <span className="font-editorial-italic">living sanctuary.</span>
+                </h2>
               </div>
               <div className="row wrap" style={{ gap: 6 }}>
                 {SLIDER_PRESETS.map((p) => (
-                  <button key={p.id} className={`chip ${activeSlide.id === p.id ? 'active' : ''}`} onClick={() => setActiveSlide(p)}>
+                  <button
+                    key={p.id}
+                    className={`chip ${activeSlide.id === p.id ? 'active' : ''}`}
+                    onClick={() => setActiveSlide(p)}
+                  >
                     {p.label}
                   </button>
                 ))}
               </div>
             </div>
-            <BeforeAfterSlider
-              beforeSrc="/generated/before-empty-room.jpg"
-              afterSrc={activeSlide.after}
-              beforeLabel="Site Shell"
-              afterLabel={activeSlide.label}
-              aspectRatio="16 / 8.8"
-            />
-          </div>
-        </div>
-      </section>
+          </Reveal>
 
-      {/* 5. Digital Studio Capabilities Strip */}
-      <section className="m-section-sm">
-        <div className="container">
-          <div className="m-section-head center">
-            <GoldRuleLabel size={11} color="#9A3208">Interactive Studio Portal</GoldRuleLabel>
-            <h2 className="m-h2" style={{ marginTop: 12 }}>30 connected pages for clients &amp; site teams.</h2>
-            <p className="m-lead" style={{ fontSize: 15 }}>Review 2D/3D floor plans, swap finishes, compare revisions side-by-side, inspect BOQ estimates, and approve drawings in one workspace.</p>
-          </div>
-          <div className="grid-4">
-            {[
-              ['sparkles', 'Design Studio Canvas', 'Interactive room concepting with clickable material & furniture swaps.', '/app/studio'],
-              ['floorplan', '2D / 3D Floor Plan', 'Drag-and-drop layouts, dimensions in ft/m, and isometric cutaway view.', '/app/floor-plan'],
-              ['sun', 'Lighting Study', 'Simulate morning, dusk, and 2700K indirect cove glow across rooms.', '/app/lighting'],
-              ['receipt', 'BOQ & Spec Sheet', 'Live quantity schedule, budget swap savings & CSV procurement export.', '/app/shopping-list'],
-            ].map(([icon, title, desc, to]) => (
-              <Link key={title} to={to} className="card card-padded card-interactive stack" style={{ gap: 10 }}>
-                <span className="m-dropdown-icon" style={{ background: 'var(--accent-soft)', color: 'var(--brand-rust)', width: 42, height: 42 }}>
-                  <Icon name={icon} size={19} />
-                </span>
-                <h3 style={{ fontSize: 16 }}>{title}</h3>
-                <p className="text-xs">{desc}</p>
-                <span className="row text-xs" style={{ fontWeight: 700, color: '#9A3208', marginTop: 'auto' }}>
-                  Open Tool <Icon name="arrowRight" size={13} />
-                </span>
+          <Reveal delay={1}>
+            <div
+              style={{
+                padding: 12,
+                borderRadius: 18,
+                background: '#161412',
+                border: '1px solid rgba(200, 162, 103, 0.22)',
+                boxShadow: 'var(--shadow-lg)',
+              }}
+            >
+              <BeforeAfterSlider
+                beforeSrc="/generated/before-empty-room.jpg"
+                afterSrc={activeSlide.after}
+                beforeLabel="Raw Site Shell"
+                afterLabel={activeSlide.label}
+                aspectRatio="16 / 8.6"
+              />
+            </div>
+            <div className="row-between wrap" style={{ marginTop: 16 }}>
+              <span className="font-mono text-xs muted" style={{ letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                Drag divider to compare site shell with completed interior
+              </span>
+              <Link to="/showcase" className="row text-xs" style={{ color: 'var(--brand-rust)', fontWeight: 600 }}>
+                Explore full Before &amp; After archive <Icon name="arrowRight" size={13} />
               </Link>
-            ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 7. The Principal & Studio Ethos */}
+      <section className="mono-section mono-section-ivory">
+        <ContourLines position="bottom-left" color="#C8A267" opacity={0.16} />
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.05fr)', gap: 58, alignItems: 'center' }} className="home-principal-grid">
+            <Reveal className="stack-lg">
+              <span className="editorial-kicker" style={{ color: 'var(--brand-rust)' }}>
+                The Principal
+              </span>
+              <h2 className="mono-display-serif" style={{ fontSize: 'clamp(36px, 4.4vw, 60px)' }}>
+                Precision of a structural engineer.{' '}
+                <span className="font-editorial-italic" style={{ color: 'var(--brand-rust)' }}>
+                  Eye of an architect.
+                </span>
+              </h2>
+              <p className="m-lead" style={{ fontSize: 15.5, marginTop: 0 }}>
+                Founded and personally led by <strong>{STUDIO.leadName}</strong>, Rachnamudra resolves column grids, false ceilings, stone slabs, and concealed lighting as a single coherent architecture — eliminating friction between design drawings and site execution.
+              </p>
+
+              <div
+                style={{
+                  padding: '22px 0',
+                  borderTop: '1px solid var(--border-default)',
+                  borderBottom: '1px solid var(--border-default)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 6,
+                }}
+              >
+                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 28, fontWeight: 500, color: 'var(--ink-primary)', lineHeight: 1.1 }}>
+                  {STUDIO.leadName}
+                </div>
+                <div className="font-mono" style={{ fontSize: 10.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--brand-rust)', marginTop: 2 }}>
+                  M.Tech Structure (Pursuing) · B.E. Civil
+                </div>
+              </div>
+
+              <div className="row wrap" style={{ gap: 10 }}>
+                <Link to="/about" className="btn btn-primary btn-pill">About the Practice</Link>
+                <Link to="/pricing" className="btn btn-secondary btn-pill">Packages &amp; Fees</Link>
+              </div>
+            </Reveal>
+
+            <Reveal delay={1}>
+              <div className="principal-mosaic">
+                <div className="principal-photo-main">
+                  <img src="/rooms/room-4-suite.jpg" alt="Primary suite with warm oak joinery" className="img-cover" loading="lazy" />
+                </div>
+                <div className="principal-photo-inset">
+                  <img src="/rooms/room-6-bath.jpg" alt="Honed limestone sanctuary bath" className="img-cover" loading="lazy" />
+                </div>
+              </div>
+              <div className="row-between" style={{ marginTop: 14, fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '0.16em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
+                <span>Fig. 05 — Primary Suite</span>
+                <span>Fig. 06 — Limestone Bath</span>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 6. Poster-2 Direct Connect / Follow Us Band */}
-      <section className="m-section-sm">
+      {/* 8. Materiality & Portfolio Archive Index */}
+      <section className="mono-section mono-section-surface">
         <div className="container">
-          <div
-            style={{
-              position: 'relative',
-              overflow: 'hidden',
-              borderRadius: 28,
-              background: 'linear-gradient(135deg, #FFFFFF 0%, #FAF5EC 100%)',
-              border: '1.5px solid rgba(154,50,8,0.16)',
-              padding: '48px 36px',
-              boxShadow: 'var(--shadow-md)',
-            }}
-          >
-            <ContourLines position="top-left" color="#EFA724" opacity={0.28} />
-            <ContourLines position="bottom-right" color="#EFA724" opacity={0.28} />
-            <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: 680, margin: '0 auto' }} className="stack">
-              <div style={{ display: 'flex', justifyContent: 'center' }}>
-                <PosterMonogramLockup size={64} showSub={false} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.02fr) minmax(0, 1fr)', gap: 56, alignItems: 'center' }} className="home-portal-grid">
+            <Reveal>
+              <div style={{ borderRadius: 12, overflow: 'hidden', border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-md)', aspectRatio: '16 / 10' }}>
+                <img src="/portfolio/material-stone-craft.jpg" alt="Travertine, fluted teak, terracotta, brass, limewash and concrete sample study" className="img-cover" loading="lazy" />
               </div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 32, color: '#9A3208', letterSpacing: '0.02em' }}>
-                FOLLOW &amp; CONNECT WITH US
+              <div className="row-between" style={{ marginTop: 12, fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '0.16em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
+                <span>Material Specimen Board</span>
+                <span>Travertine · Teak · Terracotta · Brass</span>
               </div>
-              <div style={{ height: 2, background: '#EFA724', width: 220, margin: '0 auto' }} />
+            </Reveal>
 
-              <div className="stack-sm" style={{ alignItems: 'center', fontSize: 15, fontWeight: 600, color: '#141210', marginTop: 8 }}>
-                <a href={STUDIO.instagramUrl} target="_blank" rel="noreferrer" className="row" style={{ gap: 10 }}>
-                  <Icon name="globe" size={18} style={{ color: '#9A3208' }} /> RACHNAMUDRA_DESIGNS
-                </a>
-                <a href="tel:+919623816826" className="row" style={{ gap: 10 }}>
-                  <Icon name="phone" size={18} style={{ color: '#9A3208' }} /> 9623816826 / 9119421762
-                </a>
-                <a href={`mailto:${STUDIO.email}`} className="row" style={{ gap: 10 }}>
-                  <Icon name="mail" size={18} style={{ color: '#9A3208' }} /> RACHNAMUDRADESIGNS@GMAIL.COM
-                </a>
+            <Reveal delay={1} className="stack-lg">
+              <div>
+                <span className="editorial-kicker" style={{ color: 'var(--brand-rust)' }}>
+                  Archive &amp; Craft
+                </span>
+                <h2 className="mono-h2-serif" style={{ marginTop: 14 }}>
+                  Explore our work, drawings &amp;{' '}
+                  <span className="font-editorial-italic">material craft.</span>
+                </h2>
               </div>
 
-              <div className="row wrap" style={{ justifyContent: 'center', marginTop: 14, gap: 12 }}>
-                <a
-                  href={`https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent('Hello Rachnamudra, I saw your website and want to discuss a project.')}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-accent btn-lg btn-pill"
+              <div>
+                {CRAFT_LINKS.map((cap) => (
+                  <Link key={cap.num} to={cap.to} className="capability-row">
+                    <span className="capability-num">{cap.num}</span>
+                    <div>
+                      <div style={{ fontFamily: 'var(--font-serif)', fontSize: 23, fontWeight: 400, lineHeight: 1.15, color: 'var(--ink-primary)' }}>
+                        {cap.title}
+                      </div>
+                      <div className="text-xs muted" style={{ marginTop: 4, lineHeight: 1.55 }}>
+                        {cap.desc}
+                      </div>
+                    </div>
+                    <span className="capability-row-arrow">
+                      <Icon name="arrowRight" size={14} />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Private Consultation Folio Card */}
+      <section className="mono-section-tight mono-section-ivory" style={{ paddingBottom: 'clamp(76px, 8vw, 118px)' }}>
+        <div className="container">
+          <Reveal>
+            <div className="folio-card">
+              <span className="folio-corner tl" />
+              <span className="folio-corner tr" />
+              <span className="folio-corner bl" />
+              <span className="folio-corner br" />
+              <ContourLines position="top-left" color="#C8A267" opacity={0.14} />
+              <ContourLines position="bottom-right" color="#C8A267" opacity={0.14} />
+
+              <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: 660, margin: '0 auto' }} className="stack-lg">
+                <div style={{ display: 'flex', justifyContent: 'center' }}>
+                  <PosterMonogramLockup size={54} showSub={false} />
+                </div>
+                <div>
+                  <GoldRuleLabel size={10} color="#7D3317" ruleColor="#C8A267">
+                    Private Consultation
+                  </GoldRuleLabel>
+                  <h2 className="mono-display-serif" style={{ marginTop: 16, fontSize: 'clamp(36px, 4.6vw, 62px)' }}>
+                    Begin a quiet conversation{' '}
+                    <span className="font-editorial-italic" style={{ color: 'var(--brand-rust)' }}>
+                      about your site.
+                    </span>
+                  </h2>
+                </div>
+
+                <div
+                  className="row wrap"
+                  style={{
+                    justifyContent: 'center',
+                    gap: '12px 28px',
+                    fontSize: 13.5,
+                    color: 'var(--ink-secondary)',
+                    paddingTop: 4,
+                  }}
                 >
-                  Chat on WhatsApp
-                </a>
-                <Link to="/contact" className="btn btn-secondary btn-lg btn-pill">
-                  Book Site Visit
-                </Link>
+                  <a href={STUDIO.instagramUrl} target="_blank" rel="noreferrer" className="row" style={{ gap: 8 }}>
+                    <Icon name="globe" size={15} style={{ color: 'var(--brand-rust)' }} /> {STUDIO.instagramHandle}
+                  </a>
+                  <a href="tel:+919623816826" className="row" style={{ gap: 8 }}>
+                    <Icon name="phone" size={15} style={{ color: 'var(--brand-rust)' }} /> 9623816826 / 9119421762
+                  </a>
+                  <a href={`mailto:${STUDIO.email}`} className="row" style={{ gap: 8 }}>
+                    <Icon name="mail" size={15} style={{ color: 'var(--brand-rust)' }} /> {STUDIO.email}
+                  </a>
+                </div>
+
+                <div className="row wrap" style={{ justifyContent: 'center', gap: 12, marginTop: 6 }}>
+                  <a
+                    href={`https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent('Hello Rachnamudra, I saw your website and would like to discuss a project.')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-primary btn-lg btn-pill"
+                  >
+                    Chat on WhatsApp
+                    <Icon name="arrowRight" size={15} />
+                  </a>
+                  <Link to="/contact" className="btn btn-secondary btn-lg btn-pill">
+                    Book Site Visit
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
+
+      <style>{`
+        @media (max-width: 960px) {
+          .home-manifesto-grid,
+          .home-3d-grid,
+          .home-principal-grid,
+          .home-portal-grid {
+            grid-template-columns: 1fr !important;
+            gap: 36px !important;
+          }
+        }
+      `}</style>
     </MarketingShell>
   );
 }

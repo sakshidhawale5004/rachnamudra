@@ -12,9 +12,9 @@ const SERVICE_TABS = [
     icon: 'building',
     title: 'Site-responsive homes, villas & structural design drawn together.',
     desc: 'From plot analysis and municipal approval plans to RCC structural detailing and iconic elevations — engineered under M.Tech Structural expertise.',
-    image: '/rooms/room-0-entry.jpg',
+    image: '/portfolio/villa-courtyard-facade.jpg',
     bullets: ['Site feasibility, sun-path & Vastu planning', 'Complete RCC structural drawings & load checks', '3D massing & facade elevations', 'Municipal & sanction drawing support'],
-    link: '/app/projects',
+    link: '/work',
   },
   {
     id: 'interiors',
@@ -22,9 +22,9 @@ const SERVICE_TABS = [
     icon: 'sparkles',
     title: 'Quiet luxury interiors tailored room by room.',
     desc: 'Furniture layouts, fluted timber joinery, stone finishes, ceiling coves, and layered lighting harmonized as one cohesive home.',
-    image: '/rooms/room-1-living.jpg',
-    bullets: ['Interactive concept canvas & hotspot swaps', 'Custom kitchen, wardrobe & millwork details', 'Warm 2700K indirect lighting studies', 'Material sample boards & finish schedules'],
-    link: '/app/studio',
+    image: '/portfolio/luxury-kitchen-walnut.jpg',
+    bullets: ['Custom kitchen, wardrobe & millwork details', 'Warm 2700K indirect lighting studies', 'Material sample boards & finish schedules', 'Turnkey styling & handover coordination'],
+    link: '/work/travertine-culinary-suite',
   },
   {
     id: 'planning',
@@ -32,9 +32,9 @@ const SERVICE_TABS = [
     icon: 'floorplan',
     title: 'Space planning & working drawings settled before ground breaks.',
     desc: 'Accurate 2D CAD floor plans, electrical/plumbing coordination, and 3D cutaway walkthroughs prevent costly mid-construction surprises.',
-    image: '/generated/floorplan-3d-cutaway.jpg',
-    bullets: ['Editable 2D/3D spatial layouts in ft & m', '36-inch circulation & ergonomics checks', 'MEP, lighting & false-ceiling working sheets', 'DXF & PDF drawing delivery packs'],
-    link: '/app/floor-plan',
+    image: '/portfolio/structural-blueprint-model.jpg',
+    bullets: ['Editable 2D/3D spatial layouts in ft & m', 'Circulation & ergonomics checks', 'MEP, lighting & false-ceiling working sheets', 'DXF & PDF drawing delivery packs'],
+    link: '/drawings',
   },
   {
     id: 'execution',
@@ -58,20 +58,20 @@ export function FeaturesPage() {
         variant="editorial"
         crumb="Services & Process"
         kicker="Our Four Pillars"
-        title="ARCHITECTURE, INTERIORS,"
+        title="Architecture, interiors,"
         accentWord="planning & execution."
         subtitle="Design and build under one accountable studio led by Er. Rushikesh Pandurang Shitole — M.Tech Structure (Pursuing) · B.E. Civil."
         image="/rooms/room-0-entry.jpg"
         actions={
           <>
-            <Link to="/contact" className="btn btn-lg btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}>Start a Brief</Link>
-            <Link to="/app/studio" className="btn btn-outline-light btn-lg btn-pill">Open Studio Canvas</Link>
+            <Link to="/contact" className="btn btn-gold btn-lg btn-pill">Start a Brief</Link>
+            <Link to="/work" className="btn btn-outline-light btn-lg btn-pill">View Selected Works</Link>
           </>
         }
       />
 
-      <section className="m-section" style={{ paddingBottom: 40, paddingTop: 48, position: 'relative', overflow: 'hidden' }}>
-        <ContourLines position="top-right" color="#EFA724" opacity={0.28} />
+      <section className="mono-section-tight mono-section-ivory" style={{ position: 'relative', overflow: 'hidden' }}>
+        <ContourLines position="top-right" color="#C8A267" opacity={0.16} />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
 
           <div className="row" style={{ justifyContent: 'center', marginBottom: 32 }}>
@@ -85,7 +85,7 @@ export function FeaturesPage() {
             </div>
           </div>
 
-          <div className="card" style={{ padding: 28, borderTop: '3px solid #9A3208' }}>
+          <div className="card" style={{ padding: 34, borderColor: 'var(--border-default)', boxShadow: 'var(--shadow-sm)' }}>
             <div className="grid-2" style={{ gap: 40, alignItems: 'center' }}>
               <div>
                 <span className="badge badge-accent" style={{ marginBottom: 12 }}>{current.label}</span>
@@ -116,12 +116,12 @@ export function FeaturesPage() {
         <div className="container">
           <div className="grid-3">
             {[
-              ['sun', 'Lighting Study', 'Preview dawn, noon, dusk & 2700K cove grazing before ordering fixtures.', '/app/lighting'],
-              ['palette', 'Materials & Finishes', 'Compare stone slabs, honey oak, limewash plaster & brass palettes.', '/app/materials'],
-              ['board', 'Client Moodboards', 'Organize textures, joinery references & site notes per room.', '/app/moodboards'],
-              ['wallet', 'Cost Estimator', 'Estimate budgets across Essential, Classic & Signature finish tiers.', '/app/budget'],
-              ['chart', 'Studio Metrics', 'Track milestone velocity, site approvals & finish swap savings.', '/app/analytics'],
-              ['download', 'Drawings & Exports', 'Access 4K renders, DXF working drawings, PDF decks & BOQ sheets.', '/app/exports'],
+              ['folder', 'Selected Works', 'Browse 08 complete residential, hospitality & commercial case studies.', '/work'],
+              ['sun', 'Light & Atmosphere', 'Preview dawn, noon, dusk & 2700K cove grazing across built rooms.', '/lighting'],
+              ['palette', 'Materiality & Finishes', 'Compare stone slabs, walnut, limewash plaster, terracotta & brass.', '/materials'],
+              ['floorplan', 'Plans & Structure', 'Review basswood massing models, 3D cutaways & GFC drafting sets.', '/drawings'],
+              ['compare', 'Before & After', 'Drag dividers to compare raw RCC site shells with finished interiors.', '/showcase'],
+              ['creditCard', 'Packages & Fees', 'Explore transparent planning, interior, structural & turnkey scopes.', '/pricing'],
             ].map(([icon, title, desc, to]) => (
               <Link key={title} to={to} className="card card-padded card-interactive stack" style={{ gap: 10 }}>
                 <div className="m-dropdown-icon" style={{ width: 40, height: 40, background: 'var(--accent-soft)', color: '#9A3208' }}>

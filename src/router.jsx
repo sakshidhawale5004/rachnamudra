@@ -29,6 +29,11 @@ export function matchRoute(pattern, pathname) {
   const normPattern = normalizePath(pattern);
   const normPath = normalizePath(pathname);
   if (normPattern === '*') return {};
+  if (normPattern.endsWith('/*')) {
+    const prefix = normalizePath(normPattern.slice(0, -2));
+    if (normPath === prefix || normPath.startsWith(`${prefix}/`)) return {};
+    return null;
+  }
   const pParts = normPattern.split('/').filter(Boolean);
   const aParts = normPath.split('/').filter(Boolean);
   if (pParts.length !== aParts.length) return null;

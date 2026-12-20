@@ -54,7 +54,7 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
       const total = Math.max(1, section.offsetHeight - window.innerHeight);
       const progress = Math.min(Math.max(-rect.top / total, 0), 1);
       scrollTargetRef.current = progress * (N - 1);
-      onHeaderSolidChange?.(rect.bottom < 78);
+      onHeaderSolidChange?.(rect.bottom < 110);
     };
 
     const onPointerMove = (e) => {
@@ -115,10 +115,10 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // Auto-walk gently scrolls downward through the residence
+      // Auto-walk briskly and smoothly downward through the residence
       if (autoPlayRef.current) {
         const total = Math.max(1, section.offsetHeight - window.innerHeight);
-        const speedPx = (total / ((N - 1) * 3.8)) * dt;
+        const speedPx = (total / ((N - 1) * 2.1)) * dt;
         const maxScroll = section.offsetTop + total;
         const nextY = window.scrollY + speedPx;
         if (nextY >= maxScroll) {
@@ -130,8 +130,8 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
         }
       }
 
-      // Damped interpolation for buttery cinema inertia
-      const lerpFactor = reducedMotionRef.current ? 1 : 0.09;
+      // Damped interpolation for buttery cinema inertia (slightly snappier during Play tour)
+      const lerpFactor = reducedMotionRef.current ? 1 : autoPlayRef.current ? 0.14 : 0.09;
       scrollCurrentRef.current +=
         (scrollTargetRef.current - scrollCurrentRef.current) * lerpFactor;
       if (Math.abs(scrollTargetRef.current - scrollCurrentRef.current) < 0.0004) {
@@ -324,6 +324,7 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
 
         <div className="walk-scrim" aria-hidden="true" />
         <div ref={sideScrimRef} className="walk-side-scrim" aria-hidden="true" />
+        <div className="walk-grain" aria-hidden="true" />
 
         {ROOMS.map((room, i) => (
           <div

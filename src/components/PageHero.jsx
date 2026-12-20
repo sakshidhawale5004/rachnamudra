@@ -4,7 +4,7 @@ import { FloatingRings3D, TiltCard3D } from './Spatial3D.jsx';
 import { Link } from '../router.jsx';
 import { Icon } from './Icons.jsx';
 
-/* Unique Architectural Hero Component for every public page (5 distinct layouts) */
+/* Cohesive Architectural Monograph Hero Variants (5 distinct layouts) */
 export function PageHero({
   variant = 'editorial', // 'editorial' | 'diagonal' | 'architectural' | 'spotlight' | 'mahogany'
   kicker,
@@ -21,42 +21,42 @@ export function PageHero({
       <section className="ph-wrap ph-editorial">
         {image && <img src={image} alt="" className="ph-editorial-bg" />}
         <div className="ph-editorial-scrim" />
-        <ContourLines position="top-right" color="#EFA724" opacity={0.22} />
+        <ContourLines position="top-right" color="#C8A267" opacity={0.18} />
         <div className="container" style={{ position: 'relative', zIndex: 3 }}>
           {crumb && (
-            <div className="ph-crumb" style={{ color: '#f4c185' }}>
+            <div className="ph-crumb" style={{ color: '#E8CFA3' }}>
               <Link to="/">Rachnamudra</Link> <span>/</span> <span>{crumb}</span>
             </div>
           )}
           {kicker && (
-            <div style={{ marginBottom: 12 }}>
-              <GoldRuleLabel size={11} color="#f4c185">{kicker}</GoldRuleLabel>
+            <div style={{ marginBottom: 14 }}>
+              <GoldRuleLabel size={10} color="#E8CFA3" ruleColor="#C8A267">{kicker}</GoldRuleLabel>
             </div>
           )}
           <h1
             style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(34px, 5vw, 66px)',
-              fontWeight: 800,
-              lineHeight: 1.02,
-              letterSpacing: '-0.03em',
+              fontFamily: 'var(--font-serif)',
+              fontSize: 'clamp(40px, 5.4vw, 72px)',
+              fontWeight: 400,
+              lineHeight: 0.98,
+              letterSpacing: '-0.025em',
               maxWidth: 880,
               textWrap: 'balance',
             }}
           >
             {title}{' '}
             {accentWord && (
-              <span className="font-editorial-italic" style={{ color: '#F4C185', fontWeight: 500, fontSize: '1.12em' }}>
+              <span className="font-editorial-italic" style={{ color: '#E8CFA3' }}>
                 {accentWord}
               </span>
             )}
           </h1>
           {subtitle && (
-            <p style={{ color: 'rgba(250,248,245,0.84)', fontSize: 16.5, maxWidth: 620, marginTop: 16, lineHeight: 1.6 }}>
+            <p style={{ color: 'rgba(246,243,238,0.82)', fontSize: 16, maxWidth: 600, marginTop: 18, lineHeight: 1.65 }}>
               {subtitle}
             </p>
           )}
-          {actions && <div className="row wrap" style={{ marginTop: 26, gap: 10 }}>{actions}</div>}
+          {actions && <div className="row wrap" style={{ marginTop: 28, gap: 10 }}>{actions}</div>}
         </div>
       </section>
     );
@@ -66,26 +66,27 @@ export function PageHero({
     return (
       <section className="ph-wrap ph-diagonal">
         <div className="ph-diagonal-slab" />
-        <ContourLines position="bottom-left" color="#EFA724" opacity={0.34} />
+        <ContourLines position="bottom-left" color="#C8A267" opacity={0.18} />
         <div className="container" style={{ position: 'relative', zIndex: 3 }}>
-          <div className="grid-2" style={{ gap: 40, alignItems: 'center' }}>
+          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
             <div>
               {crumb && (
-                <div className="ph-crumb" style={{ color: '#9A3208' }}>
+                <div className="ph-crumb" style={{ color: '#7D3317' }}>
                   <Link to="/">Rachnamudra</Link> <span>/</span> <span>{crumb}</span>
                 </div>
               )}
-              {kicker && <div style={{ marginBottom: 12 }}><GoldRuleLabel size={11} color="#9A3208">{kicker}</GoldRuleLabel></div>}
-              <h1 className="rm-chapter-title" style={{ color: '#141210' }}>
-                {title} {accentWord && <span style={{ color: '#9A3208' }}>{accentWord}</span>}
+              {kicker && <div style={{ marginBottom: 14 }}><GoldRuleLabel size={10} color="#7D3317" ruleColor="#C8A267">{kicker}</GoldRuleLabel></div>}
+              <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(38px, 4.8vw, 64px)', fontWeight: 400, lineHeight: 1.0, letterSpacing: '-0.025em', color: '#141210' }}>
+                {title}{' '}
+                {accentWord && <span className="font-editorial-italic" style={{ color: '#8A3A1B' }}>{accentWord}</span>}
               </h1>
-              {subtitle && <p className="m-lead" style={{ fontSize: 15.5, maxWidth: 520 }}>{subtitle}</p>}
-              {actions && <div className="row wrap" style={{ marginTop: 24, gap: 10 }}>{actions}</div>}
+              {subtitle && <p className="m-lead" style={{ fontSize: 15.5, maxWidth: 500 }}>{subtitle}</p>}
+              {actions && <div className="row wrap" style={{ marginTop: 26, gap: 10 }}>{actions}</div>}
             </div>
             <div>
               {rightSlot || (image && (
                 <TiltCard3D>
-                  <div style={{ borderRadius: 20, overflow: 'hidden', border: '4px solid #fff', boxShadow: 'var(--shadow-lg)' }}>
+                  <div style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid rgba(200,162,103,0.28)', boxShadow: 'var(--shadow-lg)' }}>
                     <img src={image} alt={title} className="img-cover" style={{ aspectRatio: '16/10' }} />
                   </div>
                 </TiltCard3D>
@@ -100,31 +101,31 @@ export function PageHero({
   if (variant === 'architectural') {
     return (
       <section className="ph-wrap ph-architectural">
-        <FloatingRings3D style={{ top: -60, right: '8%' }} />
+        <FloatingRings3D style={{ top: -70, right: '8%' }} />
         <div className="container" style={{ position: 'relative', zIndex: 3 }}>
-          <div className="grid-2" style={{ gap: 42, alignItems: 'center' }}>
+          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
             <div>
               {crumb && (
-                <div className="ph-crumb" style={{ color: '#9A3208' }}>
+                <div className="ph-crumb" style={{ color: '#7D3317' }}>
                   <Link to="/">Rachnamudra</Link> <span>/</span> <span>{crumb}</span>
                 </div>
               )}
-              {kicker && <div style={{ marginBottom: 12 }}><GoldRuleLabel size={11} color="#9A3208">{kicker}</GoldRuleLabel></div>}
-              <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 4.3vw, 56px)', fontWeight: 800, lineHeight: 1.04, letterSpacing: '-0.03em' }}>
+              {kicker && <div style={{ marginBottom: 14 }}><GoldRuleLabel size={10} color="#7D3317" ruleColor="#C8A267">{kicker}</GoldRuleLabel></div>}
+              <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(38px, 4.8vw, 66px)', fontWeight: 400, lineHeight: 1.0, letterSpacing: '-0.025em' }}>
                 {title}{' '}
                 {accentWord && (
-                  <span className="font-editorial-italic" style={{ color: '#9A3208', fontWeight: 600, fontSize: '1.14em' }}>
+                  <span className="font-editorial-italic" style={{ color: '#8A3A1B' }}>
                     {accentWord}
                   </span>
                 )}
               </h1>
-              {subtitle && <p className="m-lead" style={{ fontSize: 15.5 }}>{subtitle}</p>}
-              {actions && <div className="row wrap" style={{ marginTop: 24, gap: 10 }}>{actions}</div>}
+              {subtitle && <p className="m-lead" style={{ fontSize: 15.5, maxWidth: 520 }}>{subtitle}</p>}
+              {actions && <div className="row wrap" style={{ marginTop: 26, gap: 10 }}>{actions}</div>}
             </div>
             <div>
               {rightSlot || (image && (
                 <TiltCard3D>
-                  <div className="aspect-16-10" style={{ borderRadius: 22, boxShadow: 'var(--shadow-lg)', border: '1px solid rgba(154,50,8,0.16)', background: '#faf8f5' }}>
+                  <div className="aspect-16-10" style={{ borderRadius: 14, boxShadow: 'var(--shadow-lg)', border: '1px solid var(--border-default)', background: '#f6f3ee' }}>
                     <img src={image} alt={title} className="img-cover" />
                   </div>
                 </TiltCard3D>
@@ -139,27 +140,28 @@ export function PageHero({
   if (variant === 'mahogany') {
     return (
       <section className="ph-wrap ph-mahogany">
-        <ContourLines position="top-left" color="#EFA724" opacity={0.28} />
+        <ContourLines position="top-left" color="#C8A267" opacity={0.18} />
         <FloatingRings3D style={{ bottom: -90, left: '6%' }} />
         <div className="container" style={{ position: 'relative', zIndex: 3 }}>
-          <div className="grid-2" style={{ gap: 44, alignItems: 'center' }}>
+          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
             <div>
               {crumb && (
-                <div className="ph-crumb" style={{ color: '#f4c185' }}>
+                <div className="ph-crumb" style={{ color: '#E8CFA3' }}>
                   <Link to="/">Rachnamudra</Link> <span>/</span> <span>{crumb}</span>
                 </div>
               )}
-              {kicker && <div style={{ marginBottom: 12 }}><GoldRuleLabel size={11} color="#f4c185">{kicker}</GoldRuleLabel></div>}
-              <h1 className="rm-poster-headline" style={{ fontSize: 'clamp(32px, 4.4vw, 56px)' }}>
-                {title} {accentWord && <span className="warm">{accentWord}</span>}
+              {kicker && <div style={{ marginBottom: 14 }}><GoldRuleLabel size={10} color="#E8CFA3" ruleColor="#C8A267">{kicker}</GoldRuleLabel></div>}
+              <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(38px, 4.9vw, 66px)', fontWeight: 400, lineHeight: 1.0, letterSpacing: '-0.025em', color: '#fdfcfa' }}>
+                {title}{' '}
+                {accentWord && <span className="font-editorial-italic" style={{ color: '#E8CFA3' }}>{accentWord}</span>}
               </h1>
-              {subtitle && <p style={{ color: 'rgba(250,248,245,0.84)', marginTop: 16, fontSize: 15.5, lineHeight: 1.6 }}>{subtitle}</p>}
-              {actions && <div className="row wrap" style={{ marginTop: 26, gap: 10 }}>{actions}</div>}
+              {subtitle && <p style={{ color: 'rgba(246,243,238,0.78)', marginTop: 18, fontSize: 15.5, lineHeight: 1.65, maxWidth: 500 }}>{subtitle}</p>}
+              {actions && <div className="row wrap" style={{ marginTop: 28, gap: 10 }}>{actions}</div>}
             </div>
             <div>
               {rightSlot || (image && (
                 <TiltCard3D>
-                  <div className="aspect-16-10" style={{ borderRadius: 22, border: '1px solid rgba(239,167,36,0.35)', boxShadow: '0 26px 60px rgba(0,0,0,0.35)' }}>
+                  <div className="aspect-16-10" style={{ borderRadius: 14, border: '1px solid rgba(200,162,103,0.28)', boxShadow: '0 28px 64px rgba(0,0,0,0.38)' }}>
                     <img src={image} alt={title} className="img-cover" />
                   </div>
                 </TiltCard3D>
@@ -171,28 +173,28 @@ export function PageHero({
     );
   }
 
-  // Spotlight (centered minimal ivory gallery hero)
+  // Spotlight (centered minimal alabaster gallery hero)
   return (
     <section className="ph-wrap ph-spotlight">
-      <ContourLines position="top-right" color="#EFA724" opacity={0.28} />
-      <FloatingRings3D style={{ top: -80, left: '50%', transform: 'translateX(-50%)' }} />
+      <ContourLines position="top-right" color="#C8A267" opacity={0.18} />
+      <FloatingRings3D style={{ top: -85, left: '50%', transform: 'translateX(-50%)' }} />
       <div className="container" style={{ position: 'relative', zIndex: 3, maxWidth: 820 }}>
         {crumb && (
-          <div className="ph-crumb" style={{ color: '#9A3208' }}>
+          <div className="ph-crumb" style={{ color: '#7D3317' }}>
             <Link to="/">Rachnamudra</Link> <span>/</span> <span>{crumb}</span>
           </div>
         )}
-        {kicker && <div style={{ marginBottom: 14 }}><GoldRuleLabel size={11} color="#9A3208">{kicker}</GoldRuleLabel></div>}
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(34px, 4.6vw, 58px)', fontWeight: 800, lineHeight: 1.04, letterSpacing: '-0.03em', textWrap: 'balance' }}>
+        {kicker && <div style={{ marginBottom: 14 }}><GoldRuleLabel size={10} color="#7D3317" ruleColor="#C8A267">{kicker}</GoldRuleLabel></div>}
+        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(40px, 5vw, 68px)', fontWeight: 400, lineHeight: 1.0, letterSpacing: '-0.025em', textWrap: 'balance' }}>
           {title}{' '}
           {accentWord && (
-            <span className="font-editorial-italic" style={{ color: '#9A3208', fontWeight: 600, fontSize: '1.14em' }}>
+            <span className="font-editorial-italic" style={{ color: '#8A3A1B' }}>
               {accentWord}
             </span>
           )}
         </h1>
-        {subtitle && <p className="m-lead" style={{ margin: '16px auto 0', maxWidth: 620 }}>{subtitle}</p>}
-        {actions && <div className="row wrap" style={{ justifyContent: 'center', marginTop: 26, gap: 10 }}>{actions}</div>}
+        {subtitle && <p className="m-lead" style={{ margin: '18px auto 0', maxWidth: 600 }}>{subtitle}</p>}
+        {actions && <div className="row wrap" style={{ justifyContent: 'center', marginTop: 28, gap: 10 }}>{actions}</div>}
       </div>
     </section>
   );
@@ -206,13 +208,13 @@ export function AppPageHero({ kicker, title, subtitle, image, actions, backTo, b
       <div className="app-hero-scrim" />
       <div className="app-hero-content">
         {backTo && (
-          <Link to={backTo} className="row text-xs" style={{ color: '#f4c185', marginBottom: 8, gap: 4, fontWeight: 600 }}>
+          <Link to={backTo} className="row text-xs" style={{ color: '#E8CFA3', marginBottom: 10, gap: 4, fontWeight: 500 }}>
             <Icon name="chevronLeft" size={13} /> {backLabel || 'Back'}
           </Link>
         )}
         {kicker && (
           <div className="app-hero-kicker">
-            <span style={{ width: 16, height: 1.5, background: '#EFA724', display: 'inline-block' }} />
+            <span style={{ width: 18, height: 1, background: '#C8A267', display: 'inline-block' }} />
             <span>{kicker}</span>
           </div>
         )}

@@ -1,12 +1,12 @@
-import React from 'react';
-import { RouterProvider, RouteOutlet, Link } from './router.jsx';
+import React, { useEffect } from 'react';
+import { RouterProvider, RouteOutlet, Link, useNavigate } from './router.jsx';
 import { WorkspaceProvider } from './data/workspaceStore.jsx';
 import { CommandPalette } from './components/CommandPalette.jsx';
 import { ToastContainer } from './components/Toast.jsx';
 import { PageLoader } from './components/PageLoader.jsx';
 import { MarketingShell } from './components/MarketingShell.jsx';
 
-// Public Marketing & Discovery (10 pages)
+// Core Public & Editorial Pages
 import { HomePage } from './pages/marketing/HomePage.jsx';
 import { FeaturesPage } from './pages/marketing/FeaturesPage.jsx';
 import { PricingPage } from './pages/marketing/PricingPage.jsx';
@@ -18,80 +18,62 @@ import { BlogPage } from './pages/marketing/BlogPage.jsx';
 import { ContactPage } from './pages/marketing/ContactPage.jsx';
 import { HelpPage } from './pages/marketing/HelpPage.jsx';
 
-// Auth & Onboarding (1 page)
-import { LoginPage } from './pages/auth/LoginPage.jsx';
+// Built Works & Architectural Portfolio Showcase Pages
+import { WorkPage } from './pages/portfolio/WorkPage.jsx';
+import { WorkDetailPage } from './pages/portfolio/WorkDetailPage.jsx';
+import { DrawingsPage } from './pages/portfolio/DrawingsPage.jsx';
+import { MaterialsGalleryPage } from './pages/portfolio/MaterialsGalleryPage.jsx';
+import { LightingStudyPage } from './pages/portfolio/LightingStudyPage.jsx';
 
-// SaaS Workspace (19 pages)
-import { DashboardPage } from './pages/app/DashboardPage.jsx';
-import { ProjectsPage } from './pages/app/ProjectsPage.jsx';
-import { ProjectDetailPage } from './pages/app/ProjectDetailPage.jsx';
-import { StudioPage } from './pages/app/StudioPage.jsx';
-import { GenerateWizardPage } from './pages/app/GenerateWizardPage.jsx';
-import { FloorPlanPage } from './pages/app/FloorPlanPage.jsx';
-import { ComparePage } from './pages/app/ComparePage.jsx';
-import { RendersPage } from './pages/app/RendersPage.jsx';
-import { MaterialsPage } from './pages/app/MaterialsPage.jsx';
-import { LightingPage } from './pages/app/LightingPage.jsx';
-import { CatalogPage } from './pages/app/CatalogPage.jsx';
-import { MoodboardsPage } from './pages/app/MoodboardsPage.jsx';
-import { BudgetPage } from './pages/app/BudgetPage.jsx';
-import { ShoppingListPage } from './pages/app/ShoppingListPage.jsx';
-import { ClientsPage } from './pages/app/ClientsPage.jsx';
-import { TeamPage } from './pages/app/TeamPage.jsx';
-import { AnalyticsPage } from './pages/app/AnalyticsPage.jsx';
-import { ExportsPage } from './pages/app/ExportsPage.jsx';
-import { SettingsPage } from './pages/app/SettingsPage.jsx';
+function RedirectToWork() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    navigate('/work', { replace: true });
+  }, [navigate]);
+  return null;
+}
 
 const ROUTES = [
-  // Marketing (10)
   { path: '/', component: HomePage },
-  { path: '/features', component: FeaturesPage },
-  { path: '/pricing', component: PricingPage },
+
+  // Portfolio & Built Works
+  { path: '/work', component: WorkPage },
+  { path: '/work/:slug', component: WorkDetailPage },
   { path: '/showcase', component: ShowcasePage },
+  { path: '/drawings', component: DrawingsPage },
+  { path: '/materials', component: MaterialsGalleryPage },
+  { path: '/lighting', component: LightingStudyPage },
   { path: '/templates', component: TemplatesPage },
+
+  // Practice & Editorial
+  { path: '/features', component: FeaturesPage },
   { path: '/enterprise', component: EnterprisePage },
+  { path: '/pricing', component: PricingPage },
   { path: '/about', component: AboutPage },
   { path: '/blog', component: BlogPage },
-  { path: '/contact', component: ContactPage },
   { path: '/help', component: HelpPage },
+  { path: '/contact', component: ContactPage },
 
-  // Auth & Onboarding (1)
-  { path: '/login', component: LoginPage },
-
-  // SaaS Workspace (19)
-  { path: '/app', component: DashboardPage },
-  { path: '/app/projects', component: ProjectsPage },
-  { path: '/app/projects/:id', component: ProjectDetailPage },
-  { path: '/app/studio', component: StudioPage },
-  { path: '/app/generate', component: GenerateWizardPage },
-  { path: '/app/floor-plan', component: FloorPlanPage },
-  { path: '/app/compare', component: ComparePage },
-  { path: '/app/renders', component: RendersPage },
-  { path: '/app/materials', component: MaterialsPage },
-  { path: '/app/lighting', component: LightingPage },
-  { path: '/app/catalog', component: CatalogPage },
-  { path: '/app/moodboards', component: MoodboardsPage },
-  { path: '/app/budget', component: BudgetPage },
-  { path: '/app/shopping-list', component: ShoppingListPage },
-  { path: '/app/clients', component: ClientsPage },
-  { path: '/app/team', component: TeamPage },
-  { path: '/app/analytics', component: AnalyticsPage },
-  { path: '/app/exports', component: ExportsPage },
-  { path: '/app/settings', component: SettingsPage },
+  // Redirect retired CRM / Login routes seamlessly to Selected Works
+  { path: '/app', component: RedirectToWork },
+  { path: '/app/*', component: RedirectToWork },
+  { path: '/login', component: RedirectToWork },
 ];
 
 function NotFoundPage() {
   return (
     <MarketingShell>
-      <div className="container" style={{ padding: '120px 28px', textAlign: 'center' }}>
-        <span className="eyebrow">404 · Not Found</span>
-        <h1 className="m-display" style={{ fontSize: 48, marginTop: 12 }}>This room hasn&apos;t been drafted yet.</h1>
-        <p className="m-lead" style={{ maxWidth: 460, margin: '14px auto 28px' }}>
-          Head back to the Rachnamudra overview or jump straight into your studio workspace.
+      <div className="container" style={{ padding: '140px 28px', textAlign: 'center' }}>
+        <span className="editorial-kicker" style={{ color: 'var(--brand-rust)', justifyContent: 'center' }}>404 · Not Found</span>
+        <h1 className="mono-display-serif" style={{ fontSize: 'clamp(36px, 5vw, 56px)', marginTop: 16 }}>
+          This page hasn&apos;t been drafted yet.
+        </h1>
+        <p className="m-lead" style={{ maxWidth: 460, margin: '14px auto 30px' }}>
+          Return to the Rachnamudra monograph or explore our selected architectural works.
         </p>
         <div className="row" style={{ justifyContent: 'center', gap: 10 }}>
           <Link to="/" className="btn btn-secondary btn-pill">Back to Home</Link>
-          <Link to="/app" className="btn btn-primary btn-pill">Open Workspace</Link>
+          <Link to="/work" className="btn btn-primary btn-pill">Selected Works</Link>
         </div>
       </div>
     </MarketingShell>

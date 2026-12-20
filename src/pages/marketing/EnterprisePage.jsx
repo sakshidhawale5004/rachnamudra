@@ -24,8 +24,8 @@ export function EnterprisePage() {
         variant="mahogany"
         crumb="Turnkey Execution"
         kicker="Design & Build"
-        title="DESIGN & BUILD"
-        accentWord="UNDER ONE NAME."
+        title="Design & build"
+        accentWord="under one name."
         subtitle="Our civil and execution teams build exactly what Rachnamudra draws — backed by M.Tech Structural supervision, transparent BOQ pricing, and clean handovers."
         rightSlot={<IsometricPavilion3D dark />}
         actions={
@@ -34,24 +34,23 @@ export function EnterprisePage() {
               href={`https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent('Hello Rachnamudra, I want to schedule a site visit for turnkey execution.')}`}
               target="_blank"
               rel="noreferrer"
-              className="btn btn-lg btn-pill"
-              style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}
+              className="btn btn-gold btn-lg btn-pill"
             >
               Schedule Site Visit
             </a>
-            <Link to="/app/projects" className="btn btn-outline-light btn-lg btn-pill">View Active Sites</Link>
+            <Link to="/work" className="btn btn-outline-light btn-lg btn-pill">View Built Works</Link>
           </>
         }
       />
       <section className="m-section" style={{ paddingTop: 48, paddingBottom: 40 }}>
         <div className="container">
 
-          <div className="grid-3" style={{ marginTop: 52, gap: 16 }}>
+          <div className="grid-3" style={{ marginTop: 12, gap: 18 }}>
             {stages.map(([num, title, desc]) => (
-              <div key={num} className="card card-padded stack" style={{ gap: 8, borderTop: '3px solid #EFA724' }}>
-                <span className="font-mono text-xs" style={{ color: '#9A3208', fontWeight: 700 }}>{num}</span>
-                <h3 style={{ fontSize: 17 }}>{title}</h3>
-                <p className="text-xs">{desc}</p>
+              <div key={num} className="card card-padded stack" style={{ gap: 10 }}>
+                <span className="font-mono text-xs" style={{ color: 'var(--brand-gold)', letterSpacing: '0.16em' }}>{num}</span>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 25, fontWeight: 400 }}>{title}</h3>
+                <p className="text-xs" style={{ lineHeight: 1.6 }}>{desc}</p>
               </div>
             ))}
           </div>
@@ -60,10 +59,10 @@ export function EnterprisePage() {
             className="card-dark"
             style={{
               marginTop: 48,
-              padding: 36,
-              borderRadius: 24,
-              background: 'linear-gradient(145deg, #9A3208 0%, #551304 100%)',
-              border: '1px solid rgba(239,167,36,0.35)',
+              padding: 40,
+              borderRadius: 18,
+              background: 'linear-gradient(150deg, #181512 0%, #100e0c 100%)',
+              border: '1px solid rgba(200,162,103,0.24)',
             }}
           >
             <div className="grid-2" style={{ gap: 40, alignItems: 'center' }}>
@@ -84,7 +83,7 @@ export function EnterprisePage() {
                   <div className="text-xs" style={{ opacity: 0.78 }}>Design &amp; GFC</div>
                   <div className="kpi-value tabular" style={{ color: '#fff', marginTop: 6 }}>4–6 wks</div>
                 </div>
-                <div style={{ padding: 20, borderRadius: 16, background: 'rgba(239,167,36,0.22)', border: '1px solid rgba(239,167,36,0.45)' }}>
+                <div style={{ padding: 20, borderRadius: 12, background: 'rgba(200,162,103,0.14)', border: '1px solid rgba(200,162,103,0.36)' }}>
                   <div className="text-xs" style={{ opacity: 0.9 }}>Est. Execution</div>
                   <div className="kpi-value tabular" style={{ color: '#fff', marginTop: 6 }}>{monthsEst}–{monthsEst + 2} mo</div>
                 </div>

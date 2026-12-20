@@ -7,17 +7,18 @@ import { STUDIO } from '../data/studio.js';
 
 const SERVICES_MENU = [
   { to: '/features', icon: 'building', title: 'Architecture', desc: 'Layouts, elevations & structural design' },
-  { to: '/app/studio', icon: 'sparkles', title: 'Interiors', desc: 'Furniture, joinery, lighting & finishes' },
-  { to: '/app/floor-plan', icon: 'floorplan', title: 'Planning', desc: '2D/3D working drawings & approvals' },
-  { to: '/enterprise', icon: 'shield', title: 'Execution', desc: 'Turnkey build & on-site supervision' },
-  { to: '/app/lighting', icon: 'sun', title: 'Lighting Study', desc: 'Daylight-to-dusk warmth calibration' },
+  { to: '/work', icon: 'sparkles', title: 'Interiors', desc: 'Bespoke furniture, joinery & built rooms' },
+  { to: '/drawings', icon: 'floorplan', title: 'Plans & Structure', desc: 'Working GFC drawings, RCC & 3D studies' },
+  { to: '/enterprise', icon: 'shield', title: 'Turnkey Execution', desc: 'On-site supervision & build delivery' },
+  { to: '/lighting', icon: 'sun', title: 'Light & Atmosphere', desc: 'Daylight-to-dusk 2700K calibration' },
 ];
 
-const RESOURCES_MENU = [
-  { to: '/showcase', icon: 'image', title: 'Before & After Portfolio', desc: 'Completed residential transformations' },
-  { to: '/templates', icon: 'board', title: 'Design Blueprints', desc: 'Ready residential layout templates' },
-  { to: '/blog', icon: 'book', title: 'Design Journal', desc: 'Structural & interior field notes' },
-  { to: '/help', icon: 'help', title: 'Client Guide & FAQ', desc: 'How we take sites from sketch to key' },
+const EXPLORE_MENU = [
+  { to: '/showcase', icon: 'compare', title: 'Before & After', desc: 'Raw shell to finished transformations' },
+  { to: '/materials', icon: 'palette', title: 'Materiality & Finishes', desc: 'Travertine, walnut, brass & terracotta' },
+  { to: '/templates', icon: 'board', title: 'Spatial Typologies', desc: 'Curated residential layout blueprints' },
+  { to: '/blog', icon: 'book', title: 'Design Journal', desc: 'Structural & spatial field essays' },
+  { to: '/help', icon: 'help', title: 'Client Guide & FAQ', desc: 'Process from plot survey to handover' },
 ];
 
 export function MarketingShell({ children, transparentHero = false, headerSolid = true }) {
@@ -54,33 +55,37 @@ export function MarketingShell({ children, transparentHero = false, headerSolid 
                 top: 0,
                 left: 0,
                 right: 0,
-                borderBottom: '1px solid rgba(154,50,8,0.1)',
+                boxShadow: '0 1px 0 rgba(18, 16, 14, 0.06)',
               }
         }
       >
         <div className="container m-nav-inner">
           <Link to="/" ariaLabel="Rachnamudra Home">
-            <BrandLogo size={36} showTagline inverse={isOverHero} />
+            <BrandLogo size={32} showTagline inverse={isOverHero} />
           </Link>
 
           <nav className="m-nav-links" aria-label="Primary navigation">
+            <Link to="/work" className={`m-nav-link ${pathname === '/work' || pathname.startsWith('/work/') ? 'active' : ''}`}>
+              Selected Works
+            </Link>
+
             <div className="m-dropdown-wrap">
               <button
                 className={`m-nav-link ${openMenu === 'services' ? 'active' : ''}`}
                 onClick={() => setOpenMenu(openMenu === 'services' ? null : 'services')}
               >
-                Services
-                <Icon name="chevronDown" size={14} />
+                Disciplines
+                <Icon name="chevronDown" size={13} />
               </button>
               {openMenu === 'services' && (
                 <div className="m-dropdown">
                   {SERVICES_MENU.map((item) => (
                     <Link key={item.to} to={item.to} className="m-dropdown-item">
                       <span className="m-dropdown-icon" style={{ background: 'var(--accent-soft)', color: 'var(--brand-rust)' }}>
-                        <Icon name={item.icon} size={17} />
+                        <Icon name={item.icon} size={16} />
                       </span>
                       <span>
-                        <div style={{ fontWeight: 700, fontSize: 13 }}>{item.title}</div>
+                        <div style={{ fontWeight: 600, fontSize: 13 }}>{item.title}</div>
                         <div className="text-xs muted" style={{ marginTop: 2 }}>{item.desc}</div>
                       </span>
                     </Link>
@@ -91,21 +96,21 @@ export function MarketingShell({ children, transparentHero = false, headerSolid 
 
             <div className="m-dropdown-wrap">
               <button
-                className={`m-nav-link ${openMenu === 'resources' ? 'active' : ''}`}
-                onClick={() => setOpenMenu(openMenu === 'resources' ? null : 'resources')}
+                className={`m-nav-link ${openMenu === 'explore' ? 'active' : ''}`}
+                onClick={() => setOpenMenu(openMenu === 'explore' ? null : 'explore')}
               >
-                Explore
-                <Icon name="chevronDown" size={14} />
+                Archive
+                <Icon name="chevronDown" size={13} />
               </button>
-              {openMenu === 'resources' && (
+              {openMenu === 'explore' && (
                 <div className="m-dropdown">
-                  {RESOURCES_MENU.map((item) => (
+                  {EXPLORE_MENU.map((item) => (
                     <Link key={item.to} to={item.to} className="m-dropdown-item">
                       <span className="m-dropdown-icon">
-                        <Icon name={item.icon} size={17} />
+                        <Icon name={item.icon} size={16} />
                       </span>
                       <span>
-                        <div style={{ fontWeight: 700, fontSize: 13 }}>{item.title}</div>
+                        <div style={{ fontWeight: 600, fontSize: 13 }}>{item.title}</div>
                         <div className="text-xs muted" style={{ marginTop: 2 }}>{item.desc}</div>
                       </span>
                     </Link>
@@ -114,30 +119,27 @@ export function MarketingShell({ children, transparentHero = false, headerSolid 
               )}
             </div>
 
-            <Link to="/showcase" className={`m-nav-link ${pathname === '/showcase' ? 'active' : ''}`}>Portfolio</Link>
+            <Link to="/showcase" className={`m-nav-link ${pathname === '/showcase' ? 'active' : ''}`}>Transformations</Link>
             <Link to="/pricing" className={`m-nav-link ${pathname === '/pricing' ? 'active' : ''}`}>Packages</Link>
             <Link to="/about" className={`m-nav-link ${pathname === '/about' ? 'active' : ''}`}>About</Link>
-            <Link to="/contact" className={`m-nav-link ${pathname === '/contact' ? 'active' : ''}`}>Contact</Link>
           </nav>
 
           <div className="m-nav-actions">
             <button
               className="btn-icon m-nav-desktop-only"
               onClick={() => setCmdOpen(true)}
-              title="Quick jump (Ctrl+K)"
+              title="Search works & pages (Ctrl+K)"
+              aria-label="Search site"
             >
-              <Icon name="search" size={17} />
+              <Icon name="search" size={16} />
             </button>
-            <Link to="/login" className="btn btn-ghost btn-sm m-nav-desktop-only">
-              Client Portal
-            </Link>
             <Link
-              to="/app"
-              className="btn btn-accent btn-sm btn-pill"
-              style={{ fontWeight: 600 }}
+              to="/contact"
+              className="btn btn-primary btn-sm btn-pill m-nav-cta"
+              style={{ fontWeight: 500, letterSpacing: '0.04em', padding: '0 18px' }}
             >
-              Open Studio
-              <Icon name="arrowRight" size={14} />
+              Inquire
+              <Icon name="arrowRight" size={13} />
             </Link>
             <button className="btn-icon m-nav-mobile-btn" onClick={() => setMobileOpen(true)} aria-label="Open menu">
               <Icon name="menu" size={20} />
@@ -148,35 +150,37 @@ export function MarketingShell({ children, transparentHero = false, headerSolid 
 
       {mobileOpen && (
         <div className="mobile-drawer">
-          <div className="row-between" style={{ marginBottom: 26 }}>
-            <BrandLogo size={32} showTagline />
+          <div className="row-between" style={{ marginBottom: 28, paddingBottom: 16, borderBottom: '1px solid var(--border-subtle)' }}>
+            <BrandLogo size={30} showTagline />
             <button className="btn-icon" onClick={() => setMobileOpen(false)} aria-label="Close menu">
               <Icon name="x" size={22} />
             </button>
           </div>
-          <div className="stack" style={{ gap: 6 }}>
+          <div className="stack" style={{ gap: 2 }}>
             {[
               ['/', 'Home'],
+              ['/work', 'Selected Works'],
+              ['/showcase', 'Before & After'],
+              ['/drawings', 'Plans & Structural Studies'],
+              ['/materials', 'Materiality & Finishes'],
+              ['/lighting', 'Light & Atmosphere'],
               ['/features', 'Services & Process'],
-              ['/showcase', 'Before & After Portfolio'],
-              ['/templates', 'Design Blueprints'],
-              ['/pricing', 'Packages & Fees'],
               ['/enterprise', 'Turnkey Execution'],
+              ['/pricing', 'Packages & Fees'],
               ['/about', 'About Rachnamudra'],
               ['/blog', 'Design Journal'],
               ['/help', 'Client Guide & FAQ'],
               ['/contact', 'Contact & Consultation'],
-              ['/login', 'Client Portal'],
             ].map(([to, label]) => (
               <Link
                 key={to}
                 to={to}
                 style={{
-                  padding: '12px 14px',
-                  borderRadius: 12,
-                  fontSize: 16,
-                  fontWeight: 600,
-                  background: pathname === to ? 'var(--accent-soft)' : 'transparent',
+                  padding: '12px 10px',
+                  borderBottom: '1px solid var(--border-subtle)',
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: 23,
+                  fontWeight: 400,
                   color: pathname === to ? 'var(--brand-rust)' : 'var(--ink-primary)',
                 }}
               >
@@ -184,9 +188,9 @@ export function MarketingShell({ children, transparentHero = false, headerSolid 
               </Link>
             ))}
           </div>
-          <div style={{ marginTop: 24 }}>
-            <Link to="/app" className="btn btn-accent btn-lg" style={{ width: '100%' }}>
-              Open Design Studio Portal
+          <div style={{ marginTop: 26 }}>
+            <Link to="/contact" className="btn btn-primary btn-lg btn-pill" style={{ width: '100%' }}>
+              Start a Consultation
               <Icon name="arrowRight" size={16} />
             </Link>
           </div>
@@ -198,7 +202,7 @@ export function MarketingShell({ children, transparentHero = false, headerSolid 
       <footer
         className="m-footer"
         style={{
-          background: 'linear-gradient(155deg, #551304 0%, #3A0E04 55%, #1D110D 100%)',
+          background: 'linear-gradient(165deg, #161412 0%, #100e0c 100%)',
           position: 'relative',
           overflow: 'hidden',
         }}
@@ -209,28 +213,28 @@ export function MarketingShell({ children, transparentHero = false, headerSolid 
             top: 0,
             left: 0,
             right: 0,
-            height: 3,
-            background: 'linear-gradient(90deg, #EFA724, #9A3208, #EFA724)',
+            height: 1,
+            background: 'linear-gradient(90deg, transparent 0%, rgba(200,162,103,0.65) 50%, transparent 100%)',
           }}
         />
         <div className="container">
-          <div className="m-footer-grid">
-            <div className="stack" style={{ gap: 16 }}>
-              <BrandLogo inverse size={40} showTagline />
-              <p style={{ color: 'rgba(250,248,245,0.78)', maxWidth: 300, fontSize: 13.5, lineHeight: 1.6 }}>
-                <strong style={{ color: '#F4C185' }}>{STUDIO.leadName}</strong>
+          <div className="m-footer-grid" style={{ gridTemplateColumns: '1.6fr repeat(3, 1fr)' }}>
+            <div className="stack" style={{ gap: 18 }}>
+              <BrandLogo inverse size={36} showTagline />
+              <p style={{ color: 'rgba(246,243,238,0.68)', maxWidth: 320, fontSize: 13.5, lineHeight: 1.65 }}>
+                <strong style={{ color: '#E8CFA3', fontWeight: 500 }}>{STUDIO.leadName}</strong>
                 <br />
                 {STUDIO.credentials}
               </p>
-              <div className="stack-sm" style={{ fontSize: 12.5, color: 'rgba(250,248,245,0.8)' }}>
-                <a href={STUDIO.instagramUrl} target="_blank" rel="noreferrer" className="row" style={{ gap: 8 }}>
-                  <Icon name="globe" size={14} style={{ color: '#EFA724' }} /> {STUDIO.instagramHandle}
+              <div className="stack-sm" style={{ fontSize: 12.5, color: 'rgba(246,243,238,0.72)' }}>
+                <a href={STUDIO.instagramUrl} target="_blank" rel="noreferrer" className="row" style={{ gap: 9 }}>
+                  <Icon name="globe" size={14} style={{ color: '#C8A267' }} /> {STUDIO.instagramHandle}
                 </a>
-                <a href={`tel:+919623816826`} className="row" style={{ gap: 8 }}>
-                  <Icon name="phone" size={14} style={{ color: '#EFA724' }} /> 9623816826 / 9119421762
+                <a href="tel:+919623816826" className="row" style={{ gap: 9 }}>
+                  <Icon name="phone" size={14} style={{ color: '#C8A267' }} /> 9623816826 / 9119421762
                 </a>
-                <a href={`mailto:${STUDIO.email}`} className="row" style={{ gap: 8 }}>
-                  <Icon name="mail" size={14} style={{ color: '#EFA724' }} /> {STUDIO.email}
+                <a href={`mailto:${STUDIO.email}`} className="row" style={{ gap: 9 }}>
+                  <Icon name="mail" size={14} style={{ color: '#C8A267' }} /> {STUDIO.email}
                 </a>
               </div>
               <div className="row" style={{ gap: 8, flexWrap: 'wrap', marginTop: 4 }}>
@@ -238,65 +242,55 @@ export function MarketingShell({ children, transparentHero = false, headerSolid 
                   href={`https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent('Hello Rachnamudra, I would like to discuss an architectural / interior project.')}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-sm btn-pill"
-                  style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}
+                  className="btn btn-gold btn-sm btn-pill"
                 >
                   WhatsApp Inquiry
                 </a>
-                <Link to="/contact" className="btn btn-outline-light btn-sm btn-pill">Book Consultation</Link>
+                <Link to="/contact" className="btn btn-outline-light btn-sm btn-pill">Book Site Visit</Link>
               </div>
             </div>
 
             <div>
-              <h4 style={{ color: '#F4C185' }}>Disciplines</h4>
-              <Link to="/features" className="m-footer-link">Architecture</Link>
-              <Link to="/app/studio" className="m-footer-link">Interiors Studio</Link>
-              <Link to="/app/floor-plan" className="m-footer-link">Planning &amp; CAD</Link>
+              <h4 style={{ color: '#E8CFA3', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em' }}>Selected Works</h4>
+              <Link to="/work" className="m-footer-link">All Projects</Link>
+              <Link to="/work/kaveri-courtyard-villa" className="m-footer-link">Kaveri Courtyard Villa</Link>
+              <Link to="/work/sahayadri-sky-pavilion" className="m-footer-link">Sahyadri Sky Pavilion</Link>
+              <Link to="/work/solstice-atrium-house" className="m-footer-link">Solstice Atrium House</Link>
+              <Link to="/work/vaastu-veranda-dining" className="m-footer-link">Terracotta Arch Pavilion</Link>
+              <Link to="/work/aranya-executive-atelier" className="m-footer-link">Aranya Executive Atelier</Link>
+            </div>
+
+            <div>
+              <h4 style={{ color: '#E8CFA3', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em' }}>Craft &amp; Studies</h4>
+              <Link to="/showcase" className="m-footer-link">Before &amp; After</Link>
+              <Link to="/drawings" className="m-footer-link">Plans &amp; Structure</Link>
+              <Link to="/materials" className="m-footer-link">Materiality &amp; Finishes</Link>
+              <Link to="/lighting" className="m-footer-link">Light &amp; Atmosphere</Link>
+              <Link to="/templates" className="m-footer-link">Spatial Typologies</Link>
+              <Link to="/blog" className="m-footer-link">Design Journal</Link>
+            </div>
+
+            <div>
+              <h4 style={{ color: '#E8CFA3', fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em' }}>Practice</h4>
+              <Link to="/features" className="m-footer-link">Services &amp; Process</Link>
               <Link to="/enterprise" className="m-footer-link">Turnkey Execution</Link>
-              <Link to="/app/compare" className="m-footer-link">Before &amp; After Compare</Link>
-              <Link to="/app/lighting" className="m-footer-link">Lighting Study</Link>
-              <Link to="/app/materials" className="m-footer-link">Materials &amp; Finishes</Link>
-            </div>
-
-            <div>
-              <h4 style={{ color: '#F4C185' }}>Studio Portal</h4>
-              <Link to="/app" className="m-footer-link">Dashboard</Link>
-              <Link to="/app/projects" className="m-footer-link">Projects Portfolio</Link>
-              <Link to="/app/generate" className="m-footer-link">Project Brief Wizard</Link>
-              <Link to="/app/renders" className="m-footer-link">Renders Archive</Link>
-              <Link to="/app/catalog" className="m-footer-link">Material &amp; FF&amp;E Library</Link>
-              <Link to="/app/moodboards" className="m-footer-link">Moodboards</Link>
-              <Link to="/app/budget" className="m-footer-link">Cost Estimator</Link>
-            </div>
-
-            <div>
-              <h4 style={{ color: '#F4C185' }}>Operations</h4>
-              <Link to="/app/shopping-list" className="m-footer-link">BOQ &amp; Spec Sheet</Link>
-              <Link to="/app/clients" className="m-footer-link">Clients &amp; Approvals</Link>
-              <Link to="/app/team" className="m-footer-link">Studio Team</Link>
-              <Link to="/app/analytics" className="m-footer-link">Studio Metrics</Link>
-              <Link to="/app/exports" className="m-footer-link">Drawings &amp; Exports</Link>
-              <Link to="/app/settings" className="m-footer-link">Settings</Link>
-            </div>
-
-            <div>
-              <h4 style={{ color: '#F4C185' }}>Rachnamudra</h4>
-              <Link to="/showcase" className="m-footer-link">Portfolio Gallery</Link>
-              <Link to="/templates" className="m-footer-link">Design Blueprints</Link>
               <Link to="/pricing" className="m-footer-link">Packages &amp; Fees</Link>
               <Link to="/about" className="m-footer-link">About the Principal</Link>
-              <Link to="/blog" className="m-footer-link">Design Journal</Link>
               <Link to="/help" className="m-footer-link">Client Guide &amp; FAQ</Link>
-              <Link to="/login" className="m-footer-link">Client Portal Login</Link>
+              <Link to="/contact" className="m-footer-link">Consultation</Link>
             </div>
           </div>
 
           <div className="m-footer-bottom">
-            <span>© {STUDIO.year} Rachnamudra Architectural Design &amp; Build · Architecture | Interiors | Planning | Execution</span>
-            <div className="row" style={{ gap: 18 }}>
-              <Link to="/help" style={{ color: 'inherit' }}>Client Guide</Link>
-              <Link to="/contact" style={{ color: 'inherit' }}>Inquire</Link>
-              <span className="font-mono text-xs" style={{ color: '#EFA724' }}>30 Pages</span>
+            <span style={{ letterSpacing: '0.02em' }}>
+              © {STUDIO.year} Rachnamudra Architectural Design &amp; Build. All rights reserved.
+            </span>
+            <div className="row" style={{ gap: 22 }}>
+              <Link to="/work" style={{ color: 'inherit' }}>Selected Works</Link>
+              <Link to="/contact" style={{ color: 'inherit' }}>Consultation</Link>
+              <span className="font-mono text-xs" style={{ color: 'rgba(200,162,103,0.72)', letterSpacing: '0.16em' }}>
+                EST. {STUDIO.year}
+              </span>
             </div>
           </div>
         </div>

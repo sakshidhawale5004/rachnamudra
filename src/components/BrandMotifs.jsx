@@ -1,7 +1,7 @@
 import React from 'react';
 
-/* Delicate gold sweeping architectural contour arcs mirroring the 3 Rachnamudra posters */
-export function ContourLines({ position = 'top-right', color = '#EFA724', opacity = 0.28, style }) {
+/* Delicate champagne-bronze sweeping architectural contour arcs */
+export function ContourLines({ position = 'top-right', color = '#C8A267', opacity = 0.2, style }) {
   const posStyle =
     position === 'top-right'
       ? { top: -40, right: -60 }
@@ -27,14 +27,14 @@ export function ContourLines({ position = 'top-right', color = '#EFA724', opacit
         ...style,
       }}
     >
-      {Array.from({ length: 12 }).map((_, i) => {
-        const s = i * 16;
+      {Array.from({ length: 11 }).map((_, i) => {
+        const s = i * 18;
         return (
           <path
             key={i}
-            d={`M ${-20 + s * 0.4} ${340 - s * 0.15} C ${90 + s * 0.5} ${120 + s * 0.4}, ${240 + s * 0.2} ${180 - s * 0.5}, ${440} ${-20 + s}`}
+            d={`M ${-20 + s * 0.4} ${340 - s * 0.15} C ${90 + s * 0.5} ${120 + s * 0.4}, ${240 + s * 0.2} ${180 - s * 0.5}, 440 ${-20 + s}`}
             stroke={color}
-            strokeWidth="1"
+            strokeWidth="0.75"
           />
         );
       })}
@@ -42,37 +42,42 @@ export function ContourLines({ position = 'top-right', color = '#EFA724', opacit
   );
 }
 
-/* Gold-flanked architectural sub-label: "— DESIGN & BUILD —", "— B.E. CIVIL —" */
-export function GoldRuleLabel({ children, color = '#141210', ruleColor = '#EFA724', size = 12, style }) {
+/* Hairline bronze-flanked architectural label */
+export function GoldRuleLabel({ children, color = '#514A43', ruleColor = '#C8A267', size = 10, style }) {
   return (
     <span
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 10,
-        fontFamily: 'var(--font-body)',
-        fontWeight: 600,
+        gap: 11,
+        fontFamily: 'var(--font-mono)',
+        fontWeight: 500,
         fontSize: size,
-        letterSpacing: '0.16em',
+        letterSpacing: '0.2em',
         textTransform: 'uppercase',
         color,
+        whiteSpace: 'nowrap',
         ...style,
       }}
     >
-      <span style={{ width: 22, height: 2, background: ruleColor, borderRadius: 2, display: 'inline-block' }} />
+      <span style={{ width: 20, height: 1, background: ruleColor, display: 'inline-block', opacity: 0.85 }} />
       <span>{children}</span>
-      <span style={{ width: 22, height: 2, background: ruleColor, borderRadius: 2, display: 'inline-block' }} />
+      <span style={{ width: 20, height: 1, background: ruleColor, display: 'inline-block', opacity: 0.85 }} />
     </span>
   );
 }
 
-/* Crisp L-shaped poster badge mark (centered white rounded card from Poster 3) */
-export function PosterMonogramLockup({ size = 86, showSub = true }) {
+/* Refined Architectural Monogram Lockup */
+export function PosterMonogramLockup({ size = 76, showSub = true, inverse = false }) {
+  const markColor = inverse ? '#E8CFA3' : '#8A3A1B';
+  const titleColor = inverse ? '#FDFCFA' : '#141210';
+  const subColor = inverse ? 'rgba(246,243,238,0.68)' : '#514A43';
+
   return (
-    <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 10 }}>
+    <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 12 }}>
       <svg width={size} height={Math.round(size * 0.945)} viewBox="0 0 405 383" aria-hidden="true">
         <path
-          fill="#9A3208"
+          fill={markColor}
           d="M0 0h145v55H57v328H0zM232 0h173v383h-57V55H232zM115 103h55v120h63V103h57v175H115zM115 331h175v52H115z"
         />
       </svg>
@@ -80,30 +85,24 @@ export function PosterMonogramLockup({ size = 86, showSub = true }) {
         <>
           <div
             style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 800,
-              fontSize: Math.max(15, Math.round(size * 0.24)),
-              letterSpacing: '0.04em',
-              color: '#9A3208',
-              lineHeight: 1.05,
-            }}
-          >
-            RACHNAMUDRA
-          </div>
-          <div
-            style={{
               fontFamily: 'var(--font-body)',
-              fontWeight: 600,
-              fontSize: Math.max(10, Math.round(size * 0.13)),
-              letterSpacing: '0.18em',
-              color: '#141210',
-              marginTop: -6,
+              fontWeight: 400,
+              fontSize: Math.max(14, Math.round(size * 0.22)),
+              letterSpacing: '0.26em',
+              color: titleColor,
+              lineHeight: 1.1,
+              textTransform: 'uppercase',
             }}
           >
-            ARCHITECTURAL
+            Rachnamudra
           </div>
-          <GoldRuleLabel size={Math.max(8.5, Math.round(size * 0.105))} style={{ marginTop: -4 }}>
-            DESIGN &amp; BUILD
+          <GoldRuleLabel
+            size={Math.max(8.5, Math.round(size * 0.105))}
+            color={subColor}
+            ruleColor="#C8A267"
+            style={{ marginTop: -4 }}
+          >
+            Design &amp; Build
           </GoldRuleLabel>
         </>
       )}

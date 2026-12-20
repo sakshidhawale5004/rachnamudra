@@ -71,37 +71,37 @@ export function PricingPage() {
                 key={pkg.name}
                 className={pkg.featured ? 'card-dark' : 'card'}
                 style={{
-                  padding: 26,
+                  padding: 28,
                   display: 'flex',
                   flexDirection: 'column',
-                  borderRadius: 20,
-                  background: pkg.featured ? 'linear-gradient(160deg, #9A3208 0%, #551304 100%)' : undefined,
-                  borderTop: pkg.featured ? '3px solid #EFA724' : '3px solid rgba(154,50,8,0.18)',
+                  borderRadius: 16,
+                  background: pkg.featured ? 'linear-gradient(160deg, #191613 0%, #110f0d 100%)' : undefined,
+                  border: pkg.featured ? '1px solid rgba(200,162,103,0.42)' : '1px solid var(--border-subtle)',
                   boxShadow: pkg.featured ? 'var(--shadow-lg)' : 'var(--shadow-xs)',
                 }}
               >
-                <span className={`badge ${pkg.featured ? 'badge-glass' : 'badge-accent'}`} style={{ alignSelf: 'flex-start', marginBottom: 12 }}>
+                <span className={`badge ${pkg.featured ? 'badge-glass' : 'badge-accent'}`} style={{ alignSelf: 'flex-start', marginBottom: 14 }}>
                   {pkg.badge}
                 </span>
-                <h3 style={{ fontSize: 19, color: pkg.featured ? '#fff' : undefined }}>{pkg.name}</h3>
-                <p className="text-sm" style={{ marginTop: 6, minHeight: 40, color: pkg.featured ? 'rgba(255,255,255,0.82)' : undefined }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 26, fontWeight: 400, color: pkg.featured ? '#fdfcfa' : undefined }}>{pkg.name}</h3>
+                <p className="text-sm" style={{ marginTop: 6, minHeight: 40, color: pkg.featured ? 'rgba(246,243,238,0.72)' : undefined }}>
                   {pkg.desc}
                 </p>
-                <div style={{ margin: '18px 0', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, color: pkg.featured ? '#F4C185' : '#9A3208' }}>
+                <div style={{ margin: '20px 0', fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 28, color: pkg.featured ? '#E8CFA3' : '#8A3A1B' }}>
                   {pkg.rate}
                 </div>
                 <Link
                   to={pkg.to}
-                  className={`btn ${pkg.featured ? 'btn-inverse' : 'btn-accent'} btn-pill`}
+                  className={`btn ${pkg.featured ? 'btn-gold' : 'btn-primary'} btn-pill`}
                   style={{ width: '100%' }}
                 >
                   {pkg.cta}
                 </Link>
-                <div className="stack" style={{ marginTop: 20, gap: 10 }}>
+                <div className="stack" style={{ marginTop: 22, gap: 10 }}>
                   {pkg.features.map((f) => (
                     <div key={f} className="row" style={{ gap: 9, fontSize: 13 }}>
-                      <Icon name="check" size={14} style={{ color: pkg.featured ? '#EFA724' : '#9A3208', flexShrink: 0 }} />
-                      <span style={{ opacity: 0.92 }}>{f}</span>
+                      <Icon name="check" size={14} style={{ color: pkg.featured ? '#C8A267' : '#8A3A1B', flexShrink: 0 }} />
+                      <span style={{ opacity: 0.9 }}>{f}</span>
                     </div>
                   ))}
                 </div>
@@ -110,7 +110,9 @@ export function PricingPage() {
           </div>
 
           {/* Interactive Built-up Area Estimator */}
-          <div className="card card-padded" style={{ marginTop: 36, padding: 30, borderLeft: '4px solid #9A3208' }}>
+          <div className="folio-card" style={{ marginTop: 36, padding: 34 }}>
+            <span className="folio-corner tl" />
+            <span className="folio-corner br" />
             <div className="grid-2" style={{ alignItems: 'center', gap: 36 }}>
               <div>
                 <GoldRuleLabel size={10.5} color="#9A3208">Quick Estimate</GoldRuleLabel>

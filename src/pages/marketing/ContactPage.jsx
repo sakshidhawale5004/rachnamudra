@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
 import { PageHero } from '../../components/PageHero.jsx';
-import { ContourLines, GoldRuleLabel, PosterMonogramLockup } from '../../components/BrandMotifs.jsx';
+import { ContourLines, PosterMonogramLockup } from '../../components/BrandMotifs.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { STUDIO, buildWhatsAppUrl } from '../../data/studio.js';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
@@ -21,63 +21,70 @@ export function ContactPage() {
     <MarketingShell>
       <PageHero
         variant="architectural"
-        crumb="Contact & Consultation"
-        kicker="Follow & Connect"
-        title="Let's build"
+        crumb="Contact"
+        kicker="Private Consultation"
+        title="Let's begin"
         accentWord="your space."
         subtitle="Speak directly with Er. Rushikesh Pandurang Shitole (M.Tech Structure pursuing · B.E. Civil) for site visits, architectural plans, interiors, or turnkey builds."
-        image="/brand/poster-contact.jpg"
+        image="/rooms/room-2-dining.jpg"
       />
-      <section className="m-section" style={{ position: 'relative', overflow: 'hidden', paddingTop: 48, paddingBottom: 48 }}>
-        <ContourLines position="top-left" color="#EFA724" opacity={0.28} />
+      <section className="mono-section-tight mono-section-surface" style={{ position: 'relative', overflow: 'hidden' }}>
+        <ContourLines position="top-left" color="#C8A267" opacity={0.14} />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="grid-2" style={{ gap: 48, alignItems: 'start' }}>
+          <div className="grid-2" style={{ gap: 52, alignItems: 'start' }}>
             <div className="stack-lg">
-
-              <div className="card card-padded stack" style={{ gap: 16, borderTop: '3px solid #EFA724' }}>
-                <div className="row" style={{ gap: 14 }}>
-                  <span className="m-dropdown-icon" style={{ background: 'var(--accent-soft)', color: '#9A3208', width: 42, height: 42 }}>
-                    <Icon name="phone" size={18} />
-                  </span>
-                  <div>
-                    <div className="text-xs muted">Call / WhatsApp</div>
-                    <div style={{ fontWeight: 700, fontSize: 15.5 }}>
-                      <a href="tel:+919623816826">9623816826</a> / <a href="tel:+919119421762">9119421762</a>
+              <div className="folio-card" style={{ padding: '32px 30px' }}>
+                <span className="folio-corner tl" />
+                <span className="folio-corner br" />
+                <div className="stack" style={{ gap: 20 }}>
+                  <div className="row" style={{ gap: 14 }}>
+                    <span className="m-dropdown-icon" style={{ background: 'var(--accent-soft)', color: 'var(--brand-rust)', width: 42, height: 42 }}>
+                      <Icon name="phone" size={17} />
+                    </span>
+                    <div>
+                      <div className="font-mono text-xs muted" style={{ letterSpacing: '0.14em', textTransform: 'uppercase' }}>Call / WhatsApp</div>
+                      <div style={{ fontWeight: 500, fontSize: 15.5, marginTop: 2 }}>
+                        <a href="tel:+919623816826">9623816826</a> / <a href="tel:+919119421762">9119421762</a>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="row" style={{ gap: 14 }}>
-                  <span className="m-dropdown-icon" style={{ background: 'var(--accent-soft)', color: '#9A3208', width: 42, height: 42 }}>
-                    <Icon name="mail" size={18} />
-                  </span>
-                  <div>
-                    <div className="text-xs muted">Email</div>
-                    <a href={`mailto:${STUDIO.email}`} style={{ fontWeight: 700, fontSize: 14.5 }}>{STUDIO.email}</a>
+                  <div className="divider" />
+                  <div className="row" style={{ gap: 14 }}>
+                    <span className="m-dropdown-icon" style={{ background: 'var(--accent-soft)', color: 'var(--brand-rust)', width: 42, height: 42 }}>
+                      <Icon name="mail" size={17} />
+                    </span>
+                    <div>
+                      <div className="font-mono text-xs muted" style={{ letterSpacing: '0.14em', textTransform: 'uppercase' }}>Email</div>
+                      <a href={`mailto:${STUDIO.email}`} style={{ fontWeight: 500, fontSize: 14.5, marginTop: 2, display: 'inline-block' }}>{STUDIO.email}</a>
+                    </div>
                   </div>
-                </div>
-                <div className="row" style={{ gap: 14 }}>
-                  <span className="m-dropdown-icon" style={{ background: 'var(--accent-soft)', color: '#9A3208', width: 42, height: 42 }}>
-                    <Icon name="globe" size={18} />
-                  </span>
-                  <div>
-                    <div className="text-xs muted">Instagram</div>
-                    <a href={STUDIO.instagramUrl} target="_blank" rel="noreferrer" style={{ fontWeight: 700, fontSize: 14.5 }}>
-                      {STUDIO.instagramHandle}
-                    </a>
+                  <div className="divider" />
+                  <div className="row" style={{ gap: 14 }}>
+                    <span className="m-dropdown-icon" style={{ background: 'var(--accent-soft)', color: 'var(--brand-rust)', width: 42, height: 42 }}>
+                      <Icon name="globe" size={17} />
+                    </span>
+                    <div>
+                      <div className="font-mono text-xs muted" style={{ letterSpacing: '0.14em', textTransform: 'uppercase' }}>Instagram</div>
+                      <a href={STUDIO.instagramUrl} target="_blank" rel="noreferrer" style={{ fontWeight: 500, fontSize: 14.5, marginTop: 2, display: 'inline-block' }}>
+                        {STUDIO.instagramHandle}
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div className="row" style={{ gap: 16, alignItems: 'center' }}>
-                <PosterMonogramLockup size={54} showSub={false} />
-                <div className="text-sm">
-                  <strong style={{ color: '#9A3208' }}>{STUDIO.leadName}</strong>
-                  <div className="muted text-xs">{STUDIO.credentials}</div>
+              <div className="row" style={{ gap: 16, alignItems: 'center', padding: '0 4px' }}>
+                <PosterMonogramLockup size={46} showSub={false} />
+                <div>
+                  <div style={{ fontFamily: 'var(--font-serif)', fontSize: 21, color: 'var(--ink-primary)' }}>{STUDIO.leadName}</div>
+                  <div className="font-mono text-xs muted" style={{ letterSpacing: '0.12em', textTransform: 'uppercase', marginTop: 2 }}>
+                    {STUDIO.credentials}
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="card" style={{ padding: 30, borderTop: '4px solid #9A3208', boxShadow: 'var(--shadow-md)' }}>
+            <div className="card" style={{ padding: 34, boxShadow: 'var(--shadow-md)', borderColor: 'var(--border-default)' }}>
               {sent ? (
                 <div className="stack" style={{ textAlign: 'center', padding: '32px 10px', gap: 14 }}>
                   <span
@@ -93,26 +100,29 @@ export function ContactPage() {
                       margin: '0 auto',
                     }}
                   >
-                    <Icon name="check" size={26} />
+                    <Icon name="check" size={24} />
                   </span>
-                  <h2 style={{ fontSize: 22 }}>Ready to send on WhatsApp</h2>
-                  <p className="text-sm muted">Click below to share your brief straight to +91 96238 16826.</p>
+                  <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 30, fontWeight: 400 }}>Ready to send on WhatsApp</h2>
+                  <p className="text-sm muted">Click below to share your brief directly with +91 96238 16826.</p>
                   <a
                     href={buildWhatsAppUrl(form)}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn btn-accent btn-lg btn-pill"
+                    className="btn btn-primary btn-lg btn-pill"
                   >
                     Open WhatsApp Message
                   </a>
-                  <button className="btn btn-secondary btn-sm" onClick={() => setSent(false)}>Edit Brief</button>
+                  <button className="btn btn-secondary btn-sm btn-pill" onClick={() => setSent(false)}>Edit Brief</button>
                 </div>
               ) : (
-                <form className="stack" style={{ gap: 16 }} onSubmit={handleSubmit}>
-                  <h2 style={{ fontSize: 21, fontFamily: 'var(--font-display)', fontWeight: 800, color: '#9A3208' }}>
-                    START YOUR PROJECT BRIEF
-                  </h2>
-                  <div className="grid-2" style={{ gap: 12 }}>
+                <form className="stack" style={{ gap: 18 }} onSubmit={handleSubmit}>
+                  <div>
+                    <span className="editorial-kicker" style={{ color: 'var(--brand-rust)' }}>Project Brief</span>
+                    <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 32, fontWeight: 400, marginTop: 8 }}>
+                      Tell us about your site
+                    </h2>
+                  </div>
+                  <div className="grid-2" style={{ gap: 14 }}>
                     <div className="field">
                       <label className="field-label">Your Name</label>
                       <input className="input" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Full name" />
@@ -140,8 +150,8 @@ export function ContactPage() {
                       placeholder="Location, approximate sq ft, timeline, style preferences..."
                     />
                   </div>
-                  <button type="submit" className="btn btn-accent btn-lg btn-pill">
-                    Continue to WhatsApp <Icon name="arrowRight" size={16} />
+                  <button type="submit" className="btn btn-primary btn-lg btn-pill">
+                    Continue to WhatsApp <Icon name="arrowRight" size={15} />
                   </button>
                 </form>
               )}

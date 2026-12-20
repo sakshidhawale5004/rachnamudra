@@ -1,9 +1,10 @@
 import React from 'react';
 
-export function BrandLogo({ inverse = false, showText = true, showTagline = false, size = 34 }) {
-  const markColor = inverse ? '#F4C185' : '#9A3208';
-  const titleColor = inverse ? '#FAF8F5' : '#9A3208';
-  const subColor = inverse ? 'rgba(250,248,245,0.82)' : '#141210';
+export function BrandLogo({ inverse = false, showText = true, showTagline = false, size = 32 }) {
+  const markColor = inverse ? '#E8CFA3' : '#8A3A1B';
+  const titleColor = inverse ? '#FDFCFA' : '#141210';
+  const subColor = inverse ? 'rgba(246,243,238,0.72)' : 'rgba(20,18,16,0.62)';
+  const ruleColor = inverse ? 'rgba(200,162,103,0.78)' : '#C8A267';
 
   return (
     <span
@@ -11,7 +12,7 @@ export function BrandLogo({ inverse = false, showText = true, showTagline = fals
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: showTagline ? 12 : 10,
+        gap: showTagline ? 13 : 10,
         flexShrink: 0,
       }}
     >
@@ -29,36 +30,35 @@ export function BrandLogo({ inverse = false, showText = true, showTagline = fals
         />
       </svg>
       {showText && (
-        <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.02 }}>
+        <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
           <span
             style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 800,
-              fontSize: showTagline ? 17 : 15,
-              letterSpacing: '0.03em',
+              fontFamily: 'var(--font-body)',
+              fontWeight: 500,
+              fontSize: showTagline ? 14 : 13,
+              letterSpacing: '0.2em',
               color: titleColor,
               textTransform: 'uppercase',
             }}
           >
-            RACHNAMUDRA
+            Rachnamudra
           </span>
           <span
             style={{
-              fontFamily: 'var(--font-body)',
-              fontWeight: 600,
-              fontSize: showTagline ? 9.5 : 8.5,
-              letterSpacing: '0.18em',
+              fontFamily: 'var(--font-mono)',
+              fontWeight: 400,
+              fontSize: showTagline ? 8.5 : 8,
+              letterSpacing: '0.2em',
               color: subColor,
-              marginTop: 2,
+              marginTop: 4,
               textTransform: 'uppercase',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 5,
+              gap: 6,
             }}
           >
-            {showTagline && <span style={{ width: 12, height: 1.5, background: '#EFA724', display: 'inline-block' }} />}
-            {showTagline ? 'DESIGN & BUILD' : 'ARCHITECTURAL'}
-            {showTagline && <span style={{ width: 12, height: 1.5, background: '#EFA724', display: 'inline-block' }} />}
+            {showTagline && <span style={{ width: 10, height: 1, background: ruleColor, display: 'inline-block' }} />}
+            {showTagline ? 'Design & Build' : 'Architectural'}
           </span>
         </span>
       )}

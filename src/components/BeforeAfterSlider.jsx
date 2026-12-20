@@ -62,10 +62,10 @@ export function BeforeAfterSlider({
         <img src={beforeSrc} alt={beforeLabel} className="ba-img" draggable={false} />
       </div>
 
-      <span className="ba-label" style={{ left: 14 }}>
+      <span className="ba-label" style={{ left: 16 }}>
         {beforeLabel}
       </span>
-      <span className="ba-label" style={{ right: 14, background: 'rgba(194, 101, 58, 0.88)' }}>
+      <span className="ba-label" style={{ right: 16, borderColor: 'rgba(200, 162, 103, 0.55)', color: '#E8CFA3' }}>
         {afterLabel}
       </span>
 
