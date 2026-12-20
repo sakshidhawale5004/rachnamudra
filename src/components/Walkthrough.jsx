@@ -115,10 +115,10 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // Auto-walk briskly and smoothly downward through the residence
+      // Auto-walk smoothly and briskly through the residence
       if (autoPlayRef.current) {
         const total = Math.max(1, section.offsetHeight - window.innerHeight);
-        const speedPx = (total / ((N - 1) * 2.1)) * dt;
+        const speedPx = (total / ((N - 1) * 1.65)) * dt;
         const maxScroll = section.offsetTop + total;
         const nextY = window.scrollY + speedPx;
         if (nextY >= maxScroll) {
@@ -130,11 +130,11 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
         }
       }
 
-      // Damped interpolation for buttery cinema inertia (slightly snappier during Play tour)
-      const lerpFactor = reducedMotionRef.current ? 1 : autoPlayRef.current ? 0.14 : 0.09;
+      // Snappy responsive interpolation (zero sluggish drag while scrolling)
+      const lerpFactor = reducedMotionRef.current ? 1 : autoPlayRef.current ? 0.28 : 0.22;
       scrollCurrentRef.current +=
         (scrollTargetRef.current - scrollCurrentRef.current) * lerpFactor;
-      if (Math.abs(scrollTargetRef.current - scrollCurrentRef.current) < 0.0004) {
+      if (Math.abs(scrollTargetRef.current - scrollCurrentRef.current) < 0.001) {
         scrollCurrentRef.current = scrollTargetRef.current;
       }
 
@@ -169,16 +169,16 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
           if (d >= 0) {
             // Current room pushing FORWARD toward its doorway / vanishing point
             const push = smoothstep(0, 1, d);
-            scale = 1.03 + push * 0.28;
-            // Fade out smoothly during the second half of leaving
-            opacity = 1 - smoothstep(0.28, 0.88, d);
-            blur = smoothstep(0.32, 0.92, d) * 3.2;
+            scale = 1.03 + push * 0.22;
+            // Fade out decisively during the transition so slides feel crisp
+            opacity = 1 - smoothstep(0.18, 0.78, d);
+            blur = smoothstep(0.28, 0.85, d) * 1.5;
           } else {
             // Next room gliding forward out of the doorway into crisp focus
             const enter = smoothstep(-1, 0, d);
-            scale = 1.0 + enter * 0.03 + (1 - enter) * 0.06;
-            opacity = smoothstep(-0.78, -0.14, d);
-            blur = (1 - smoothstep(-0.68, -0.1, d)) * 2.4;
+            scale = 1.0 + enter * 0.03 + (1 - enter) * 0.05;
+            opacity = smoothstep(-0.76, -0.1, d);
+            blur = (1 - smoothstep(-0.62, -0.08, d)) * 1.2;
             originX = ROOMS[i].nextOrigin[0];
             originY = ROOMS[i].nextOrigin[1];
           }
@@ -206,11 +206,11 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
         const el = overlayRefs.current[i];
         if (!el) continue;
         const d = f - i;
-        const o = Math.max(0, 1 - Math.abs(d) * 2.15);
+        const o = Math.max(0, 1 - Math.abs(d) * 1.85);
         const eased = o * o * (3 - 2 * o);
         el.style.opacity = eased.toFixed(3);
         el.style.visibility = eased > 0.01 ? 'visible' : 'hidden';
-        const yOffset = -d * 58;
+        const yOffset = -d * 42;
         el.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0)`;
       }
 

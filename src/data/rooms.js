@@ -2,10 +2,10 @@ export const ROOMS = [
   {
     id: 'entry',
     index: '00',
-    kicker: 'Rachnamudra — Architectural Design & Build',
+    kicker: 'Architectural Design & Build',
     navLabel: 'Entry',
     title: 'Rachnamudra',
-    subtitle: 'A home, unfolding in one continuous walk',
+    subtitle: 'Architecture · Interiors · Planning · Execution',
     align: 'center',
     isHero: true,
     image: '/rooms/room-0-entry.jpg',

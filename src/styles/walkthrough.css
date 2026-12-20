@@ -4,7 +4,7 @@
 
 .walk-section {
   position: relative;
-  height: calc(100vh + 7 * 108vh);
+  height: calc(100vh + 7 * 44vh);
   background: #100e0c;
 }
 
@@ -121,29 +121,34 @@
 .room-overlay h1,
 .room-overlay h2 {
   font-family: var(--font-serif);
-  font-weight: 300;
-  font-size: clamp(50px, 8.2vw, 134px);
-  letter-spacing: -0.025em;
-  line-height: 0.9;
+  font-weight: 400;
+  font-size: clamp(50px, 8vw, 128px);
+  letter-spacing: -0.015em;
+  line-height: 0.94;
   margin: 0 0 22px;
   color: #fdfcfa;
   white-space: pre-line;
 }
 
 .room-overlay h1 {
-  font-weight: 300;
+  font-family: var(--font-serif);
+  font-weight: 400;
   text-transform: uppercase;
-  font-size: clamp(38px, 7.6vw, 118px);
-  letter-spacing: 0.14em;
+  font-size: clamp(46px, 8.2vw, 124px);
+  letter-spacing: 0.08em;
+  line-height: 0.98;
   white-space: nowrap;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0 0 18px;
+  text-shadow: 0 8px 42px rgba(0, 0, 0, 0.55), 0 2px 12px rgba(0, 0, 0, 0.42);
 }
 
 .room-overlay .subtitle {
   margin: 0;
-  font-size: clamp(10px, 0.85vw, 11.5px);
-  letter-spacing: 0.22em;
-  color: rgba(246, 243, 238, 0.86);
+  font-family: var(--font-display);
+  font-size: clamp(10.5px, 0.88vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: rgba(250, 246, 239, 0.92);
 }
 
 .room-overlay.align-center {
@@ -161,13 +166,13 @@
 }
 
 .room-overlay.align-right {
-  right: clamp(22px, 5.4vw, 88px);
+  right: clamp(118px, 11.5vw, 180px);
   top: 25%;
   text-align: right;
 }
 
 .room-overlay.align-right-bottom {
-  right: clamp(22px, 5.4vw, 88px);
+  right: clamp(118px, 11.5vw, 180px);
   bottom: 16%;
   text-align: right;
 }
@@ -187,8 +192,8 @@
     flex-direction: row;
   }
   .room-overlay h1 {
-    font-size: clamp(30px, 9.2vw, 50px);
-    letter-spacing: 0.1em;
+    font-size: clamp(28px, 8.8vw, 48px);
+    letter-spacing: 0.06em;
   }
 }
 
