@@ -24,10 +24,10 @@ export function ShoppingListPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'RoomSketch_BOQ_SpecSheet.csv';
+    a.download = 'Rachnamudra_BOQ_SpecSheet.csv';
     a.click();
     URL.revokeObjectURL(url);
-    addExport({ name: 'RoomSketch_BOQ_SpecSheet.csv', type: 'CSV Spec', project: 'Horizon Pavilion', size: '48 KB' });
+    addExport({ name: 'Rachnamudra_BOQ_SpecSheet.csv', type: 'CSV Spec', project: 'Horizon Pavilion', size: '48 KB' });
   };
 
   return (

@@ -1,53 +1,64 @@
 /* ==========================================================================
-   RoomSketch Design Tokens — Quiet Luxury Architectural SaaS
+   Rachnamudra Design Tokens — Architectural Design & Build
+   Exact palette anchored to the brand identity posters:
+   Rust Brick #9A3208 · Deep Mahogany #5B1404 · Warm Gold #EFA724 · Ivory #FAF8F5
    ========================================================================== */
 
 :root {
+  /* Brand Signature Palette */
+  --brand-rust: #9a3208;
+  --brand-rust-deep: #742204;
+  --brand-crimson: #551304;
+  --brand-gold: #efa724;
+  --brand-gold-warm: #f4c185;
+  --brand-gold-soft: #fdf4e3;
+  --brand-ink: #121110;
+
   /* Core Surfaces */
-  --bg-canvas: #f6f5f2;
+  --bg-canvas: #faf8f5;
   --bg-surface: #ffffff;
-  --bg-subtle: #f0eee9;
-  --bg-hover: #e9e6df;
-  --bg-active: #e2dfd7;
-  --bg-glass: rgba(246, 245, 242, 0.84);
-  --bg-glass-strong: rgba(255, 255, 255, 0.88);
-  --bg-dark: #141312;
-  --bg-dark-elevated: #1e1d1b;
-  --bg-dark-subtle: #282623;
+  --bg-subtle: #f3efe9;
+  --bg-hover: #ebe5dc;
+  --bg-active: #e2dad0;
+  --bg-glass: rgba(250, 248, 245, 0.9);
+  --bg-glass-strong: rgba(255, 255, 255, 0.92);
+  --bg-dark: #1d1411;
+  --bg-dark-elevated: #2b1a14;
+  --bg-dark-subtle: #3a231b;
 
   /* Hairline Borders */
-  --border-subtle: #eae7e1;
-  --border-default: #dfdcd5;
-  --border-strong: #cbc6bc;
-  --border-dark: rgba(255, 255, 255, 0.1);
-  --border-dark-strong: rgba(255, 255, 255, 0.18);
+  --border-subtle: #ece6dd;
+  --border-default: #dfd6ca;
+  --border-strong: #c8bcb0;
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-dark-strong: rgba(255, 255, 255, 0.22);
 
   /* Ink / Typography Colors */
-  --ink-primary: #141312;
-  --ink-secondary: #58544e;
-  --ink-muted: #847e75;
-  --ink-faint: #a8a299;
-  --ink-inverse: #f6f5f2;
-  --ink-inverse-secondary: #b9b4ab;
+  --ink-primary: #141210;
+  --ink-secondary: #534c46;
+  --ink-muted: #7f766d;
+  --ink-faint: #a79e94;
+  --ink-inverse: #faf8f5;
+  --ink-inverse-secondary: #e8c9ad;
 
-  /* Brand & Functional Accents */
-  --accent: #c2653a;
-  --accent-hover: #ad562e;
-  --accent-soft: #f6e9e1;
-  --accent-text: #964924;
+  /* Functional Accents mapped to Rachnamudra identity */
+  --accent: #9a3208;
+  --accent-hover: #742204;
+  --accent-soft: #f9eae4;
+  --accent-text: #8c2804;
 
-  --sage: #2e6651;
-  --sage-soft: #e6f0ec;
-  --amber: #b4731f;
-  --amber-soft: #f7efe2;
-  --blueprint: #285b86;
+  --sage: #2b6247;
+  --sage-soft: #e6f0eb;
+  --amber: #b87a0c;
+  --amber-soft: #fdf4e3;
+  --blueprint: #26567d;
   --blueprint-soft: #e7eff6;
-  --danger: #b43c35;
-  --danger-soft: #f8e9e8;
+  --danger: #a82c24;
+  --danger-soft: #f9e8e6;
 
   /* Fonts */
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Montserrat', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', 'Inter', sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
@@ -61,17 +72,17 @@
   --radius-pill: 999px;
 
   /* Elevation */
-  --shadow-xs: 0 1px 2px rgba(20, 19, 18, 0.04);
-  --shadow-sm: 0 2px 8px rgba(20, 19, 18, 0.04), 0 1px 2px rgba(20, 19, 18, 0.03);
-  --shadow-md: 0 8px 24px rgba(20, 19, 18, 0.06), 0 2px 6px rgba(20, 19, 18, 0.03);
-  --shadow-lg: 0 20px 50px rgba(20, 19, 18, 0.1), 0 4px 12px rgba(20, 19, 18, 0.04);
-  --shadow-float: 0 12px 32px rgba(20, 19, 18, 0.14), 0 2px 6px rgba(20, 19, 18, 0.06);
+  --shadow-xs: 0 1px 2px rgba(20, 18, 16, 0.04);
+  --shadow-sm: 0 2px 10px rgba(20, 18, 16, 0.05), 0 1px 2px rgba(20, 18, 16, 0.03);
+  --shadow-md: 0 10px 28px rgba(85, 19, 4, 0.08), 0 2px 6px rgba(20, 18, 16, 0.04);
+  --shadow-lg: 0 22px 54px rgba(85, 19, 4, 0.14), 0 6px 16px rgba(20, 18, 16, 0.05);
+  --shadow-float: 0 14px 36px rgba(20, 18, 16, 0.18), 0 2px 6px rgba(20, 18, 16, 0.08);
 
   /* Layout Dimensions */
-  --marketing-nav-h: 68px;
-  --app-topbar-h: 58px;
-  --app-sidebar-w: 244px;
-  --app-sidebar-collapsed-w: 68px;
+  --marketing-nav-h: 72px;
+  --app-topbar-h: 60px;
+  --app-sidebar-w: 248px;
+  --app-sidebar-collapsed-w: 70px;
   --container-max: 1260px;
 
   /* Transitions */

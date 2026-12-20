@@ -1,72 +1,74 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { GoldRuleLabel, ContourLines } from '../../components/BrandMotifs.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
 
-const FEATURE_TABS = [
+const SERVICE_TABS = [
   {
-    id: 'ai',
-    label: 'AI Design Engine',
+    id: 'architecture',
+    label: 'Architecture',
+    icon: 'building',
+    title: 'Site-responsive homes, villas & structural design drawn together.',
+    desc: 'From plot analysis and municipal approval plans to RCC structural detailing and iconic elevations — engineered under M.Tech Structural expertise.',
+    image: '/rooms/room-0-entry.jpg',
+    bullets: ['Site feasibility, sun-path & Vastu planning', 'Complete RCC structural drawings & load checks', '3D massing & facade elevations', 'Municipal & sanction drawing support'],
+    link: '/app/projects',
+  },
+  {
+    id: 'interiors',
+    label: 'Interiors',
     icon: 'sparkles',
-    title: 'Photorealistic transformations that respect real architecture.',
-    desc: 'Preserves windows, structural beams, floor sightlines, and ceiling heights while swapping furniture, joinery, textiles, and mood in under 5 seconds.',
+    title: 'Quiet luxury interiors tailored room by room.',
+    desc: 'Furniture layouts, fluted timber joinery, stone finishes, ceiling coves, and layered lighting harmonized as one cohesive home.',
     image: '/rooms/room-1-living.jpg',
-    bullets: ['Photo, Blueprint & Text Prompt modes', '6 curated interior style engines', 'Live style intensity & creativity controls', '4K editorial upscaling on demand'],
+    bullets: ['Interactive concept canvas & hotspot swaps', 'Custom kitchen, wardrobe & millwork details', 'Warm 2700K indirect lighting studies', 'Material sample boards & finish schedules'],
     link: '/app/studio',
   },
   {
-    id: 'spatial',
-    label: '2D / 3D Floor Plan',
+    id: 'planning',
+    label: 'Planning',
     icon: 'floorplan',
-    title: 'Editable CAD-grade spatial mapping in the browser.',
-    desc: 'Go beyond flat images with an interactive top-down layout editor and isometric cutaway preview. Snap, rotate, measure, and auto-arrange every room zone.',
+    title: 'Space planning & working drawings settled before ground breaks.',
+    desc: 'Accurate 2D CAD floor plans, electrical/plumbing coordination, and 3D cutaway walkthroughs prevent costly mid-construction surprises.',
     image: '/generated/floorplan-3d-cutaway.jpg',
-    bullets: ['Drag, drop & rotate scaled furniture', 'Live feet / meters dimension switching', 'Circulation clearance warnings', 'DXF & PDF blueprint delivery packs'],
+    bullets: ['Editable 2D/3D spatial layouts in ft & m', '36-inch circulation & ergonomics checks', 'MEP, lighting & false-ceiling working sheets', 'DXF & PDF drawing delivery packs'],
     link: '/app/floor-plan',
   },
   {
-    id: 'commerce',
-    label: 'Shoppable Specs',
-    icon: 'sofa',
-    title: 'Every pixel pinned directly to real-world FF&E.',
-    desc: 'Click interactive pins on any render to inspect dimensions, material specs, vendor lead times, and cheaper look-alike alternatives—synced right to your BOQ cart.',
+    id: 'execution',
+    label: 'Execution',
+    icon: 'shield',
+    title: 'Our own civil & site team building exactly what was drawn.',
+    desc: 'Design and build under one accountable name. Regular structural audits, transparent BOQ pricing, and clean milestone handovers.',
     image: '/rooms/room-3-kitchen.jpg',
-    bullets: ['Interactive hotspot pins on canvas', 'One-click budget swap suggestions', 'Automatic quantity & tax calculations', 'Printable & CSV spec sheet exports'],
-    link: '/app/catalog',
-  },
-  {
-    id: 'collab',
-    label: 'Client Approvals',
-    icon: 'users',
-    title: 'Turn messy feedback threads into crisp sign-offs.',
-    desc: 'Share white-label portals where homeowners and hospitality groups compare concepts side by side, leave room comments, and approve specs in one click.',
-    image: '/rooms/room-7-view.jpg',
-    bullets: ['Side-by-side & split slider review', 'Milestone tracking & audit history', 'Role-based team seat permissions', 'PDF deck & GLB model handoff'],
-    link: '/app/clients',
+    bullets: ['End-to-end civil & interior turnkey execution', 'Dedicated site engineer supervision', 'Itemized BOQ & live cost optimization', 'On-time handover with quality sign-offs'],
+    link: '/enterprise',
   },
 ];
 
 export function FeaturesPage() {
-  const [active, setActive] = useState(FEATURE_TABS[0].id);
-  const current = FEATURE_TABS.find((t) => t.id === active);
+  const [active, setActive] = useState(SERVICE_TABS[0].id);
+  const current = SERVICE_TABS.find((t) => t.id === active);
 
   return (
     <MarketingShell>
-      <section className="m-section" style={{ paddingBottom: 40 }}>
-        <div className="container">
+      <section className="m-section" style={{ paddingBottom: 40, position: 'relative', overflow: 'hidden' }}>
+        <ContourLines position="top-right" color="#EFA724" opacity={0.28} />
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="m-section-head center">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>Platform Capabilities</span>
-            <h1 className="m-display" style={{ fontSize: 'clamp(34px, 4.4vw, 56px)', marginTop: 12 }}>
-              Every tool an interior studio needs, seamlessly connected.
+            <GoldRuleLabel size={11} color="#9A3208">Our Four Pillars</GoldRuleLabel>
+            <h1 className="rm-chapter-title" style={{ marginTop: 14, color: '#141210' }}>
+              ARCHITECTURE. <span style={{ color: '#9A3208' }}>INTERIORS.</span>
+              <br />
+              PLANNING. <span style={{ color: '#9A3208' }}>EXECUTION.</span>
             </h1>
-            <p className="m-lead">
-              Stop stitching together five disconnected apps for rendering, CAD, moodboards, spreadsheets, and client sign-offs.
-            </p>
+            <p className="m-lead">Design and build under one accountable studio led by Er. Rushikesh Pandurang Shitole.</p>
           </div>
 
           <div className="row" style={{ justifyContent: 'center', marginBottom: 32 }}>
             <div className="tabs" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
-              {FEATURE_TABS.map((t) => (
+              {SERVICE_TABS.map((t) => (
                 <button key={t.id} className={`tab ${active === t.id ? 'active' : ''}`} onClick={() => setActive(t.id)}>
                   <Icon name={t.icon} size={15} />
                   {t.label}
@@ -75,22 +77,22 @@ export function FeaturesPage() {
             </div>
           </div>
 
-          <div className="card" style={{ padding: 28 }}>
+          <div className="card" style={{ padding: 28, borderTop: '3px solid #9A3208' }}>
             <div className="grid-2" style={{ gap: 40, alignItems: 'center' }}>
               <div>
                 <span className="badge badge-accent" style={{ marginBottom: 12 }}>{current.label}</span>
-                <h2 className="m-h2" style={{ fontSize: 32 }}>{current.title}</h2>
+                <h2 className="m-h2" style={{ fontSize: 30 }}>{current.title}</h2>
                 <p className="m-lead" style={{ fontSize: 15 }}>{current.desc}</p>
                 <div className="stack" style={{ marginTop: 22, gap: 10 }}>
                   {current.bullets.map((b) => (
                     <div key={b} className="row">
-                      <Icon name="checkCircle" size={16} style={{ color: 'var(--sage)' }} />
+                      <Icon name="checkCircle" size={16} style={{ color: '#9A3208' }} />
                       <span style={{ fontWeight: 500, fontSize: 13.5 }}>{b}</span>
                     </div>
                   ))}
                 </div>
-                <Link to={current.link} className="btn btn-primary btn-pill" style={{ marginTop: 26 }}>
-                  Launch {current.label}
+                <Link to={current.link} className="btn btn-accent btn-pill" style={{ marginTop: 26 }}>
+                  Explore {current.label}
                   <Icon name="arrowRight" size={15} />
                 </Link>
               </div>
@@ -106,20 +108,20 @@ export function FeaturesPage() {
         <div className="container">
           <div className="grid-3">
             {[
-              ['sun', 'Time-of-Day Lighting', 'Preview dawn, golden hour, and 2700K–6500K fixture shifts before ordering lamps.', '/app/lighting'],
-              ['palette', 'Material & Palette Lab', 'Build harmonious palettes from travertine, oak, limewash, bouclé, and brass.', '/app/materials'],
-              ['board', 'Interactive Moodboards', 'Curate visual storyboards tied directly to project rooms and annotations.', '/app/moodboards'],
-              ['wallet', 'Budget Estimator', 'Compare low, target, and luxury tiers with instant category cost breakdowns.', '/app/budget'],
-              ['chart', 'Studio Analytics', 'Measure render velocity, approval turnaround, and client budget savings.', '/app/analytics'],
-              ['download', 'Export & Delivery Hub', 'Bundle 4K PNGs, DXF plans, GLB 3D meshes, PDF decks, and CSV specs.', '/app/exports'],
+              ['sun', 'Lighting Study', 'Preview dawn, noon, dusk & 2700K cove grazing before ordering fixtures.', '/app/lighting'],
+              ['palette', 'Materials & Finishes', 'Compare stone slabs, honey oak, limewash plaster & brass palettes.', '/app/materials'],
+              ['board', 'Client Moodboards', 'Organize textures, joinery references & site notes per room.', '/app/moodboards'],
+              ['wallet', 'Cost Estimator', 'Estimate budgets across Essential, Classic & Signature finish tiers.', '/app/budget'],
+              ['chart', 'Studio Metrics', 'Track milestone velocity, site approvals & finish swap savings.', '/app/analytics'],
+              ['download', 'Drawings & Exports', 'Access 4K renders, DXF working drawings, PDF decks & BOQ sheets.', '/app/exports'],
             ].map(([icon, title, desc, to]) => (
               <Link key={title} to={to} className="card card-padded card-interactive stack" style={{ gap: 10 }}>
-                <div className="m-dropdown-icon" style={{ width: 40, height: 40 }}>
+                <div className="m-dropdown-icon" style={{ width: 40, height: 40, background: 'var(--accent-soft)', color: '#9A3208' }}>
                   <Icon name={icon} size={19} />
                 </div>
                 <h3 style={{ fontSize: 17 }}>{title}</h3>
                 <p className="text-sm">{desc}</p>
-                <span className="row text-xs" style={{ fontWeight: 600, color: 'var(--accent-text)', marginTop: 'auto' }}>
+                <span className="row text-xs" style={{ fontWeight: 700, color: '#9A3208', marginTop: 'auto' }}>
                   Open tool <Icon name="arrowRight" size={13} />
                 </span>
               </Link>

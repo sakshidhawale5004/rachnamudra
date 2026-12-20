@@ -1,400 +1,341 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { ContourLines, GoldRuleLabel, PosterMonogramLockup } from '../../components/BrandMotifs.jsx';
 import { BeforeAfterSlider } from '../../components/BeforeAfterSlider.jsx';
 import { Icon } from '../../components/Icons.jsx';
-import { Link, useNavigate } from '../../router.jsx';
-import { STYLES } from '../../data/projectsData.js';
-import { CATALOG_ITEMS } from '../../data/catalogData.js';
-import { useWorkspace } from '../../data/workspaceStore.jsx';
+import { Link } from '../../router.jsx';
+import { STUDIO } from '../../data/studio.js';
 
-const HERO_PRESETS = [
-  { id: 'Minimalist', after: '/rooms/room-1-living.jpg', label: 'Warm Minimalist', cost: '$14,800', time: '3.8s' },
-  { id: 'Scandinavian', after: '/rooms/room-2-dining.jpg', label: 'Scandinavian Oak', cost: '$11,200', time: '4.1s' },
-  { id: 'Japandi', after: '/rooms/room-4-suite.jpg', label: 'Japandi Suite', cost: '$12,950', time: '3.6s' },
-  { id: 'Contemporary', after: '/rooms/room-7-view.jpg', label: 'Coastal Glass', cost: '$18,400', time: '4.4s' },
+const DISCIPLINE_CARDS = [
+  {
+    title: 'ARCHITECTURE',
+    image: '/rooms/room-0-entry.jpg',
+    desc: 'Homes, villas & commercial structures engineered from site survey to elevation.',
+    to: '/features',
+    dir: 'right',
+  },
+  {
+    title: 'INTERIORS',
+    image: '/rooms/room-1-living.jpg',
+    desc: 'Bespoke furniture, warm joinery, lighting coves & curated natural finishes.',
+    to: '/app/studio',
+    dir: 'left',
+  },
+  {
+    title: 'PLANNING',
+    image: '/generated/floorplan-3d-cutaway.jpg',
+    desc: 'Space planning, Vastu-aware 2D/3D layouts & working drawings before site work.',
+    to: '/app/floor-plan',
+    dir: 'right',
+  },
+  {
+    title: 'EXECUTION',
+    image: '/rooms/room-3-kitchen.jpg',
+    desc: 'Our own civil & site team building exactly what was drawn, seamlessly delivered.',
+    to: '/enterprise',
+    dir: 'left',
+  },
+];
+
+const SLIDER_PRESETS = [
+  { id: 'living', label: 'Living Pavilion', after: '/rooms/room-1-living.jpg' },
+  { id: 'dining', label: 'Courtyard Dining', after: '/rooms/room-2-dining.jpg' },
+  { id: 'suite', label: 'Primary Suite', after: '/rooms/room-4-suite.jpg' },
+  { id: 'study', label: 'Walnut Lounge', after: '/generated/style-midcentury.jpg' },
 ];
 
 export function HomePage() {
-  const navigate = useNavigate();
-  const { setStudioPreset, addToCart } = useWorkspace();
-  const [heroStyle, setHeroStyle] = useState(HERO_PRESETS[0]);
-  const [inputMode, setInputMode] = useState('photo');
-  const [promptInput, setPromptInput] = useState(
-    'Warm concrete living room with low cream bouclé sofa, travertine plinth table, smoked oak joinery, soft afternoon light'
-  );
-
-  const launchStudio = () => {
-    setStudioPreset({
-      style: heroStyle.id,
-      image: heroStyle.after,
-      prompt: promptInput,
-    });
-    navigate('/app/studio');
-  };
+  const [activeSlide, setActiveSlide] = useState(SLIDER_PRESETS[0]);
 
   return (
     <MarketingShell>
-      {/* Hero */}
-      <section style={{ padding: '60px 0 40px' }}>
+      {/* 1. Poster-3 Diagonal Signature Hero */}
+      <section className="rm-hero">
+        <ContourLines position="top-left" color="#EFA724" opacity={0.32} />
+        <ContourLines position="bottom-left" color="#EFA724" opacity={0.38} />
+        <div className="rm-hero-diagonal" />
+
         <div className="container">
-          <div style={{ maxWidth: 880, margin: '0 auto', textAlign: 'center' }}>
-            <div className="row" style={{ justifyContent: 'center', marginBottom: 20 }}>
-              <span className="badge badge-neutral" style={{ padding: '5px 12px', gap: 8 }}>
-                <span className="badge-dot" style={{ color: 'var(--accent)' }} />
-                RoomSketch 3.4 · AI Interior Design &amp; Spatial Engine
-                <Icon name="arrowRight" size={12} />
-              </span>
+          <div className="rm-hero-grid">
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
+              <div className="rm-logo-tile">
+                <PosterMonogramLockup size={92} />
+              </div>
+              <div className="row" style={{ gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+                <span className="badge badge-neutral" style={{ background: 'rgba(255,255,255,0.92)', fontWeight: 600 }}>
+                  ARCHITECTURE | INTERIORS | PLANNING
+                </span>
+              </div>
             </div>
 
-            <h1 className="m-display">
-              Reimagine every room,{' '}
-              <span className="font-serif-italic" style={{ color: 'var(--accent-text)', fontWeight: 400 }}>
-                from sketch to shoppable reality.
-              </span>
-            </h1>
-            <p className="m-lead" style={{ maxWidth: 640, margin: '20px auto 0' }}>
-              Upload a snapshot, architectural floor plan, or simple prompt. Generate photorealistic interiors, reposition furniture on an editable 2D/3D map, and source every piece with live budget swaps.
-            </p>
-
-            <div className="row" style={{ justifyContent: 'center', marginTop: 30, gap: 12, flexWrap: 'wrap' }}>
-              <Link to="/app/studio" className="btn btn-primary btn-lg btn-pill">
-                <Icon name="sparkles" size={17} />
-                Open AI Design Studio
-              </Link>
-              <Link to="/app/floor-plan" className="btn btn-secondary btn-lg btn-pill">
-                <Icon name="floorplan" size={17} />
-                Try 2D / 3D Floor Plan
-              </Link>
+            <div style={{ color: '#fff' }}>
+              <div className="rm-gold-bar" />
+              <h1 className="rm-poster-headline">
+                YOUR SPACE.
+                <br />
+                <span className="warm">OUR EXPERTISE.</span>
+                <br />
+                SEAMLESSLY
+                <br />
+                <span className="warm">DELIVERED.</span>
+              </h1>
+              <p style={{ color: 'rgba(250,248,245,0.88)', marginTop: 18, maxWidth: 480, fontSize: 15.5, lineHeight: 1.6 }}>
+                End-to-end architectural design, civil structural engineering, bespoke interiors, and on-site turnkey execution — under one name.
+              </p>
+              <div className="row wrap" style={{ marginTop: 26, gap: 12 }}>
+                <a
+                  href={`https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent('Hello Rachnamudra, I would like to discuss a design & build project.')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-lg btn-pill"
+                  style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}
+                >
+                  <Icon name="phone" size={16} />
+                  Start a Project
+                </a>
+                <Link to="/app" className="btn btn-outline-light btn-lg btn-pill">
+                  Open Design Studio
+                  <Icon name="arrowRight" size={16} />
+                </Link>
+              </div>
             </div>
           </div>
 
-          {/* Interactive Hero Showcase Frame */}
+          {/* 4 Framed Poster-3 Discipline Cards */}
+          <div className="rm-service-grid">
+            {DISCIPLINE_CARDS.map((card) => (
+              <Link key={card.title} to={card.to} className="rm-service-card">
+                <div className="aspect-16-10" style={{ borderRadius: 8 }}>
+                  <img src={card.image} alt={card.title} className="img-cover" />
+                </div>
+                <div className="rm-service-card-label">
+                  {card.dir === 'left' && (
+                    <span className="rm-service-arrow">
+                      <Icon name="chevronLeft" size={16} />
+                      <Icon name="chevronLeft" size={16} style={{ marginLeft: -10 }} />
+                    </span>
+                  )}
+                  <span>{card.title}</span>
+                  {card.dir === 'right' && (
+                    <span className="rm-service-arrow">
+                      <Icon name="chevronRight" size={16} />
+                      <Icon name="chevronRight" size={16} style={{ marginLeft: -10 }} />
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs muted" style={{ padding: '0 8px' }}>{card.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Poster-1 "A New Name. A New Chapter." Band */}
+      <section className="rm-chapter-band">
+        <ContourLines position="top-right" color="#EFA724" opacity={0.34} />
+        <ContourLines position="bottom-left" color="#EFA724" opacity={0.22} />
+
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
+            <div className="stack-lg">
+              <div>
+                <h2 className="rm-chapter-title" style={{ color: '#141210' }}>A NEW NAME.</h2>
+                <h2 className="rm-chapter-title" style={{ color: '#9A3208' }}>A NEW CHAPTER.</h2>
+              </div>
+              <p className="m-lead" style={{ fontSize: 16, marginTop: 0 }}>
+                Led personally by <strong>{STUDIO.leadName}</strong>, Rachnamudra unites structural engineering rigor with serene, timeless spatial design. Every column grid, false ceiling, stone slab, and lighting wash is resolved together before execution begins.
+              </p>
+
+              <div
+                className="card-subtle"
+                style={{
+                  padding: '20px 24px',
+                  borderLeft: '4px solid #9A3208',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 6,
+                }}
+              >
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, color: '#9A3208', letterSpacing: '0.01em' }}>
+                  {STUDIO.leadName.toUpperCase()}
+                </div>
+                <div style={{ fontSize: 13.5, fontWeight: 600, color: '#141210', letterSpacing: '0.04em' }}>
+                  M.TECH STRUCTURE (PURSUING)
+                </div>
+                <div>
+                  <GoldRuleLabel size={11.5}>B.E. CIVIL</GoldRuleLabel>
+                </div>
+              </div>
+
+              <div className="row wrap" style={{ gap: 10 }}>
+                <Link to="/about" className="btn btn-primary btn-pill">About the Studio</Link>
+                <Link to="/pricing" className="btn btn-secondary btn-pill">View Packages &amp; Fees</Link>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+              <div
+                style={{
+                  width: '100%',
+                  maxWidth: 420,
+                  borderRadius: 24,
+                  overflow: 'hidden',
+                  boxShadow: 'var(--shadow-lg)',
+                  border: '1px solid var(--border-subtle)',
+                  background: '#fff',
+                }}
+              >
+                <img src="/brand/poster-chapter.jpg" alt="Rachnamudra — A New Name, A New Chapter" className="img-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Architectural Walkthrough Video Showcase */}
+      <section className="m-section" style={{ paddingBottom: 42 }}>
+        <div className="container">
+          <div className="row-between wrap" style={{ marginBottom: 24, gap: 14 }}>
+            <div>
+              <GoldRuleLabel size={11} color="#9A3208">Walkthrough Film</GoldRuleLabel>
+              <h2 className="m-h2" style={{ marginTop: 10 }}>Experience the home in motion.</h2>
+            </div>
+            <Link to="/showcase" className="btn btn-secondary btn-pill">
+              Explore Full Portfolio <Icon name="arrowRight" size={14} />
+            </Link>
+          </div>
           <div
             style={{
-              marginTop: 48,
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 28,
-              padding: 14,
+              borderRadius: 24,
+              overflow: 'hidden',
+              background: '#141210',
               boxShadow: 'var(--shadow-lg)',
+              border: '1px solid rgba(154,50,8,0.14)',
             }}
           >
-            <div className="row-between wrap" style={{ padding: '8px 12px 14px', gap: 12 }}>
+            <video
+              src="/video.mp4"
+              poster="/rooms/room-0-entry.jpg"
+              controls
+              playsInline
+              muted
+              loop
+              style={{ width: '100%', display: 'block', maxHeight: 580, objectFit: 'cover' }}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Interactive Before / After Transformation Slider */}
+      <section className="m-section" style={{ paddingTop: 28 }}>
+        <div className="container">
+          <div className="card" style={{ padding: 18, borderRadius: 24, boxShadow: 'var(--shadow-md)' }}>
+            <div className="row-between wrap" style={{ padding: '4px 8px 16px', gap: 12 }}>
+              <div>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, color: '#9A3208' }}>
+                  FROM RAW SHELL TO FINISHED SPACE
+                </div>
+                <div className="text-xs muted">Drag the divider to compare bare RCC site shell with completed Rachnamudra interiors.</div>
+              </div>
               <div className="row wrap" style={{ gap: 6 }}>
-                {HERO_PRESETS.map((preset) => (
-                  <button
-                    key={preset.id}
-                    className={`chip ${heroStyle.id === preset.id ? 'active' : ''}`}
-                    onClick={() => setHeroStyle(preset)}
-                  >
-                    {preset.label}
+                {SLIDER_PRESETS.map((p) => (
+                  <button key={p.id} className={`chip ${activeSlide.id === p.id ? 'active' : ''}`} onClick={() => setActiveSlide(p)}>
+                    {p.label}
                   </button>
                 ))}
               </div>
-              <div className="row" style={{ gap: 14, fontSize: 12.5 }}>
-                <span className="muted">
-                  Est. FF&amp;E: <strong className="tabular" style={{ color: 'var(--ink-primary)' }}>{heroStyle.cost}</strong>
-                </span>
-                <span className="badge badge-sage">Rendered in {heroStyle.time}</span>
-              </div>
             </div>
-
             <BeforeAfterSlider
               beforeSrc="/generated/before-empty-room.jpg"
-              afterSrc={heroStyle.after}
-              beforeLabel="Raw Concrete Room"
-              afterLabel={heroStyle.label}
-              initial={46}
+              afterSrc={activeSlide.after}
+              beforeLabel="Site Shell"
+              afterLabel={activeSlide.label}
               aspectRatio="16 / 8.8"
             />
           </div>
-
-          {/* Studio Metrics Strip */}
-          <div
-            className="grid-4"
-            style={{
-              marginTop: 44,
-              padding: '24px 0',
-              borderTop: '1px solid var(--border-subtle)',
-              borderBottom: '1px solid var(--border-subtle)',
-            }}
-          >
-            {[
-              ['2.8M+', 'Interiors rendered in 4K'],
-              ['38,400', 'Design studios & architects'],
-              ['32%', 'Average FF&E budget savings'],
-              ['4.2 sec', 'Median concept generation'],
-            ].map(([val, label]) => (
-              <div key={label} style={{ textAlign: 'center' }}>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: 30, fontWeight: 700, letterSpacing: '-0.03em' }} className="tabular">
-                  {val}
-                </div>
-                <div className="text-sm muted" style={{ marginTop: 4 }}>{label}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Multi-Modal AI Input Showcase */}
-      <section className="m-section">
-        <div className="container">
-          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
-            <div>
-              <span className="eyebrow">01 · Multi-Modal Input</span>
-              <h2 className="m-h2" style={{ marginTop: 10 }}>Start from a photo, blueprint, or sentence.</h2>
-              <p className="m-lead" style={{ fontSize: 15 }}>
-                RoomSketch eliminates blank-canvas friction. Drop in an unfinished room snapshot, trace an architectural plan, or describe the mood you want—the spatial engine keeps proportions, glazing, and light direction honest.
-              </p>
-
-              <div className="card card-padded" style={{ marginTop: 26 }}>
-                <div className="tabs" style={{ marginBottom: 16 }}>
-                  {[
-                    ['photo', 'camera', 'Room Photo'],
-                    ['blueprint', 'floorplan', 'Floor Plan'],
-                    ['prompt', 'wand', 'Text Prompt'],
-                  ].map(([id, icon, label]) => (
-                    <button key={id} className={`tab ${inputMode === id ? 'active' : ''}`} onClick={() => setInputMode(id)}>
-                      <Icon name={icon} size={14} />
-                      {label}
-                    </button>
-                  ))}
-                </div>
-
-                {inputMode === 'photo' && (
-                  <div className="stack">
-                    <div
-                      className="card-subtle row-between"
-                      style={{ padding: 14, border: '1px dashed var(--border-strong)' }}
-                    >
-                      <div className="row">
-                        <img
-                          src="/generated/before-empty-room.jpg"
-                          alt="Sample room"
-                          style={{ width: 64, height: 44, objectFit: 'cover', borderRadius: 8 }}
-                        />
-                        <div>
-                          <div style={{ fontWeight: 600, fontSize: 13 }}>living-raw-shell.jpg</div>
-                          <div className="text-xs muted">4032 × 2520 · Perspective detected</div>
-                        </div>
-                      </div>
-                      <span className="badge badge-sage">Ready</span>
-                    </div>
-                  </div>
-                )}
-
-                {inputMode === 'blueprint' && (
-                  <div className="card-subtle row" style={{ padding: 14, gap: 14 }}>
-                    <img
-                      src="/generated/floorplan-3d-cutaway.jpg"
-                      alt="Blueprint sample"
-                      style={{ width: 84, height: 52, objectFit: 'cover', borderRadius: 8 }}
-                    />
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: 13 }}>Horizon_Suite_CAD.dxf</div>
-                      <div className="text-xs muted">5 rooms · 2,410 sq ft · Walls &amp; doors calibrated</div>
-                    </div>
-                  </div>
-                )}
-
-                {inputMode === 'prompt' && (
-                  <textarea
-                    className="textarea"
-                    value={promptInput}
-                    onChange={(e) => setPromptInput(e.target.value)}
-                    rows={3}
-                  />
-                )}
-
-                <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={launchStudio}>
-                  <Icon name="sparkles" size={16} />
-                  Generate Concept in Studio
-                </button>
-              </div>
-            </div>
-
-            <div className="card" style={{ overflow: 'hidden', padding: 12 }}>
-              <div className="aspect-16-10" style={{ borderRadius: 12 }}>
-                <img src="/generated/material-flatlay.jpg" alt="Architectural material moodboard flatlay" className="img-cover" />
-              </div>
-              <div className="row-between" style={{ padding: '14px 8px 6px' }}>
-                <div>
-                  <div style={{ fontWeight: 600, fontSize: 14 }}>Automatic Material &amp; Finish Extraction</div>
-                  <div className="text-xs muted">Travertine, fluted oak, bouclé wool &amp; brushed brass matched automatically.</div>
-                </div>
-                <Link to="/app/materials" className="btn btn-secondary btn-sm">Open Lab</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Editable 2D / 3D Floor Plan */}
-      <section className="m-section" style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }}>
-        <div className="container">
-          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
-            <div style={{ borderRadius: 24, overflow: 'hidden', border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-md)', background: '#f6f5f2' }}>
-              <img src="/generated/floorplan-3d-cutaway.jpg" alt="Isometric 3D cutaway floor plan" className="img-cover" />
-            </div>
-            <div>
-              <span className="eyebrow">02 · Spatial Intelligence</span>
-              <h2 className="m-h2" style={{ marginTop: 10 }}>No black-box renders. Edit the actual floor plan.</h2>
-              <p className="m-lead" style={{ fontSize: 15 }}>
-                Switch seamlessly from a photorealistic render into an editable 2D blueprint or 3D isometric cutaway. Drag seating, rotate dining tables, verify 36-inch circulation paths, and toggle feet/meters live.
-              </p>
-              <div className="stack" style={{ marginTop: 24, gap: 12 }}>
-                {[
-                  ['Snap-to-grid furniture blocks', 'Reposition sofas, islands, rugs, and beds with instant clearance alerts.'],
-                  ['Live room area & dimension readouts', 'Calculate sq ft / m² per zone and export DXF/PDF blueprints.'],
-                  ['Synced to AI perspectives', 'Layout changes carry directly back into Studio renders and BOQ lists.'],
-                ].map(([t, d]) => (
-                  <div key={t} className="row" style={{ alignItems: 'flex-start', gap: 12 }}>
-                    <span
-                      style={{
-                        width: 24,
-                        height: 24,
-                        borderRadius: '50%',
-                        background: 'var(--accent-soft)',
-                        color: 'var(--accent-text)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                        marginTop: 2,
-                      }}
-                    >
-                      <Icon name="check" size={13} strokeWidth={2.2} />
-                    </span>
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: 14 }}>{t}</div>
-                      <div className="text-sm muted">{d}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="row" style={{ marginTop: 28, gap: 10 }}>
-                <Link to="/app/floor-plan" className="btn btn-primary btn-pill">
-                  Open Floor Plan Editor
-                  <Icon name="arrowRight" size={15} />
-                </Link>
-                <Link to="/templates" className="btn btn-secondary btn-pill">Browse Blueprints</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Shoppable Interiors */}
-      <section className="m-section">
-        <div className="container">
-          <div className="row-between wrap" style={{ marginBottom: 32, gap: 16 }}>
-            <div>
-              <span className="eyebrow">03 · Contextual E-Commerce</span>
-              <h2 className="m-h2" style={{ marginTop: 10 }}>Shoppable rooms with instant budget swaps.</h2>
-            </div>
-            <Link to="/app/catalog" className="btn btn-secondary btn-pill">
-              Explore full catalog (24+)
-              <Icon name="arrowRight" size={15} />
-            </Link>
-          </div>
-
-          <div className="grid-4">
-            {CATALOG_ITEMS.slice(0, 4).map((item) => {
-              const alt = CATALOG_ITEMS.find((c) => c.id === item.swapId);
-              return (
-                <div key={item.id} className="card card-interactive" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                  <div className="aspect-4-3">
-                    <img src={item.image} alt={item.name} className="img-cover" />
-                    <span
-                      className={`badge ${item.tier === 'Budget' ? 'badge-sage' : 'badge-glass'}`}
-                      style={{ position: 'absolute', top: 10, left: 10 }}
-                    >
-                      {item.tier}
-                    </span>
-                  </div>
-                  <div style={{ padding: 16, display: 'flex', flexDirection: 'column', flex: 1, gap: 6 }}>
-                    <div className="text-xs muted">{item.brand} · {item.category}</div>
-                    <div style={{ fontWeight: 600, fontSize: 14 }}>{item.name}</div>
-                    <div className="row-between" style={{ marginTop: 'auto', paddingTop: 10 }}>
-                      <strong className="tabular" style={{ fontSize: 15 }}>${item.price.toLocaleString()}</strong>
-                      <button className="btn btn-primary btn-xs" onClick={() => addToCart(item.id)}>
-                        <Icon name="plus" size={12} /> Spec
-                      </button>
-                    </div>
-                    {alt && alt.price < item.price && (
-                      <div className="text-xs" style={{ color: 'var(--sage)', fontWeight: 500, marginTop: 4 }}>
-                        Swap saves ${(item.price - alt.price).toLocaleString()}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Curated Styles Strip */}
+      {/* 5. Digital Studio Capabilities Strip */}
       <section className="m-section-sm">
         <div className="container">
           <div className="m-section-head center">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>Signature Styles</span>
-            <h2 className="m-h2" style={{ marginTop: 10 }}>Six curated architectural directions.</h2>
+            <GoldRuleLabel size={11} color="#9A3208">Interactive Studio Portal</GoldRuleLabel>
+            <h2 className="m-h2" style={{ marginTop: 12 }}>30 connected pages for clients &amp; site teams.</h2>
+            <p className="m-lead" style={{ fontSize: 15 }}>Review 2D/3D floor plans, swap finishes, compare revisions side-by-side, inspect BOQ estimates, and approve drawings in one workspace.</p>
           </div>
-          <div className="grid-3">
-            {STYLES.map((st) => (
-              <Link
-                key={st.id}
-                to="/app/studio"
-                onClick={() => setStudioPreset({ style: st.id, image: st.image })}
-                className="card card-interactive"
-                style={{ overflow: 'hidden' }}
-              >
-                <div className="aspect-16-10">
-                  <img src={st.image} alt={st.label} className="img-cover" />
-                  <div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(to top, rgba(20,19,18,0.68), transparent 55%)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'flex-end',
-                      padding: 18,
-                      color: '#fff',
-                    }}
-                  >
-                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 18 }}>{st.label}</div>
-                    <div style={{ fontSize: 12.5, opacity: 0.84 }}>{st.desc}</div>
-                  </div>
-                </div>
+          <div className="grid-4">
+            {[
+              ['sparkles', 'Design Studio Canvas', 'Interactive room concepting with clickable material & furniture swaps.', '/app/studio'],
+              ['floorplan', '2D / 3D Floor Plan', 'Drag-and-drop layouts, dimensions in ft/m, and isometric cutaway view.', '/app/floor-plan'],
+              ['sun', 'Lighting Study', 'Simulate morning, dusk, and 2700K indirect cove glow across rooms.', '/app/lighting'],
+              ['receipt', 'BOQ & Spec Sheet', 'Live quantity schedule, budget swap savings & CSV procurement export.', '/app/shopping-list'],
+            ].map(([icon, title, desc, to]) => (
+              <Link key={title} to={to} className="card card-padded card-interactive stack" style={{ gap: 10 }}>
+                <span className="m-dropdown-icon" style={{ background: 'var(--accent-soft)', color: 'var(--brand-rust)', width: 42, height: 42 }}>
+                  <Icon name={icon} size={19} />
+                </span>
+                <h3 style={{ fontSize: 16 }}>{title}</h3>
+                <p className="text-xs">{desc}</p>
+                <span className="row text-xs" style={{ fontWeight: 700, color: '#9A3208', marginTop: 'auto' }}>
+                  Open Tool <Icon name="arrowRight" size={13} />
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Dark Closing CTA */}
+      {/* 6. Poster-2 Direct Connect / Follow Us Band */}
       <section className="m-section-sm">
         <div className="container">
           <div
-            className="card-dark"
             style={{
-              padding: '64px 36px',
-              textAlign: 'center',
+              position: 'relative',
+              overflow: 'hidden',
               borderRadius: 28,
-              background: 'radial-gradient(circle at 80% 20%, rgba(194,101,58,0.22), transparent 45%), #141312',
+              background: 'linear-gradient(135deg, #FFFFFF 0%, #FAF5EC 100%)',
+              border: '1.5px solid rgba(154,50,8,0.16)',
+              padding: '48px 36px',
+              boxShadow: 'var(--shadow-md)',
             }}
           >
-            <h2 className="m-h2" style={{ color: '#f6f5f2', maxWidth: 640, margin: '0 auto' }}>
-              Explore all 30 workspace tools inside RoomSketch.
-            </h2>
-            <p style={{ color: 'rgba(246,245,242,0.72)', maxWidth: 520, margin: '14px auto 28px', fontSize: 15 }}>
-              From AI rendering and lighting simulation to BOQ spec sheets, client approvals, and DXF exports — everything lives under one calm roof.
-            </p>
-            <div className="row" style={{ justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-              <Link to="/app" className="btn btn-inverse btn-lg btn-pill">Enter Workspace Dashboard</Link>
-              <Link to="/pricing" className="btn btn-outline-light btn-lg btn-pill">Compare Plans</Link>
+            <ContourLines position="top-left" color="#EFA724" opacity={0.28} />
+            <ContourLines position="bottom-right" color="#EFA724" opacity={0.28} />
+            <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: 680, margin: '0 auto' }} className="stack">
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <PosterMonogramLockup size={64} showSub={false} />
+              </div>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 32, color: '#9A3208', letterSpacing: '0.02em' }}>
+                FOLLOW &amp; CONNECT WITH US
+              </div>
+              <div style={{ height: 2, background: '#EFA724', width: 220, margin: '0 auto' }} />
+
+              <div className="stack-sm" style={{ alignItems: 'center', fontSize: 15, fontWeight: 600, color: '#141210', marginTop: 8 }}>
+                <a href={STUDIO.instagramUrl} target="_blank" rel="noreferrer" className="row" style={{ gap: 10 }}>
+                  <Icon name="globe" size={18} style={{ color: '#9A3208' }} /> RACHNAMUDRA_DESIGNS
+                </a>
+                <a href="tel:+919623816826" className="row" style={{ gap: 10 }}>
+                  <Icon name="phone" size={18} style={{ color: '#9A3208' }} /> 9623816826 / 9119421762
+                </a>
+                <a href={`mailto:${STUDIO.email}`} className="row" style={{ gap: 10 }}>
+                  <Icon name="mail" size={18} style={{ color: '#9A3208' }} /> RACHNAMUDRADESIGNS@GMAIL.COM
+                </a>
+              </div>
+
+              <div className="row wrap" style={{ justifyContent: 'center', marginTop: 14, gap: 12 }}>
+                <a
+                  href={`https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent('Hello Rachnamudra, I saw your website and want to discuss a project.')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-accent btn-lg btn-pill"
+                >
+                  Chat on WhatsApp
+                </a>
+                <Link to="/contact" className="btn btn-secondary btn-lg btn-pill">
+                  Book Site Visit
+                </Link>
+              </div>
             </div>
           </div>
         </div>

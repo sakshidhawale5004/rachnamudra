@@ -86,7 +86,7 @@ function NotFoundPage() {
         <span className="eyebrow">404 · Not Found</span>
         <h1 className="m-display" style={{ fontSize: 48, marginTop: 12 }}>This room hasn&apos;t been drafted yet.</h1>
         <p className="m-lead" style={{ maxWidth: 460, margin: '14px auto 28px' }}>
-          Head back to the public overview or jump straight into your RoomSketch SaaS workspace.
+          Head back to the Rachnamudra overview or jump straight into your studio workspace.
         </p>
         <div className="row" style={{ justifyContent: 'center', gap: 10 }}>
           <Link to="/" className="btn btn-secondary btn-pill">Back to Home</Link>

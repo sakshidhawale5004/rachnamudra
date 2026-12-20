@@ -9,16 +9,16 @@ export function LoginPage() {
   const { updateUser, toast } = useWorkspace();
   const [step, setStep] = useState('auth'); // 'auth' | 'onboarding'
   const [mode, setMode] = useState('signin');
-  const [email, setEmail] = useState('elena@roomsketch.app');
-  const [name, setName] = useState('Elena Rostova');
-  const [role, setRole] = useState('Interior Designer');
+  const [email, setEmail] = useState('rachnamudradesigns@gmail.com');
+  const [name, setName] = useState('Er. Rushikesh Shitole');
+  const [role, setRole] = useState('Homeowner / Client');
 
   const submitAuth = (e) => {
     e.preventDefault();
     if (mode === 'signup') {
       setStep('onboarding');
     } else {
-      toast('Signed in to Atelier Rostova');
+      toast('Signed in to Rachnamudra Client Portal');
       navigate('/app');
     }
   };
@@ -96,7 +96,7 @@ export function LoginPage() {
           ) : (
             <div className="stack" style={{ gap: 18 }}>
               <span className="eyebrow">Step 2 of 2 · Personalize</span>
-              <h1 style={{ fontSize: 28, fontWeight: 700 }}>How will you use RoomSketch?</h1>
+              <h1 style={{ fontSize: 28, fontWeight: 700 }}>How will you use Rachnamudra Portal?</h1>
               <div className="stack" style={{ gap: 10 }}>
                 {['Interior Designer', 'Architect / Civil Studio', 'Homeowner Renovating', 'Hospitality / Real Estate'].map((r) => (
                   <button
@@ -125,21 +125,21 @@ export function LoginPage() {
           )}
         </div>
 
-        <div className="text-xs muted">© 2026 RoomSketch · SOC 2 Type II Encrypted</div>
+        <div className="text-xs muted">© 2026 Rachnamudra Architectural Design &amp; Build · 9623816826 / 9119421762</div>
       </div>
 
-      <div style={{ position: 'relative', minHeight: 360, background: '#141312', overflow: 'hidden' }}>
+      <div style={{ position: 'relative', minHeight: 360, background: '#551304', overflow: 'hidden' }}>
         <img
           src="/rooms/room-4-suite.jpg"
-          alt="Japandi suite architectural preview"
+          alt="Rachnamudra architectural interior"
           className="img-cover"
-          style={{ opacity: 0.85 }}
+          style={{ opacity: 0.72 }}
         />
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(to top, rgba(20,19,18,0.82), rgba(20,19,18,0.12) 60%)',
+            background: 'linear-gradient(to top, rgba(85,19,4,0.9), rgba(20,18,16,0.12) 65%)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'flex-end',
@@ -147,11 +147,11 @@ export function LoginPage() {
             color: '#fff',
           }}
         >
-          <p className="font-serif-italic" style={{ fontSize: 30, lineHeight: 1.2, color: '#f6f5f2', maxWidth: 460 }}>
-            &ldquo;We replaced three rendering tools and two spreadsheet decks with RoomSketch in one week.&rdquo;
+          <p className="rm-poster-headline" style={{ fontSize: 32, maxWidth: 460 }}>
+            YOUR SPACE. <span className="warm">OUR EXPERTISE.</span> SEAMLESSLY <span className="warm">DELIVERED.</span>
           </p>
-          <div style={{ marginTop: 18, fontSize: 13.5, opacity: 0.85 }}>
-            <strong>Clara Lindholm</strong> · Founder, Lindholm Architecture
+          <div style={{ marginTop: 18, fontSize: 13.5, opacity: 0.9 }}>
+            <strong>Er. Rushikesh Pandurang Shitole</strong> · M.Tech Structure (Pursuing) · B.E. Civil
           </div>
         </div>
       </div>

@@ -98,10 +98,10 @@ export function AnalyticsPage() {
           <h2 style={{ fontSize: 17, marginBottom: 18 }}>Team Output (Renders / Quarter)</h2>
           <BarChart
             items={[
-              { label: 'Mateo Paredes (3D Lead)', value: 510, color: '#141312' },
-              { label: 'Elena Rostova (Principal)', value: 482, color: '#C2653A' },
-              { label: 'Rushikesh Shitole (Architect)', value: 318, color: '#2E6651' },
-              { label: 'Nadia Kim (Interior Lead)', value: 264, color: '#285B86' },
+              { label: 'Rohan Joshi (3D & BIM Lead)', value: 510, color: '#9A3208' },
+              { label: 'Er. Rushikesh Shitole (Principal)', value: 482, color: '#141210' },
+              { label: 'Aarav Kulkarni (Senior Architect)', value: 318, color: '#2B6247' },
+              { label: 'Meera Deshmukh (Interior Lead)', value: 264, color: '#26567D' },
             ]}
           />
         </div>

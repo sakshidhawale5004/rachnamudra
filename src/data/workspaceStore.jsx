@@ -8,7 +8,7 @@ import {
 } from './projectsData.js';
 import { CATALOG_ITEMS } from './catalogData.js';
 
-const STORAGE_KEY = 'roomsketch_state_v1';
+const STORAGE_KEY = 'rachnamudra_state_v1';
 
 const defaultCart = [
   { catalogId: 'cat-01', qty: 1, room: 'Living Pavilion', status: 'Approved' },
@@ -38,12 +38,12 @@ const defaultPersisted = {
     prompt: 'Warm board-formed concrete living pavilion with curved ivory bouclé seating, honed travertine monolith table, and diffused afternoon light.',
   },
   user: {
-    name: 'Elena Rostova',
-    initials: 'EL',
-    role: 'Owner & Principal',
-    email: 'elena@roomsketch.app',
-    workspace: 'Atelier Rostova',
-    plan: 'Studio Pro',
+    name: 'Er. Rushikesh Shitole',
+    initials: 'RS',
+    role: 'Founder & Lead Structural Engineer',
+    email: 'rachnamudradesigns@gmail.com',
+    workspace: 'Rachnamudra Architectural',
+    plan: 'Design & Build',
   },
 };
 

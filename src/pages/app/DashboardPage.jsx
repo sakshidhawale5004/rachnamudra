@@ -20,8 +20,8 @@ export function DashboardPage() {
     <AppShell pageTitle="Dashboard">
       <div className="app-page-header">
         <div>
-          <h1 className="app-page-title">Good afternoon, {user.name.split(' ')[0]}.</h1>
-          <p className="app-page-subtitle">{user.workspace} · {projects.length} active projects · 2 client approvals awaiting review.</p>
+          <h1 className="app-page-title">Good afternoon, Rushikesh.</h1>
+          <p className="app-page-subtitle">{user.workspace} · {projects.length} active design-build projects · 2 approvals awaiting review.</p>
         </div>
         <div className="app-page-actions">
           <Link to="/app/floor-plan" className="btn btn-secondary btn-sm">
@@ -146,10 +146,10 @@ export function DashboardPage() {
             <h2 style={{ fontSize: 16, marginBottom: 14 }}>Recent Activity</h2>
             <div className="stack" style={{ gap: 12 }}>
               {[
-                ['MM', '#C2653A', 'Maya Mehta approved Living Pavilion v4', '22m ago'],
-                ['RS', '#141312', 'Rushikesh exported DXF blueprint Rev 3', '2h ago'],
-                ['NK', '#2E6651', 'Nadia swapped coffee table (−$880)', '4h ago'],
-                ['MP', '#285B86', 'Mateo upscaled 3 Dusk renders to 4K', 'Yesterday'],
+                ['MM', '#9A3208', 'Maya Mehta approved Living Pavilion v4', '22m ago'],
+                ['RS', '#141210', 'Er. Rushikesh exported DXF blueprint Rev 3', '2h ago'],
+                ['MD', '#2B6247', 'Meera swapped coffee table (−$880)', '4h ago'],
+                ['RJ', '#26567D', 'Rohan upscaled 3 Dusk renders to 4K', 'Yesterday'],
               ].map(([ini, bg, txt, time]) => (
                 <div key={txt} className="row" style={{ alignItems: 'flex-start', gap: 10 }}>
                   <span className="avatar avatar-sm" style={{ background: bg }}>{ini}</span>

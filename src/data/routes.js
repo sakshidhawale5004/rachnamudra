@@ -1,45 +1,45 @@
-/* Single source of truth for all 30 pages of RoomSketch */
+/* Single source of truth for all 30 pages of Rachnamudra — Architectural Design & Build */
 
 export const ALL_PAGES = [
-  // Marketing & Public Discovery (10 pages)
-  { path: '/', title: 'Home', group: 'Public', icon: 'home', keywords: 'landing overview hero transform' },
-  { path: '/features', title: 'Features', group: 'Public', icon: 'sparkles', keywords: 'capabilities ai floor plan catalog' },
-  { path: '/pricing', title: 'Pricing', group: 'Public', icon: 'creditCard', keywords: 'plans billing pro studio enterprise credits' },
-  { path: '/showcase', title: 'Showcase Gallery', group: 'Public', icon: 'image', keywords: 'community inspiration examples renders' },
-  { path: '/templates', title: 'Templates & Spaces', group: 'Public', icon: 'board', keywords: 'starters blueprints layouts remix' },
-  { path: '/enterprise', title: 'Enterprise', group: 'Public', icon: 'building', keywords: 'agencies studios white label sso api' },
-  { path: '/about', title: 'About', group: 'Public', icon: 'globe', keywords: 'mission team philosophy story' },
-  { path: '/blog', title: 'Design Journal', group: 'Public', icon: 'book', keywords: 'articles guides trends insights' },
-  { path: '/contact', title: 'Contact & Demo', group: 'Public', icon: 'mail', keywords: 'sales demo book inquiry support' },
-  { path: '/help', title: 'Help Center', group: 'Public', icon: 'help', keywords: 'docs faq shortcuts tutorials' },
+  // Public Studio & Portfolio Pages (10 pages)
+  { path: '/', title: 'Home', group: 'Public', icon: 'home', keywords: 'rachnamudra architecture interiors planning execution' },
+  { path: '/features', title: 'Services & Process', group: 'Public', icon: 'building', keywords: 'architecture interiors planning execution turnkey build' },
+  { path: '/pricing', title: 'Packages & Fees', group: 'Public', icon: 'creditCard', keywords: 'packages fees pricing consultation estimate turnkey' },
+  { path: '/showcase', title: 'Before & After Portfolio', group: 'Public', icon: 'image', keywords: 'projects transformations residential villa gallery' },
+  { path: '/templates', title: 'Design Blueprints', group: 'Public', icon: 'board', keywords: 'layouts plans villas apartments templates' },
+  { path: '/enterprise', title: 'Turnkey Execution', group: 'Public', icon: 'shield', keywords: 'site supervision civil structural turnkey build commercial' },
+  { path: '/about', title: 'About Rachnamudra', group: 'Public', icon: 'globe', keywords: 'rushikesh shitole founder mtech structure be civil' },
+  { path: '/blog', title: 'Design Journal', group: 'Public', icon: 'book', keywords: 'articles guides architecture lighting civil structure' },
+  { path: '/contact', title: 'Contact & Consultation', group: 'Public', icon: 'mail', keywords: 'whatsapp phone 9623816826 9119421762 instagram inquiry' },
+  { path: '/help', title: 'Client Guide & FAQ', group: 'Public', icon: 'help', keywords: 'docs faq process shortcuts walkthrough' },
 
-  // Auth & Onboarding (1 page)
-  { path: '/login', title: 'Sign In & Onboarding', group: 'Auth', icon: 'lock', keywords: 'login signup register account' },
+  // Client Portal Access (1 page)
+  { path: '/login', title: 'Client Portal Login', group: 'Auth', icon: 'lock', keywords: 'signin signup client portal access' },
 
-  // SaaS Workspace (19 pages)
-  { path: '/app', title: 'Dashboard', group: 'Overview', icon: 'dashboard', keywords: 'home summary kpi recent projects' },
-  { path: '/app/projects', title: 'Projects', group: 'Overview', icon: 'folder', keywords: 'all rooms library create' },
-  { path: '/app/projects/prj-horizon', title: 'Project Detail', group: 'Overview', icon: 'fileText', keywords: 'rooms specs milestones horizon villa', hideInSidebar: true },
+  // Rachnamudra Design & Build Studio Workspace (19 pages)
+  { path: '/app', title: 'Studio Dashboard', group: 'Overview', icon: 'dashboard', keywords: 'home summary projects kpi progress' },
+  { path: '/app/projects', title: 'Projects Portfolio', group: 'Overview', icon: 'folder', keywords: 'all projects villas residences status' },
+  { path: '/app/projects/prj-horizon', title: 'Project Dossier', group: 'Overview', icon: 'fileText', keywords: 'rooms drawings milestones site', hideInSidebar: true },
 
-  { path: '/app/studio', title: 'AI Design Studio', group: 'Create & AI', icon: 'sparkles', keywords: 'canvas transform render hotspots shoppable', badge: 'AI' },
-  { path: '/app/generate', title: 'New Design Wizard', group: 'Create & AI', icon: 'wand', keywords: 'upload photo blueprint prompt start' },
-  { path: '/app/floor-plan', title: '2D / 3D Floor Plan', group: 'Create & AI', icon: 'floorplan', keywords: 'cad map drag drop furniture layout' },
+  { path: '/app/studio', title: 'Design Studio Canvas', group: 'Design & Plan', icon: 'sparkles', keywords: 'interior concept render hotspots swap materials', badge: 'LIVE' },
+  { path: '/app/generate', title: 'Project Brief Wizard', group: 'Design & Plan', icon: 'wand', keywords: 'new brief upload photo plan prompt' },
+  { path: '/app/floor-plan', title: '2D / 3D Floor Plan', group: 'Design & Plan', icon: 'floorplan', keywords: 'cad layout plan furniture dimensions cutaway' },
 
-  { path: '/app/compare', title: 'Side-by-Side Compare', group: 'Visualize', icon: 'compare', keywords: 'before after slider concept diff' },
-  { path: '/app/renders', title: 'Renders Gallery', group: 'Visualize', icon: 'image', keywords: 'history 4k upscale versions downloads' },
-  { path: '/app/materials', title: 'Materials & Palettes', group: 'Visualize', icon: 'palette', keywords: 'stone oak boucle swatches paint' },
-  { path: '/app/lighting', title: 'Lighting Simulator', group: 'Visualize', icon: 'sun', keywords: 'kelvin time of day dusk golden hour' },
+  { path: '/app/compare', title: 'Concept Compare', group: 'Visualize', icon: 'compare', keywords: 'before after slider revision diff' },
+  { path: '/app/renders', title: 'Renders Archive', group: 'Visualize', icon: 'image', keywords: 'elevations 3d views history download' },
+  { path: '/app/materials', title: 'Materials & Finishes', group: 'Visualize', icon: 'palette', keywords: 'concrete travertine oak limewash brass swatches' },
+  { path: '/app/lighting', title: 'Lighting Study', group: 'Visualize', icon: 'sun', keywords: 'daylight dusk kelvin warm lighting' },
 
-  { path: '/app/catalog', title: 'Furniture Catalog', group: 'Library & Shop', icon: 'sofa', keywords: 'shop products decor chairs lamps' },
-  { path: '/app/moodboards', title: 'Moodboards', group: 'Library & Shop', icon: 'board', keywords: 'pinboard collage inspiration swatches' },
-  { path: '/app/budget', title: 'Budget Estimator', group: 'Library & Shop', icon: 'wallet', keywords: 'cost breakdown savings tier estimator' },
-  { path: '/app/shopping-list', title: 'Spec Sheet & Cart', group: 'Library & Shop', icon: 'receipt', keywords: 'boq procurement cart checkout order' },
+  { path: '/app/catalog', title: 'Material & FF&E Library', group: 'Library & BOQ', icon: 'sofa', keywords: 'furniture fixtures finishes catalog swaps' },
+  { path: '/app/moodboards', title: 'Moodboards', group: 'Library & BOQ', icon: 'board', keywords: 'collage inspiration board swatches' },
+  { path: '/app/budget', title: 'Cost Estimator', group: 'Library & BOQ', icon: 'wallet', keywords: 'budget breakdown savings estimate' },
+  { path: '/app/shopping-list', title: 'BOQ & Spec Sheet', group: 'Library & BOQ', icon: 'receipt', keywords: 'bill of quantities procurement csv' },
 
-  { path: '/app/clients', title: 'Clients & Approvals', group: 'Studio & Ops', icon: 'users', keywords: 'crm portal review comments approve' },
-  { path: '/app/team', title: 'Team & Roles', group: 'Studio & Ops', icon: 'user', keywords: 'seats collaborators permissions invite' },
-  { path: '/app/analytics', title: 'Analytics & Insights', group: 'Studio & Ops', icon: 'chart', keywords: 'metrics charts velocity revenue' },
-  { path: '/app/exports', title: 'Exports & Delivery', group: 'Studio & Ops', icon: 'download', keywords: 'pdf dwg dxf glb 3d csv pack' },
-  { path: '/app/settings', title: 'Workspace Settings', group: 'Studio & Ops', icon: 'settings', keywords: 'billing profile units api keys' },
+  { path: '/app/clients', title: 'Clients & Approvals', group: 'Execution & Ops', icon: 'users', keywords: 'crm portal approvals feedback' },
+  { path: '/app/team', title: 'Studio Team', group: 'Execution & Ops', icon: 'user', keywords: 'architects civil engineers site supervisors' },
+  { path: '/app/analytics', title: 'Studio Metrics', group: 'Execution & Ops', icon: 'chart', keywords: 'insights velocity budget performance' },
+  { path: '/app/exports', title: 'Drawings & Exports', group: 'Execution & Ops', icon: 'download', keywords: 'cad dxf pdf presentation boq csv' },
+  { path: '/app/settings', title: 'Studio Settings', group: 'Execution & Ops', icon: 'settings', keywords: 'profile units notifications api billing' },
 ];
 
-export const SIDEBAR_GROUPS = ['Overview', 'Create & AI', 'Visualize', 'Library & Shop', 'Studio & Ops'];
+export const SIDEBAR_GROUPS = ['Overview', 'Design & Plan', 'Visualize', 'Library & BOQ', 'Execution & Ops'];

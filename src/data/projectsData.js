@@ -1,4 +1,4 @@
-/* Rich seed data powering all 30 pages of RoomSketch */
+/* Rich seed data powering all 30 pages of Rachnamudra Architectural Design & Build */
 
 export const STYLES = [
   { id: 'Minimalist', label: 'Minimalist', swatch: '#D6D0C5', desc: 'Quiet stone, plaster & warm oak', image: '/rooms/room-0-entry.jpg' },
@@ -256,11 +256,11 @@ export const CLIENTS = [
 ];
 
 export const TEAM_MEMBERS = [
-  { id: 'tm-1', name: 'Elena Rostova', role: 'Owner & Principal', email: 'elena@roomsketch.app', seats: 'Active', projects: 12, renders: 482, avatar: 'EL', color: '#141312', status: 'Online' },
-  { id: 'tm-2', name: 'Rushikesh Shitole', role: 'Lead Architect', email: 'rushi@roomsketch.app', seats: 'Active', projects: 9, renders: 318, avatar: 'RS', color: '#C2653A', status: 'Online' },
-  { id: 'tm-3', name: 'Nadia Kim', role: 'Senior Interior Designer', email: 'nadia@roomsketch.app', seats: 'Active', projects: 7, renders: 264, avatar: 'NK', color: '#2E6651', status: 'Away' },
-  { id: 'tm-4', name: 'Mateo Paredes', role: '3D Visualization Lead', email: 'mateo@roomsketch.app', seats: 'Active', projects: 6, renders: 510, avatar: 'MP', color: '#285B86', status: 'Online' },
-  { id: 'tm-5', name: 'Julian Chen', role: 'Procurement Manager', email: 'julian@roomsketch.app', seats: 'Invited', projects: 3, renders: 44, avatar: 'JC', color: '#7B6751', status: 'Pending' },
+  { id: 'tm-1', name: 'Er. Rushikesh Shitole', role: 'Founder · M.Tech Structure (Pursuing), B.E. Civil', email: 'rachnamudradesigns@gmail.com', seats: 'Active', projects: 18, renders: 482, avatar: 'RS', color: '#9A3208', status: 'Online' },
+  { id: 'tm-2', name: 'Aarav Kulkarni', role: 'Senior Architect', email: 'aarav@rachnamudra.in', seats: 'Active', projects: 12, renders: 318, avatar: 'AK', color: '#141210', status: 'Online' },
+  { id: 'tm-3', name: 'Meera Deshmukh', role: 'Lead Interior Designer', email: 'meera@rachnamudra.in', seats: 'Active', projects: 9, renders: 264, avatar: 'MD', color: '#2B6247', status: 'Away' },
+  { id: 'tm-4', name: 'Rohan Joshi', role: '3D Visualization & BIM Lead', email: 'rohan@rachnamudra.in', seats: 'Active', projects: 8, renders: 510, avatar: 'RJ', color: '#26567D', status: 'Online' },
+  { id: 'tm-5', name: 'Snehal Patil', role: 'Site Execution Engineer', email: 'snehal@rachnamudra.in', seats: 'Active', projects: 6, renders: 44, avatar: 'SP', color: '#7D5C34', status: 'Online' },
 ];
 
 export const TEMPLATES = [
@@ -286,47 +286,47 @@ export const SHOWCASE_ITEMS = [
 export const BLOG_POSTS = [
   {
     id: 'blog-1',
-    category: 'AI Workflow',
-    title: 'From smartphone snapshot to client-ready floor plan in 4 minutes',
-    excerpt: 'How residential studios pair RoomSketch multi-modal inputs with editable 2D spatial checks before presenting a single moodboard.',
-    author: 'Elena Rostova',
+    category: 'Design & Build',
+    title: 'From plot layout to turnkey handover: how Rachnamudra integrates structure and interiors',
+    excerpt: 'Why pairing M.Tech structural engineering with bespoke interior planning eliminates costly site rework and keeps timelines honest.',
+    author: 'Er. Rushikesh Shitole',
     date: 'Dec 14, 2026',
     readTime: '6 min read',
     image: '/rooms/room-1-living.jpg',
-    body: 'Interior design proposals often stall between inspiration and spatial truth. By ingesting an initial smartphone photograph alongside a rough room perimeter, RoomSketch builds a geometrically grounded scene where every sofa, coffee table, and pendant respects real sightlines and circulation clearances. Designers can iterate six distinct palettes in minutes, convert the winning concept directly into a 2D floor plan with editable furniture coordinates, and export a priced bill of quantities directly to the client portal.',
+    body: 'Most residential delays happen when structural consultants, interior designers, and contractors work in silos. At Rachnamudra Architectural Design & Build, column grids, MEP shafts, false ceilings, lighting coves, and custom joinery are drawn together from day one. Every room is tested visually in 3D, verified in 2D working drawings, and built directly by our on-site execution team under a single name.',
   },
   {
     id: 'blog-2',
     category: 'Lighting Science',
     title: 'Why 2700K indirect grazing transforms board-formed concrete',
     excerpt: 'A practical studio guide to pairing cool architectural plaster with warm concealed amber washing across dusk transitions.',
-    author: 'Rushikesh Shitole',
+    author: 'Er. Rushikesh Shitole',
     date: 'Dec 08, 2026',
     readTime: '5 min read',
     image: '/rooms/room-4-suite.jpg',
-    body: 'Raw concrete absorbs cold north light harshly unless countered with low-Kelvin perimeter warmth. In our Lighting Simulator studies, shifting concealed joinery LED strips from 3500K down to 2700K raised perceived spatial comfort dramatically while exposing micro-texture across honey oak and travertine surfaces. Test every material palette under both midday overcast and golden-hour grazing before specifying fixtures.',
+    body: 'Raw concrete absorbs cold north light harshly unless countered with low-Kelvin perimeter warmth. In our Lighting Study simulations, shifting concealed joinery LED strips from 3500K down to 2700K raised perceived spatial comfort dramatically while exposing micro-texture across honey oak and travertine surfaces. Test every material palette under both midday overcast and golden-hour grazing before specifying fixtures.',
   },
   {
     id: 'blog-3',
-    category: 'Procurement',
-    title: 'Cutting FF&E budgets by 32% with smart visual swaps',
-    excerpt: 'Real side-by-side comparisons of sculptural seating, stone plinth tables, and woven rugs that preserve design intent at lower cost.',
-    author: 'Nadia Kim',
+    category: 'BOQ & Procurement',
+    title: 'Optimizing residential FF&E budgets by 30% with curated finish swaps',
+    excerpt: 'Side-by-side comparisons of stone slabs, modular seating, and lighting fixtures that preserve architectural intent.',
+    author: 'Meera Deshmukh',
     date: 'Nov 29, 2026',
     readTime: '7 min read',
     image: '/rooms/room-3-kitchen.jpg',
-    body: 'Clients rarely want to compromise silhouette—they want flexible sourcing options. RoomSketch attaches curated look-alike alternatives to every hotspot pin inside a render, surfacing lead time, material composition, and instant budget deltas. Swapping just three anchor items on an average living pavilion regularly saves $4,800 to $8,500 without sacrificing warmth or proportion.',
+    body: 'Homeowners rarely want to compromise proportion—they want smart sourcing clarity. Inside Rachnamudra Studio, every finish and furniture piece carries dimensions, lead times, and look-alike alternatives right inside the BOQ sheet. Swapping three anchor elements routinely unlocks significant budget headroom for structural finishes and landscaping.',
   },
   {
     id: 'blog-4',
     category: 'Spatial Planning',
-    title: 'The 36-inch rule: clearance checklists for open dining & kitchen plans',
-    excerpt: 'Ensure waterfall islands, dining benches, and terrace sliders flow effortlessly during gatherings.',
-    author: 'Mateo Paredes',
+    title: 'The 36-inch rule: circulation checklists for open dining & kitchen plans',
+    excerpt: 'Ensure waterfall islands, dining benches, and terrace sliders flow effortlessly during family gatherings.',
+    author: 'Aarav Kulkarni',
     date: 'Nov 19, 2026',
     readTime: '4 min read',
     image: '/rooms/room-2-dining.jpg',
-    body: 'Nothing breaks architectural calm faster than pinched circulation. Inside the RoomSketch 2D Floor Plan editor, toggle dimension guides to verify 42-inch work aisles around stone islands, 36-inch walkways behind dining seating, and uninterrupted natural daylight corridors leading toward courtyard glazing.',
+    body: 'Nothing breaks architectural calm faster than pinched circulation. Inside our 2D Floor Plan editor, toggle dimension guides to verify 42-inch work aisles around stone islands, 36-inch walkways behind dining seating, and uninterrupted natural daylight corridors leading toward courtyard glazing.',
   },
 ];
 

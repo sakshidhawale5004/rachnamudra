@@ -1,63 +1,85 @@
 import React from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { ContourLines, GoldRuleLabel, PosterMonogramLockup } from '../../components/BrandMotifs.jsx';
+import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
+import { STUDIO } from '../../data/studio.js';
 
 export function AboutPage() {
   return (
     <MarketingShell>
-      <section className="m-section" style={{ paddingBottom: 40 }}>
-        <div className="container">
-          <div style={{ maxWidth: 760 }}>
-            <span className="eyebrow">Our Story</span>
-            <h1 className="m-display" style={{ fontSize: 'clamp(36px, 4.5vw, 58px)', marginTop: 12 }}>
-              Bridging spatial imagination and architectural truth.
-            </h1>
-            <p className="m-lead" style={{ fontSize: 17 }}>
-              RoomSketch began inside a residential architecture practice frustrated by black-box AI tools that produced pretty rooms nobody could actually build. We created a calm, unified workspace where renders obey floor plans, materials trace back to real suppliers, and clients approve decisions effortlessly.
-            </p>
-          </div>
-
-          <div className="aspect-16-9" style={{ borderRadius: 24, marginTop: 40, boxShadow: 'var(--shadow-lg)' }}>
-            <img src="/generated/material-flatlay.jpg" alt="RoomSketch design philosophy" className="img-cover" />
-          </div>
-
-          <div className="grid-3" style={{ marginTop: 48 }}>
-            {[
-              ['Spatial Integrity First', 'Every visual suggestion respects circulation clearances, glazing geometry, and buildable joinery dimensions.'],
-              ['Quiet Interface Craft', 'The software steps back so timber grain, natural light, and client photography stay at the center of attention.'],
-              ['Inspiration to Procurement', 'Every sofa, stone slab, and sconce connects cleanly to vendor lead times, swaps, and bill of quantities.'],
-            ].map(([title, desc], idx) => (
-              <div key={title} className="card card-padded stack" style={{ gap: 10 }}>
-                <span className="font-mono text-xs muted">0{idx + 1}</span>
-                <h3 style={{ fontSize: 18 }}>{title}</h3>
-                <p className="text-sm">{desc}</p>
+      <section className="rm-chapter-band" style={{ borderTop: 'none', padding: '72px 0' }}>
+        <ContourLines position="top-right" color="#EFA724" opacity={0.34} />
+        <ContourLines position="bottom-left" color="#EFA724" opacity={0.22} />
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
+            <div className="stack-lg">
+              <div>
+                <h1 className="rm-chapter-title" style={{ color: '#141210' }}>A NEW NAME.</h1>
+                <h1 className="rm-chapter-title" style={{ color: '#9A3208' }}>A NEW CHAPTER.</h1>
               </div>
-            ))}
-          </div>
-
-          <div style={{ marginTop: 56 }}>
-            <h2 className="m-h2" style={{ fontSize: 28, marginBottom: 22 }}>Leadership</h2>
-            <div className="grid-4">
-              {[
-                ['Elena Rostova', 'Co-Founder & CEO', 'EL', '#141312'],
-                ['Rushikesh Shitole', 'Co-Founder & Chief Architect', 'RS', '#C2653A'],
-                ['Nadia Kim', 'VP of Product Design', 'NK', '#2E6651'],
-                ['Mateo Paredes', 'Head of Spatial AI', 'MP', '#285B86'],
-              ].map(([name, role, ini, bg]) => (
-                <div key={name} className="card card-padded stack" style={{ gap: 12 }}>
-                  <span className="avatar avatar-lg" style={{ background: bg }}>{ini}</span>
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: 15 }}>{name}</div>
-                    <div className="text-xs muted">{role}</div>
-                  </div>
+              <p className="m-lead" style={{ marginTop: 0 }}>
+                <strong>Rachnamudra Architectural Design &amp; Build</strong> is an integrated architectural, interior design, civil planning, and turnkey execution practice founded by <strong>{STUDIO.leadName}</strong>.
+              </p>
+              <div
+                className="card"
+                style={{
+                  padding: '22px 26px',
+                  borderLeft: '4px solid #9A3208',
+                  boxShadow: 'var(--shadow-sm)',
+                }}
+              >
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 22, color: '#9A3208' }}>
+                  {STUDIO.leadName.toUpperCase()}
                 </div>
-              ))}
+                <div style={{ fontSize: 14, fontWeight: 700, color: '#141210', marginTop: 4 }}>
+                  M.TECH STRUCTURE (PURSUING)
+                </div>
+                <div style={{ marginTop: 6 }}>
+                  <GoldRuleLabel size={12}>B.E. CIVIL</GoldRuleLabel>
+                </div>
+                <p className="text-sm" style={{ marginTop: 12 }}>
+                  Combining advanced structural engineering discipline with refined residential &amp; commercial spatial craftsmanship — so every drawing is both inspiring and structurally sound.
+                </p>
+              </div>
+              <div className="row wrap" style={{ gap: 10 }}>
+                <Link to="/contact" className="btn btn-accent btn-pill">Schedule Consultation</Link>
+                <a href={STUDIO.instagramUrl} target="_blank" rel="noreferrer" className="btn btn-secondary btn-pill">
+                  Follow {STUDIO.instagramHandle}
+                </a>
+              </div>
+            </div>
+
+            <div className="stack" style={{ alignItems: 'center', gap: 18 }}>
+              <div className="rm-logo-tile" style={{ padding: '42px 52px' }}>
+                <PosterMonogramLockup size={118} />
+              </div>
+              <div className="grid-2" style={{ width: '100%', gap: 12 }}>
+                <img src="/brand/poster-contact.jpg" alt="Rachnamudra Contact Sheet" style={{ borderRadius: 16, border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-sm)' }} />
+                <img src="/brand/poster-services.jpg" alt="Rachnamudra Four Pillars" style={{ borderRadius: 16, border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-sm)' }} />
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="row" style={{ marginTop: 48, gap: 12 }}>
-            <Link to="/app" className="btn btn-primary btn-pill">Try the Workspace</Link>
-            <Link to="/contact" className="btn btn-secondary btn-pill">Get in Touch</Link>
+      <section className="m-section-sm">
+        <div className="container">
+          <div className="grid-4">
+            {[
+              ['building', 'Architecture', 'Context-driven residences, villas & commercial buildings.'],
+              ['sparkles', 'Interiors', 'Tactile concrete, honey oak, stone & warm concealed light.'],
+              ['floorplan', 'Planning', 'Clean 2D CAD, Vastu zoning, MEP & approval drawings.'],
+              ['shield', 'Execution', 'On-site structural QA & turnkey delivery under one name.'],
+            ].map(([icon, title, desc]) => (
+              <div key={title} className="card card-padded stack" style={{ gap: 10, borderTop: '3px solid #EFA724' }}>
+                <span className="m-dropdown-icon" style={{ background: 'var(--accent-soft)', color: '#9A3208' }}>
+                  <Icon name={icon} size={18} />
+                </span>
+                <h3 style={{ fontSize: 17 }}>{title}</h3>
+                <p className="text-xs">{desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -20,9 +20,9 @@ export function ShowcasePage() {
       <section className="m-section" style={{ paddingBottom: 40 }}>
         <div className="container">
           <div className="m-section-head">
-            <span className="eyebrow">Community Gallery</span>
-            <h1 className="m-display" style={{ fontSize: 'clamp(34px, 4.2vw, 54px)', marginTop: 10 }}>
-              Real transformations built in RoomSketch.
+            <span className="eyebrow">Portfolio Gallery</span>
+            <h1 className="rm-chapter-title" style={{ marginTop: 10, color: '#141210' }}>
+              RACHNAMUDRA <span style={{ color: '#9A3208' }}>TRANSFORMATIONS.</span>
             </h1>
             <p className="m-lead">Drag any slider to inspect the raw space beside the finished AI render, then remix the layout directly in Studio.</p>
           </div>

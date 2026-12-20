@@ -61,7 +61,7 @@ export function CommandPalette() {
             className="cmd-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to any of 30 pages, projects, or furniture..."
+            placeholder="Jump across all 30 Rachnamudra pages, projects, or materials..."
           />
           <span className="kbd">ESC</span>
         </div>

@@ -115,18 +115,18 @@ export function AppShell({ children, flush = false, pageTitle }) {
           )}
           <div className="credits-widget">
             <div className="row-between" style={{ marginBottom: 6 }}>
-              <span style={{ fontSize: 11.5, fontWeight: 600 }}>AI Render Credits</span>
+              <span style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--brand-rust)' }}>Studio Render Quota</span>
               <span className="tabular text-xs muted">{credits}/{creditsTotal}</span>
             </div>
             <div className="progress" style={{ height: 5 }}>
               <div className="progress-fill accent" style={{ width: `${(credits / creditsTotal) * 100}%` }} />
             </div>
             <Link
-              to="/pricing"
+              to="/contact"
               className="btn btn-secondary btn-xs"
               style={{ width: '100%', marginTop: 10 }}
             >
-              Upgrade Plan
+              Contact Er. Rushikesh
             </Link>
           </div>
           <Link to="/help" className="app-nav-item" style={{ height: 32 }}>
@@ -312,7 +312,7 @@ export function AppShell({ children, flush = false, pageTitle }) {
                     <Icon name="users" size={15} /> Team &amp; Seats
                   </Link>
                   <Link to="/" className="cmd-item" style={{ fontSize: 13 }}>
-                    <Icon name="globe" size={15} /> Public Marketing Site
+                    <Icon name="globe" size={15} /> Rachnamudra Website
                   </Link>
                   <div className="divider" style={{ margin: '4px 0' }} />
                   <button className="cmd-item" style={{ fontSize: 13, color: 'var(--danger)' }} onClick={() => navigate('/login')}>

@@ -114,7 +114,7 @@ export function SettingsPage() {
         <div className="card card-padded stack-lg" style={{ maxWidth: 680 }}>
           <div>
             <h2 style={{ fontSize: 18 }}>Workspace API Key</h2>
-            <p className="text-xs muted">Connect RoomSketch to ERP vendor feeds, SketchUp plugins, or custom client portals.</p>
+            <p className="text-xs muted">Connect Rachnamudra Studio to ERP vendor feeds, SketchUp plugins, or custom client portals.</p>
           </div>
           <div className="row" style={{ gap: 10 }}>
             <input className="input font-mono text-xs" readOnly value="rs_live_8c41f0b2a9d3e714c9928f1a" />

@@ -39,7 +39,7 @@ export function TeamPage() {
       <div className="app-page-header">
         <div>
           <h1 className="app-page-title">Team &amp; Permissions</h1>
-          <p className="app-page-subtitle">{members.length} collaborators in Atelier Rostova · Studio plan (5 active seats).</p>
+          <p className="app-page-subtitle">{members.length} architects, engineers &amp; site leads at Rachnamudra Architectural Design &amp; Build.</p>
         </div>
         <div className="app-page-actions">
           <button className="btn btn-primary btn-sm" onClick={() => setModalOpen(true)}>
@@ -91,9 +91,9 @@ export function TeamPage() {
         <h2 style={{ fontSize: 16, marginBottom: 12 }}>Recent Audit Log</h2>
         <div className="stack-sm text-sm">
           {[
-            ['Elena Rostova updated client permissions on Horizon Pavilion', '1h ago'],
-            ['Rushikesh Shitole uploaded Horizon_Suite_CAD.dxf', '3h ago'],
-            ['Nadia Kim published Olive Grove palette v2', 'Yesterday'],
+            ['Er. Rushikesh Shitole updated client permissions on Horizon Pavilion', '1h ago'],
+            ['Aarav Kulkarni uploaded Horizon_Suite_CAD.dxf', '3h ago'],
+            ['Meera Deshmukh published Olive Grove palette v2', 'Yesterday'],
           ].map(([txt, t]) => (
             <div key={txt} className="row-between" style={{ padding: '8px 0', borderBottom: '1px solid var(--border-subtle)' }}>
               <span>{txt}</span>

@@ -34,7 +34,7 @@ export function ProjectsPage() {
       <div className="app-page-header">
         <div>
           <h1 className="app-page-title">Projects Library</h1>
-          <p className="app-page-subtitle">{projects.length} residential and hospitality workspaces in Atelier Rostova.</p>
+          <p className="app-page-subtitle">{projects.length} residential and commercial design-build projects in Rachnamudra.</p>
         </div>
         <div className="app-page-actions">
           <div className="tabs">
