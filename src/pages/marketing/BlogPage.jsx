@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { PageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { BLOG_POSTS } from '../../data/projectsData.js';
 
@@ -8,15 +9,17 @@ export function BlogPage() {
 
   return (
     <MarketingShell>
-      <section className="m-section" style={{ paddingBottom: 40 }}>
+      <PageHero
+        variant="editorial"
+        crumb="Design Journal"
+        kicker="Studio Notes & Essays"
+        title="Essays on structure, light &"
+        accentWord="spatial craft."
+        subtitle="Field notes written by architects, structural engineers, and site leads at Rachnamudra Architectural Design & Build."
+        image="/rooms/room-2-dining.jpg"
+      />
+      <section className="m-section" style={{ paddingTop: 44, paddingBottom: 40 }}>
         <div className="container">
-          <div className="m-section-head">
-            <span className="eyebrow">Design Journal</span>
-            <h1 className="m-display" style={{ fontSize: 'clamp(34px, 4.2vw, 54px)', marginTop: 10 }}>
-              Essays on spatial craft, AI &amp; lighting.
-            </h1>
-            <p className="m-lead">Field notes written by architects, structural engineers, and site leads at Rachnamudra Architectural Design &amp; Build.</p>
-          </div>
 
           <div className="grid-2" style={{ gap: 24 }}>
             {BLOG_POSTS.map((post) => (

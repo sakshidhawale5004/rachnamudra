@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { MOODBOARDS } from '../../data/projectsData.js';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
@@ -31,17 +32,17 @@ export function MoodboardsPage() {
 
   return (
     <AppShell pageTitle="Moodboards">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Moodboards Canvas</h1>
-          <p className="app-page-subtitle">Pin visual direction, material swatches, and annotations for client presentations.</p>
-        </div>
-        <div className="app-page-actions">
-          <button className="btn btn-secondary btn-sm" onClick={() => toast('Copied shareable moodboard URL')}>
+      <AppPageHero
+        kicker="Concept Curation"
+        title="Moodboards Canvas"
+        subtitle="Pin visual direction, material swatches, and annotations for client presentations."
+        image="/rooms/room-5-garden.jpg"
+        actions={
+          <button className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }} onClick={() => toast('Copied shareable moodboard URL')}>
             <Icon name="share" size={14} /> Share Board
           </button>
-        </div>
-      </div>
+        }
+      />
 
       <div className="row wrap" style={{ gap: 8, marginBottom: 20 }}>
         {boards.map((b) => (

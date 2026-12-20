@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
 import { CATALOG_ITEMS } from '../../data/catalogData.js';
@@ -31,21 +32,23 @@ export function ShoppingListPage() {
   };
 
   return (
-    <AppShell pageTitle="Spec Sheet & Cart">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Shopping List &amp; Spec Sheet (BOQ)</h1>
-          <p className="app-page-subtitle">Procurement table synced live with AI Studio pins and Catalog selections.</p>
-        </div>
-        <div className="app-page-actions">
-          <button className="btn btn-secondary btn-sm" onClick={downloadCsv}>
-            <Icon name="download" size={14} /> Export CSV
-          </button>
-          <button className="btn btn-primary btn-sm" onClick={() => toast('Purchase order package sent to vendor desk')}>
-            Submit PO Package
-          </button>
-        </div>
-      </div>
+    <AppShell pageTitle="BOQ & Spec Sheet">
+      <AppPageHero
+        kicker="Bill of Quantities"
+        title="BOQ & Procurement Spec Sheet"
+        subtitle="Procurement schedule synced live with Studio concept pins and material selections."
+        image="/rooms/room-6-bath.jpg"
+        actions={
+          <>
+            <button className="btn btn-outline-light btn-sm" onClick={downloadCsv}>
+              <Icon name="download" size={14} /> Export CSV
+            </button>
+            <button className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }} onClick={() => toast('Purchase order package sent to vendor desk')}>
+              Submit PO Package
+            </button>
+          </>
+        }
+      />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.8fr) minmax(280px, 1fr)', gap: 20 }} className="boq-split">
         <div className="card">

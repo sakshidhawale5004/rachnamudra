@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { PageHero } from '../../components/PageHero.jsx';
 import { BeforeAfterSlider } from '../../components/BeforeAfterSlider.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { useNavigate } from '../../router.jsx';
@@ -17,15 +18,17 @@ export function ShowcasePage() {
 
   return (
     <MarketingShell>
-      <section className="m-section" style={{ paddingBottom: 40 }}>
+      <PageHero
+        variant="editorial"
+        crumb="Portfolio"
+        kicker="Before & After Transformations"
+        title="RACHNAMUDRA"
+        accentWord="built works."
+        subtitle="Drag any comparison slider to inspect the raw site shell beside the finished Rachnamudra interior, then open the room directly inside Studio."
+        image="/rooms/room-7-view.jpg"
+      />
+      <section className="m-section" style={{ paddingTop: 40, paddingBottom: 40 }}>
         <div className="container">
-          <div className="m-section-head">
-            <span className="eyebrow">Portfolio Gallery</span>
-            <h1 className="rm-chapter-title" style={{ marginTop: 10, color: '#141210' }}>
-              RACHNAMUDRA <span style={{ color: '#9A3208' }}>TRANSFORMATIONS.</span>
-            </h1>
-            <p className="m-lead">Drag any slider to inspect the raw space beside the finished AI render, then remix the layout directly in Studio.</p>
-          </div>
 
           <div className="row wrap" style={{ gap: 8, marginBottom: 28 }}>
             {cats.map((c) => (

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { PageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { useNavigate } from '../../router.jsx';
 import { TEMPLATES } from '../../data/projectsData.js';
@@ -15,15 +16,17 @@ export function TemplatesPage() {
 
   return (
     <MarketingShell>
-      <section className="m-section" style={{ paddingBottom: 40 }}>
+      <PageHero
+        variant="architectural"
+        crumb="Design Blueprints"
+        kicker="Starter Layouts"
+        title="Curated residential"
+        accentWord="blueprints."
+        subtitle="Pre-calibrated room layouts with dimensions, material directions, lighting presets, and pinned BOQ specs ready to clone."
+        image="/generated/floorplan-3d-cutaway.jpg"
+      />
+      <section className="m-section" style={{ paddingTop: 40, paddingBottom: 40 }}>
         <div className="container">
-          <div className="m-section-head">
-            <span className="eyebrow">Starter Blueprints</span>
-            <h1 className="m-display" style={{ fontSize: 'clamp(34px, 4.2vw, 54px)', marginTop: 10 }}>
-              Launch faster with curated room templates.
-            </h1>
-            <p className="m-lead">Every template ships with pre-calibrated dimensions, style tokens, lighting presets, and pinned furniture specs ready to clone.</p>
-          </div>
 
           <div className="row wrap" style={{ gap: 8, marginBottom: 26 }}>
             {rooms.map((r) => (

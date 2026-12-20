@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
 
@@ -15,13 +16,13 @@ export function ExportsPage() {
   const { exports, addExport, activeProject, toast } = useWorkspace();
 
   return (
-    <AppShell pageTitle="Exports & Delivery">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Export &amp; Delivery Center</h1>
-          <p className="app-page-subtitle">Generate build-ready CAD drawings, 4K visual packs, GLB models, and client presentation PDFs.</p>
-        </div>
-      </div>
+    <AppShell pageTitle="Drawings & Exports">
+      <AppPageHero
+        kicker="Delivery Hub"
+        title="Drawings & Export Center"
+        subtitle="Generate build-ready CAD drawings, 4K visual packs, GLB 3D models, and client pitch decks."
+        image="/generated/floorplan-3d-cutaway.jpg"
+      />
 
       <div className="grid-3" style={{ marginBottom: 26 }}>
         {FORMATS.map((fmt) => (

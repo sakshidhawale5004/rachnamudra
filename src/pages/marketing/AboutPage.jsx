@@ -1,5 +1,7 @@
 import React from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { PageHero } from '../../components/PageHero.jsx';
+import { TiltCard3D } from '../../components/Spatial3D.jsx';
 import { ContourLines, GoldRuleLabel, PosterMonogramLockup } from '../../components/BrandMotifs.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
@@ -51,9 +53,11 @@ export function AboutPage() {
             </div>
 
             <div className="stack" style={{ alignItems: 'center', gap: 18 }}>
-              <div className="rm-logo-tile" style={{ padding: '42px 52px' }}>
-                <PosterMonogramLockup size={118} />
-              </div>
+              <TiltCard3D intensity={8}>
+                <div className="rm-logo-tile" style={{ padding: '42px 52px' }}>
+                  <PosterMonogramLockup size={118} />
+                </div>
+              </TiltCard3D>
               <div className="grid-2" style={{ width: '100%', gap: 12 }}>
                 <img src="/brand/poster-contact.jpg" alt="Rachnamudra Contact Sheet" style={{ borderRadius: 16, border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-sm)' }} />
                 <img src="/brand/poster-services.jpg" alt="Rachnamudra Four Pillars" style={{ borderRadius: 16, border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-sm)' }} />

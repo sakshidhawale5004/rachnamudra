@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets|rooms|generated|brand|video\\.mp4|favicon\\.ico).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

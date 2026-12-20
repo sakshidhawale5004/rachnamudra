@@ -1,0 +1,481 @@
+/* ==========================================================================
+   Rachnamudra Premium Layer — Loader, 3D Architectural Engine,
+   Unique Page Heroes & Mobile-First Refinements
+   ========================================================================== */
+
+/* Editorial Serif Utility */
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+.font-editorial-italic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+/* ---- Architectural Curtain Preloader ---- */
+.rm-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #3a1207 0%, #1d0c07 52%, #110b09 100%);
+  color: #faf8f5;
+  overflow: hidden;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease, visibility 0.85s;
+}
+.rm-loader.leaving {
+  transform: translateY(-102%);
+  opacity: 0.92;
+  pointer-events: none;
+  visibility: hidden;
+}
+.rm-loader-rings {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 700px;
+}
+.rm-loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 167, 36, 0.28);
+  animation: loaderOrbit 4.2s linear infinite;
+}
+.rm-loader-ring:nth-child(2) {
+  inset: 14px;
+  border-color: rgba(244, 193, 133, 0.42);
+  border-top-color: #efa724;
+  animation: loaderOrbitAlt 2.8s linear infinite;
+}
+@keyframes loaderOrbit {
+  from { transform: rotateX(62deg) rotateZ(0deg); }
+  to { transform: rotateX(62deg) rotateZ(360deg); }
+}
+@keyframes loaderOrbitAlt {
+  from { transform: rotateY(58deg) rotateZ(360deg); }
+  to { transform: rotateY(58deg) rotateZ(0deg); }
+}
+.rm-loader-mark {
+  width: 62px;
+  height: 58px;
+  fill: #f4c185;
+  filter: drop-shadow(0 8px 24px rgba(239, 167, 36, 0.35));
+  animation: rmMarkBreathe 1.8s ease-in-out infinite;
+}
+@keyframes rmMarkBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.96; }
+  50% { transform: scale(0.93); opacity: 0.68; }
+}
+.rm-loader-bar {
+  width: min(280px, 72vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border-radius: 99px;
+  margin-top: 26px;
+}
+.rm-loader-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #9a3208 0%, #efa724 65%, #ffe0a3 100%);
+  transition: width 120ms linear;
+}
+.rm-loader-meta {
+  width: min(280px, 72vw);
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(250, 248, 245, 0.68);
+  text-transform: uppercase;
+}
+
+/* ---- Reusable Public PageHero Variants ---- */
+.ph-wrap {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Variant 1: Editorial Dark Photo Hero */
+.ph-editorial {
+  min-height: clamp(360px, 52vh, 520px);
+  display: flex;
+  align-items: flex-end;
+  background: #14100d;
+  color: #fff;
+  padding: 96px 0 56px;
+}
+.ph-editorial-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.68;
+  transform: scale(1.03);
+}
+.ph-editorial-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 14, 11, 0.56) 0%,
+    rgba(20, 14, 11, 0.36) 42%,
+    rgba(28, 12, 6, 0.92) 100%
+  );
+}
+.ph-editorial h1 {
+  color: #fff;
+}
+
+/* Variant 2: Diagonal Rust-Gold Split Hero */
+.ph-diagonal {
+  background: linear-gradient(135deg, #ffffff 0%, #faf6ef 100%);
+  padding: 68px 0 56px;
+}
+.ph-diagonal-slab {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(148deg, #9a3208 0%, #6e1c04 58%, #470e02 100%);
+  clip-path: polygon(54% 0, 100% 0, 100% 100%, 40% 100%);
+  z-index: 0;
+}
+@media (max-width: 900px) {
+  .ph-diagonal-slab {
+    clip-path: polygon(0 68%, 100% 56%, 100% 100%, 0 100%);
+    opacity: 0.14;
+  }
+}
+
+/* Variant 3: Architectural Blueprint Grid + 3D Split */
+.ph-architectural {
+  background-color: #faf8f5;
+  background-image:
+    linear-gradient(to right, rgba(154, 50, 8, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154, 50, 8, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  padding: 64px 0 54px;
+}
+
+/* Variant 4: Ivory Gallery Spotlight Hero */
+.ph-spotlight {
+  background: radial-gradient(circle at 50% 0%, rgba(239, 167, 36, 0.14), transparent 58%), #ffffff;
+  padding: 74px 0 54px;
+  text-align: center;
+}
+
+/* Variant 5: Mahogany Executive Hero */
+.ph-mahogany {
+  background: radial-gradient(circle at 82% 20%, rgba(239, 167, 36, 0.2), transparent 44%),
+    linear-gradient(135deg, #4b1003 0%, #7f2406 54%, #26120c 100%);
+  color: #faf8f5;
+  padding: 74px 0 56px;
+}
+.ph-mahogany h1 {
+  color: #faf8f5;
+}
+
+/* Breadcrumb inside hero */
+.ph-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  opacity: 0.82;
+}
+
+/* ---- Workspace App Page Hero Banner (Every /app/* page!) ---- */
+.app-hero {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3c1106 0%, #7e2506 60%, #1d1411 100%);
+  color: #faf8f5;
+  padding: 26px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(239, 167, 36, 0.18);
+}
+.app-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  pointer-events: none;
+}
+.app-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(28, 12, 7, 0.92) 0%, rgba(74, 20, 6, 0.72) 55%, rgba(28, 12, 7, 0.45) 100%);
+  pointer-events: none;
+}
+.app-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+}
+.app-hero-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.app-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2.6vw, 29px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.1;
+}
+.app-hero-sub {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: rgba(250, 248, 245, 0.82);
+  line-height: 1.5;
+}
+.app-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f4c185;
+  margin-bottom: 8px;
+}
+
+/* ---- Interactive 3D Tilt Card ---- */
+.tilt-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+  will-change: transform;
+}
+.tilt-3d-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  z-index: 4;
+}
+.tilt-3d:hover .tilt-3d-sheen {
+  opacity: 1;
+}
+
+/* ---- Real Interactive 3D Isometric Architectural Pavilion ---- */
+.pavilion-scene {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.pavilion-scene:active {
+  cursor: grabbing;
+}
+.pavilion-world {
+  position: relative;
+  width: 240px;
+  height: 180px;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pavilion-world.dragging {
+  transition: none;
+}
+.pv-layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pv-slab {
+  position: absolute;
+  border-radius: 4px;
+  backface-visibility: visible;
+}
+.pv-base-grid {
+  width: 280px;
+  height: 220px;
+  left: -20px;
+  top: -20px;
+  background-color: rgba(250, 248, 245, 0.9);
+  background-image:
+    linear-gradient(to right, rgba(154, 50, 8, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154, 50, 8, 0.2) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1.5px solid rgba(154, 50, 8, 0.38);
+  box-shadow: 0 36px 70px rgba(20, 12, 8, 0.28);
+}
+.pv-floor-oak {
+  width: 220px;
+  height: 160px;
+  left: 10px;
+  top: 10px;
+  background: linear-gradient(135deg, #c99d6b 0%, #ad7f4f 100%);
+  border: 1px solid rgba(85, 19, 4, 0.24);
+  box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.14);
+}
+.pv-core-rust {
+  width: 78px;
+  height: 112px;
+  left: 24px;
+  top: 24px;
+  background: linear-gradient(145deg, #9a3208 0%, #5b1404 100%);
+  border: 1px solid rgba(239, 167, 36, 0.45);
+  box-shadow: 0 10px 30px rgba(85, 19, 4, 0.36);
+}
+.pv-courtyard {
+  width: 68px;
+  height: 54px;
+  right: 26px;
+  bottom: 24px;
+  background: linear-gradient(135deg, #627b52 0%, #3d5235 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.pv-glass-box {
+  width: 112px;
+  height: 74px;
+  right: 26px;
+  top: 26px;
+  background: rgba(244, 193, 133, 0.26);
+  border: 1.5px solid rgba(239, 167, 36, 0.72);
+  backdrop-filter: blur(2px);
+}
+.pv-roof-slab {
+  width: 246px;
+  height: 176px;
+  left: -3px;
+  top: 2px;
+  background: linear-gradient(140deg, #f3efe9 0%, #d8cfc3 100%);
+  border: 1.5px solid rgba(154, 50, 8, 0.22);
+  box-shadow: 0 18px 40px rgba(20, 12, 8, 0.18);
+}
+.pv-roof-louver {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  height: 6px;
+  background: #9a3208;
+  opacity: 0.72;
+  border-radius: 2px;
+}
+
+/* Floating 3D Geometric Brass Rings */
+.rings-3d {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+  perspective: 800px;
+  z-index: 1;
+}
+.rings-3d span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 167, 36, 0.32);
+  animation: floatRingSlow 14s linear infinite;
+}
+.rings-3d span:nth-child(2) {
+  inset: 28px;
+  border-color: rgba(154, 50, 8, 0.22);
+  animation-duration: 19s;
+  animation-direction: reverse;
+}
+@keyframes floatRingSlow {
+  from { transform: rotateX(68deg) rotateY(14deg) rotateZ(0deg); }
+  to { transform: rotateX(68deg) rotateY(14deg) rotateZ(360deg); }
+}
+
+/* Mobile-First Refinements */
+@media (max-width: 768px) {
+  .ph-editorial {
+    min-height: 300px;
+    padding: 86px 0 36px;
+  }
+  .ph-diagonal,
+  .ph-architectural,
+  .ph-spotlight,
+  .ph-mahogany {
+    padding: 46px 0 36px;
+  }
+  .app-hero {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+  .app-hero-actions {
+    width: 100%;
+  }
+  .app-hero-actions .btn {
+    flex: 1 1 auto;
+  }
+  .pavilion-scene {
+    height: 290px;
+  }
+  .pavilion-world {
+    transform-origin: center;
+    scale: 0.82;
+  }
+  .btn-lg {
+    height: 44px;
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
+  .rm-logo-tile {
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pavilion-world {
+    scale: 0.68;
+  }
+  .rm-poster-headline {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-loader-ring,
+  .rm-loader-mark,
+  .rings-3d span {
+    animation: none !important;
+  }
+}

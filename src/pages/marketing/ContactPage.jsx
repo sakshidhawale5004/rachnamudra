@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { PageHero } from '../../components/PageHero.jsx';
 import { ContourLines, GoldRuleLabel, PosterMonogramLockup } from '../../components/BrandMotifs.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { STUDIO, buildWhatsAppUrl } from '../../data/studio.js';
@@ -18,21 +19,20 @@ export function ContactPage() {
 
   return (
     <MarketingShell>
-      <section className="m-section" style={{ position: 'relative', overflow: 'hidden', paddingBottom: 48 }}>
-        <ContourLines position="top-left" color="#EFA724" opacity={0.32} />
-        <ContourLines position="bottom-right" color="#EFA724" opacity={0.28} />
+      <PageHero
+        variant="architectural"
+        crumb="Contact & Consultation"
+        kicker="Follow & Connect"
+        title="Let's build"
+        accentWord="your space."
+        subtitle="Speak directly with Er. Rushikesh Pandurang Shitole (M.Tech Structure pursuing · B.E. Civil) for site visits, architectural plans, interiors, or turnkey builds."
+        image="/brand/poster-contact.jpg"
+      />
+      <section className="m-section" style={{ position: 'relative', overflow: 'hidden', paddingTop: 48, paddingBottom: 48 }}>
+        <ContourLines position="top-left" color="#EFA724" opacity={0.28} />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="grid-2" style={{ gap: 48, alignItems: 'start' }}>
             <div className="stack-lg">
-              <div>
-                <GoldRuleLabel size={11} color="#9A3208">Follow &amp; Connect</GoldRuleLabel>
-                <h1 className="rm-chapter-title" style={{ marginTop: 12, color: '#9A3208' }}>
-                  LET&apos;S BUILD <span style={{ color: '#141210' }}>YOUR SPACE.</span>
-                </h1>
-                <p className="m-lead" style={{ fontSize: 15.5 }}>
-                  Speak directly with <strong>{STUDIO.leadName}</strong> ({STUDIO.credentials}) for site visits, architectural planning, interior design, or turnkey execution.
-                </p>
-              </div>
 
               <div className="card card-padded stack" style={{ gap: 16, borderTop: '3px solid #EFA724' }}>
                 <div className="row" style={{ gap: 14 }}>

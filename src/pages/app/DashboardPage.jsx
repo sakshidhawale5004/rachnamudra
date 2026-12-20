@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Sparkline } from '../../components/MiniCharts.jsx';
 import { Link, useNavigate } from '../../router.jsx';
@@ -18,20 +19,22 @@ export function DashboardPage() {
 
   return (
     <AppShell pageTitle="Dashboard">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Good afternoon, Rushikesh.</h1>
-          <p className="app-page-subtitle">{user.workspace} · {projects.length} active design-build projects · 2 approvals awaiting review.</p>
-        </div>
-        <div className="app-page-actions">
-          <Link to="/app/floor-plan" className="btn btn-secondary btn-sm">
-            <Icon name="floorplan" size={14} /> Open Blueprint
-          </Link>
-          <Link to="/app/studio" className="btn btn-primary btn-sm">
-            <Icon name="sparkles" size={14} /> Open AI Studio
-          </Link>
-        </div>
-      </div>
+      <AppPageHero
+        kicker="Rachnamudra Studio Command"
+        title="Good afternoon, Rushikesh."
+        subtitle={`${user.workspace} · ${projects.length} active design-build projects · 2 client approvals awaiting review.`}
+        image="/rooms/room-7-view.jpg"
+        actions={
+          <>
+            <Link to="/app/floor-plan" className="btn btn-outline-light btn-sm btn-pill">
+              <Icon name="floorplan" size={14} /> Open Blueprint
+            </Link>
+            <Link to="/app/studio" className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}>
+              <Icon name="sparkles" size={14} /> Open Studio
+            </Link>
+          </>
+        }
+      />
 
       {/* Quick Start Actions */}
       <div className="grid-4" style={{ marginBottom: 22 }}>

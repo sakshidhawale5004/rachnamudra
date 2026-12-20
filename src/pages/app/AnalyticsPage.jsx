@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { AreaTrendChart, DonutChart, BarChart } from '../../components/MiniCharts.jsx';
 
 export function AnalyticsPage() {
@@ -10,20 +11,20 @@ export function AnalyticsPage() {
   const approvalData = range === '30d' ? [12, 16, 19, 24] : [34, 48, 52, 64, 71, 88];
 
   return (
-    <AppShell pageTitle="Analytics & Insights">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Studio Analytics &amp; Insights</h1>
-          <p className="app-page-subtitle">Render throughput, client sign-off velocity, style demand, and FF&amp;E savings.</p>
-        </div>
-        <div className="app-page-actions">
-          <div className="tabs">
+    <AppShell pageTitle="Studio Metrics">
+      <AppPageHero
+        kicker="Performance Telemetry"
+        title="Studio Metrics & Insights"
+        subtitle="Track render throughput, client sign-off velocity, style demand, and FF&E swap savings."
+        image="/generated/style-midcentury.jpg"
+        actions={
+          <>
             {['30d', '90d', '12m'].map((r) => (
-              <button key={r} className={`tab ${range === r ? 'active' : ''}`} onClick={() => setRange(r)}>{r}</button>
+              <button key={r} className={`btn btn-sm ${range === r ? 'btn-inverse' : 'btn-outline-light'}`} onClick={() => setRange(r)}>{r}</button>
             ))}
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       <div className="grid-4" style={{ marginBottom: 22 }}>
         {[

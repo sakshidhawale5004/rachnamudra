@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { useNavigate } from '../../router.jsx';
 import { STYLES, PALETTES } from '../../data/projectsData.js';
@@ -40,14 +41,13 @@ export function GenerateWizardPage() {
 
   return (
     <AppShell pageTitle="New Design Wizard">
-      <div style={{ maxWidth: 880, margin: '0 auto' }}>
-        <div className="app-page-header">
-          <div>
-            <h1 className="app-page-title">New AI Design Wizard</h1>
-            <p className="app-page-subtitle">Transform any room photo, floor plan, or text brief in four guided steps.</p>
-          </div>
-          <span className="badge badge-accent">Step {step} of 4</span>
-        </div>
+      <div style={{ maxWidth: 920, margin: '0 auto' }}>
+        <AppPageHero
+          kicker={`Step ${step} of 4 · Guided Brief`}
+          title="New Project Brief Wizard"
+          subtitle="Start from a site photo, 2D floor plan, or design brief and launch straight into Studio."
+          image="/generated/before-empty-room.jpg"
+        />
 
         {/* Stepper */}
         <div className="grid-4" style={{ marginBottom: 24, gap: 10 }}>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { useNavigate } from '../../router.jsx';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
@@ -31,25 +32,22 @@ export function ProjectsPage() {
 
   return (
     <AppShell pageTitle="Projects">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Projects Library</h1>
-          <p className="app-page-subtitle">{projects.length} residential and commercial design-build projects in Rachnamudra.</p>
-        </div>
-        <div className="app-page-actions">
-          <div className="tabs">
-            <button className={`tab ${view === 'grid' ? 'active' : ''}`} onClick={() => setView('grid')}>
-              <Icon name="grid" size={14} /> Grid
+      <AppPageHero
+        kicker="Active Portfolio"
+        title="Projects Library"
+        subtitle={`${projects.length} residential and commercial design-build projects in Rachnamudra.`}
+        image="/rooms/room-0-entry.jpg"
+        actions={
+          <>
+            <button className="btn btn-outline-light btn-sm" onClick={() => setView(view === 'grid' ? 'table' : 'grid')}>
+              <Icon name={view === 'grid' ? 'list' : 'grid'} size={14} /> {view === 'grid' ? 'Table View' : 'Grid View'}
             </button>
-            <button className={`tab ${view === 'table' ? 'active' : ''}`} onClick={() => setView('table')}>
-              <Icon name="list" size={14} /> Table
+            <button className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }} onClick={() => setModalOpen(true)}>
+              <Icon name="plus" size={14} /> New Project
             </button>
-          </div>
-          <button className="btn btn-primary btn-sm" onClick={() => setModalOpen(true)}>
-            <Icon name="plus" size={14} /> New Project
-          </button>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       <div className="row-between wrap" style={{ marginBottom: 20, gap: 12 }}>
         <div className="row wrap" style={{ gap: 6 }}>

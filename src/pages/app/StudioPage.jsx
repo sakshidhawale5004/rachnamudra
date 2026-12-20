@@ -81,6 +81,21 @@ export function StudioPage() {
       <div className="studio-layout">
         {/* Left Configuration Rail */}
         <aside className="studio-panel">
+          <div
+            style={{
+              padding: '16px 18px',
+              background: 'linear-gradient(135deg, #551304 0%, #9A3208 100%)',
+              color: '#fff',
+              borderBottom: '2px solid #EFA724',
+            }}
+          >
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '0.16em', color: '#F4C185', textTransform: 'uppercase' }}>
+              Design Studio Canvas
+            </div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, marginTop: 2 }}>
+              Rachnamudra Concept Lab
+            </div>
+          </div>
           <div className="studio-panel-section">
             <div className="row-between" style={{ marginBottom: 10 }}>
               <span style={{ fontWeight: 700, fontSize: 13.5 }}>Input Source</span>

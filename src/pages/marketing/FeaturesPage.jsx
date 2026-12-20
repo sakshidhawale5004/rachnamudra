@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { PageHero } from '../../components/PageHero.jsx';
 import { GoldRuleLabel, ContourLines } from '../../components/BrandMotifs.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
@@ -53,18 +54,25 @@ export function FeaturesPage() {
 
   return (
     <MarketingShell>
-      <section className="m-section" style={{ paddingBottom: 40, position: 'relative', overflow: 'hidden' }}>
+      <PageHero
+        variant="editorial"
+        crumb="Services & Process"
+        kicker="Our Four Pillars"
+        title="ARCHITECTURE, INTERIORS,"
+        accentWord="planning & execution."
+        subtitle="Design and build under one accountable studio led by Er. Rushikesh Pandurang Shitole — M.Tech Structure (Pursuing) · B.E. Civil."
+        image="/rooms/room-0-entry.jpg"
+        actions={
+          <>
+            <Link to="/contact" className="btn btn-lg btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}>Start a Brief</Link>
+            <Link to="/app/studio" className="btn btn-outline-light btn-lg btn-pill">Open Studio Canvas</Link>
+          </>
+        }
+      />
+
+      <section className="m-section" style={{ paddingBottom: 40, paddingTop: 48, position: 'relative', overflow: 'hidden' }}>
         <ContourLines position="top-right" color="#EFA724" opacity={0.28} />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="m-section-head center">
-            <GoldRuleLabel size={11} color="#9A3208">Our Four Pillars</GoldRuleLabel>
-            <h1 className="rm-chapter-title" style={{ marginTop: 14, color: '#141210' }}>
-              ARCHITECTURE. <span style={{ color: '#9A3208' }}>INTERIORS.</span>
-              <br />
-              PLANNING. <span style={{ color: '#9A3208' }}>EXECUTION.</span>
-            </h1>
-            <p className="m-lead">Design and build under one accountable studio led by Er. Rushikesh Pandurang Shitole.</p>
-          </div>
 
           <div className="row" style={{ justifyContent: 'center', marginBottom: 32 }}>
             <div className="tabs" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { CATALOG_ITEMS } from '../../data/catalogData.js';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
@@ -23,20 +24,20 @@ export function CatalogPage() {
   const altForQuick = quickItem ? CATALOG_ITEMS.find((c) => c.id === quickItem.swapId) : null;
 
   return (
-    <AppShell pageTitle="Furniture Catalog">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Shoppable Furniture Catalog</h1>
-          <p className="app-page-subtitle">{CATALOG_ITEMS.length} curated architectural pieces with verified dimensions and budget-friendly swaps.</p>
-        </div>
-        <div className="app-page-actions">
-          <div className="tabs">
+    <AppShell pageTitle="Material & FF&E Library">
+      <AppPageHero
+        kicker="Curated FF&E Sourcing"
+        title="Material & Furniture Library"
+        subtitle={`${CATALOG_ITEMS.length} architectural pieces with verified dimensions and instant budget-friendly swaps.`}
+        image="/rooms/room-3-kitchen.jpg"
+        actions={
+          <>
             {['All', 'Budget', 'Mid', 'Luxury'].map((t) => (
-              <button key={t} className={`tab ${tier === t ? 'active' : ''}`} onClick={() => setTier(t)}>{t}</button>
+              <button key={t} className={`btn btn-sm ${tier === t ? 'btn-inverse' : 'btn-outline-light'}`} onClick={() => setTier(t)}>{t}</button>
             ))}
-          </div>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       <div className="row-between wrap" style={{ marginBottom: 20, gap: 12 }}>
         <div className="row wrap" style={{ gap: 6 }}>

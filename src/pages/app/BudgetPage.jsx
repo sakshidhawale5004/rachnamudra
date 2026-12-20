@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { DonutChart, BarChart } from '../../components/MiniCharts.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
@@ -30,21 +31,21 @@ export function BudgetPage() {
   const potentialSavings = swapOpportunities.reduce((s, o) => s + o.savings, 0);
 
   return (
-    <AppShell pageTitle="Budget Estimator">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Budget Estimator &amp; Cost Breakdown</h1>
-          <p className="app-page-subtitle">Live estimates synced with your Spec Sheet ({cart.length} line items) for {activeProject?.name}.</p>
-        </div>
-        <div className="app-page-actions">
-          <div className="tabs">
+    <AppShell pageTitle="Cost Estimator">
+      <AppPageHero
+        kicker="Financial Planning"
+        title="Budget Estimator & Cost Breakdown"
+        subtitle={`Live estimates synced with your BOQ (${cart.length} line items) for ${activeProject?.name}.`}
+        image="/rooms/room-2-dining.jpg"
+        actions={
+          <>
             {['Budget', 'Balanced', 'Luxury'].map((t) => (
-              <button key={t} className={`tab ${tier === t ? 'active' : ''}`} onClick={() => setTier(t)}>{t}</button>
+              <button key={t} className={`btn btn-sm ${tier === t ? 'btn-inverse' : 'btn-outline-light'}`} onClick={() => setTier(t)}>{t}</button>
             ))}
-          </div>
-          <Link to="/app/shopping-list" className="btn btn-primary btn-sm">Open Spec Sheet</Link>
-        </div>
-      </div>
+            <Link to="/app/shopping-list" className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}>Open BOQ</Link>
+          </>
+        }
+      />
 
       <div className="grid-4" style={{ marginBottom: 22 }}>
         <div className="kpi-card">

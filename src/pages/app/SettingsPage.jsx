@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
 
@@ -10,13 +11,13 @@ export function SettingsPage() {
   const [notifs, setNotifs] = useState({ approvals: true, renders: true, budgets: true, digest: false });
 
   return (
-    <AppShell pageTitle="Workspace Settings">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Workspace Settings &amp; Billing</h1>
-          <p className="app-page-subtitle">Configure profile, studio units, notification rules, API integrations, and plan invoices.</p>
-        </div>
-      </div>
+    <AppShell pageTitle="Studio Settings">
+      <AppPageHero
+        kicker="Workspace Configuration"
+        title="Studio Settings & Billing"
+        subtitle="Configure profile, measurement units (ft/m), notification rules, API integrations, and invoices."
+        image="/rooms/room-4-suite.jpg"
+      />
 
       <div className="tabs" style={{ marginBottom: 22, flexWrap: 'wrap' }}>
         {[

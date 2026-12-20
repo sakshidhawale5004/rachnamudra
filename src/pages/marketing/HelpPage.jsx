@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { PageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
 
@@ -26,24 +27,28 @@ export function HelpPage() {
 
   return (
     <MarketingShell>
-      <section className="m-section" style={{ paddingBottom: 40 }}>
-        <div className="container">
-          <div className="m-section-head center">
-            <span className="eyebrow" style={{ justifyContent: 'center' }}>Help Center &amp; Docs</span>
-            <h1 className="m-display" style={{ fontSize: 'clamp(34px, 4.2vw, 52px)', marginTop: 10 }}>
-              How can we help you design today?
-            </h1>
-            <div className="input-with-icon" style={{ maxWidth: 480, margin: '24px auto 0' }}>
-              <Icon name="search" size={16} />
-              <input
-                className="input"
-                style={{ height: 46, borderRadius: 99, paddingLeft: 40 }}
-                placeholder="Search guides, floor plans, exports..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-            </div>
+      <PageHero
+        variant="spotlight"
+        crumb="Client Guide & FAQ"
+        kicker="Documentation"
+        title="How can we guide"
+        accentWord="your project?"
+        subtitle="Explore our studio portal tools, floor plan workflow, lighting studies, BOQ exports, and quick keyboard shortcuts."
+        actions={
+          <div className="input-with-icon" style={{ width: 'min(480px, 88vw)' }}>
+            <Icon name="search" size={16} />
+            <input
+              className="input"
+              style={{ height: 48, borderRadius: 99, paddingLeft: 42, background: '#fff' }}
+              placeholder="Search guides, floor plans, exports..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
           </div>
+        }
+      />
+      <section className="m-section" style={{ paddingTop: 40, paddingBottom: 40 }}>
+        <div className="container">
 
           <div className="grid-2" style={{ gap: 18 }}>
             {filtered.map(([icon, title, desc, to]) => (

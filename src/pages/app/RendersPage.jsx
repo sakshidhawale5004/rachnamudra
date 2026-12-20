@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link, useNavigate } from '../../router.jsx';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
@@ -17,18 +18,18 @@ export function RendersPage() {
   });
 
   return (
-    <AppShell pageTitle="Renders Gallery">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Renders &amp; Version History</h1>
-          <p className="app-page-subtitle">{renders.length} generated architectural renders across active rooms.</p>
-        </div>
-        <div className="app-page-actions">
-          <Link to="/app/studio" className="btn btn-primary btn-sm">
+    <AppShell pageTitle="Renders Archive">
+      <AppPageHero
+        kicker="4K Visual Library"
+        title="Renders & Version History"
+        subtitle={`${renders.length} generated architectural views archived across active projects.`}
+        image="/rooms/room-1-living.jpg"
+        actions={
+          <Link to="/app/studio" className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}>
             <Icon name="sparkles" size={14} /> New Render
           </Link>
-        </div>
-      </div>
+        }
+      />
 
       <div className="row wrap" style={{ gap: 6, marginBottom: 20 }}>
         {styles.map((s) => (

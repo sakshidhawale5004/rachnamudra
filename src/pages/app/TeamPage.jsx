@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { TEAM_MEMBERS } from '../../data/projectsData.js';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
@@ -35,18 +36,18 @@ export function TeamPage() {
   };
 
   return (
-    <AppShell pageTitle="Team & Roles">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Team &amp; Permissions</h1>
-          <p className="app-page-subtitle">{members.length} architects, engineers &amp; site leads at Rachnamudra Architectural Design &amp; Build.</p>
-        </div>
-        <div className="app-page-actions">
-          <button className="btn btn-primary btn-sm" onClick={() => setModalOpen(true)}>
+    <AppShell pageTitle="Studio Team">
+      <AppPageHero
+        kicker="Rachnamudra Practice"
+        title="Team & Permissions"
+        subtitle={`${members.length} architects, structural engineers & site leads at Rachnamudra Architectural Design & Build.`}
+        image="/rooms/room-0-entry.jpg"
+        actions={
+          <button className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }} onClick={() => setModalOpen(true)}>
             <Icon name="plus" size={14} /> Invite Member
           </button>
-        </div>
-      </div>
+        }
+      />
 
       <div className="card" style={{ marginBottom: 22 }}>
         <div className="table-wrap">

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { MATERIALS_LIBRARY, PALETTES } from '../../data/projectsData.js';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
@@ -13,18 +14,18 @@ export function MaterialsPage() {
   const list = cat === 'All' ? MATERIALS_LIBRARY : MATERIALS_LIBRARY.filter((m) => m.category === cat);
 
   return (
-    <AppShell pageTitle="Materials & Palettes">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Materials &amp; Palette Lab</h1>
-          <p className="app-page-subtitle">Curate architectural stone, timber, plaster, and textile specifications for your project.</p>
-        </div>
-        <div className="app-page-actions">
-          <button className="btn btn-primary btn-sm" onClick={() => toast(`Applied "${activePalette.name}" palette to active project`)}>
+    <AppShell pageTitle="Materials & Finishes">
+      <AppPageHero
+        kicker="Tactile Finish Studio"
+        title="Materials & Palette Lab"
+        subtitle="Curate architectural stone, timber, plaster, and textile specifications for your project."
+        image="/generated/material-flatlay.jpg"
+        actions={
+          <button className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }} onClick={() => toast(`Applied "${activePalette.name}" palette to active project`)}>
             Apply Active Palette
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Hero Flatlay + Active Harmony */}
       <div className="card" style={{ padding: 16, marginBottom: 24 }}>

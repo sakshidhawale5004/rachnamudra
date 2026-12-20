@@ -3,6 +3,7 @@ import { MarketingShell } from '../../components/MarketingShell.jsx';
 import Walkthrough from '../../components/Walkthrough.jsx';
 import { ContourLines, GoldRuleLabel, PosterMonogramLockup } from '../../components/BrandMotifs.jsx';
 import { BeforeAfterSlider } from '../../components/BeforeAfterSlider.jsx';
+import { IsometricPavilion3D, TiltCard3D } from '../../components/Spatial3D.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
 import { STUDIO } from '../../data/studio.js';
@@ -109,28 +110,59 @@ export function HomePage() {
 
           <div className="rm-service-grid">
             {DISCIPLINE_CARDS.map((card) => (
-              <Link key={card.title} to={card.to} className="rm-service-card">
-                <div className="aspect-16-10" style={{ borderRadius: 8 }}>
-                  <img src={card.image} alt={card.title} className="img-cover" />
-                </div>
-                <div className="rm-service-card-label">
-                  {card.dir === 'left' && (
-                    <span className="rm-service-arrow">
-                      <Icon name="chevronLeft" size={16} />
-                      <Icon name="chevronLeft" size={16} style={{ marginLeft: -10 }} />
-                    </span>
-                  )}
-                  <span>{card.title}</span>
-                  {card.dir === 'right' && (
-                    <span className="rm-service-arrow">
-                      <Icon name="chevronRight" size={16} />
-                      <Icon name="chevronRight" size={16} style={{ marginLeft: -10 }} />
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs muted" style={{ padding: '0 8px' }}>{card.desc}</p>
-              </Link>
+              <TiltCard3D key={card.title} intensity={6}>
+                <Link to={card.to} className="rm-service-card" style={{ height: '100%' }}>
+                  <div className="aspect-16-10" style={{ borderRadius: 8 }}>
+                    <img src={card.image} alt={card.title} className="img-cover" />
+                  </div>
+                  <div className="rm-service-card-label">
+                    {card.dir === 'left' && (
+                      <span className="rm-service-arrow">
+                        <Icon name="chevronLeft" size={16} />
+                        <Icon name="chevronLeft" size={16} style={{ marginLeft: -10 }} />
+                      </span>
+                    )}
+                    <span>{card.title}</span>
+                    {card.dir === 'right' && (
+                      <span className="rm-service-arrow">
+                        <Icon name="chevronRight" size={16} />
+                        <Icon name="chevronRight" size={16} style={{ marginLeft: -10 }} />
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs muted" style={{ padding: '0 8px' }}>{card.desc}</p>
+                </Link>
+              </TiltCard3D>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2b. Interactive 3D Architectural Massing Explorer */}
+      <section className="m-section" style={{ background: 'linear-gradient(155deg, #26120c 0%, #4a1507 52%, #180d09 100%)', color: '#faf8f5' }}>
+        <div className="container">
+          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
+            <div className="stack-lg">
+              <GoldRuleLabel size={11} color="#f4c185">3D Spatial Massing</GoldRuleLabel>
+              <h2 className="m-h2" style={{ color: '#fff' }}>
+                Inspect structure, light &amp; form in{' '}
+                <span className="font-editorial-italic" style={{ color: '#f4c185', fontWeight: 500, fontSize: '1.14em' }}>
+                  interactive 3D.
+                </span>
+              </h2>
+              <p style={{ color: 'rgba(250,248,245,0.82)', fontSize: 15.5, lineHeight: 1.65 }}>
+                Drag to orbit the architectural pavilion, jump between <strong>Isometric</strong>, <strong>Top Plan</strong>, and <strong>Elevation</strong>, or trigger <strong>Exploded</strong> view to examine the blueprint grid, oak floor deck, rust structural core, glazing envelope, and louvered roof slab.
+              </p>
+              <div className="row wrap" style={{ gap: 10 }}>
+                <Link to="/app/floor-plan" className="btn btn-lg btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}>
+                  Open 2D / 3D Planner
+                </Link>
+                <Link to="/enterprise" className="btn btn-outline-light btn-lg btn-pill">
+                  Explore Structural Process
+                </Link>
+              </div>
+            </div>
+            <IsometricPavilion3D dark />
           </div>
         </div>
       </section>

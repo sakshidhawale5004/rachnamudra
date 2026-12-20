@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { PageHero } from '../../components/PageHero.jsx';
+import { IsometricPavilion3D } from '../../components/Spatial3D.jsx';
 import { GoldRuleLabel } from '../../components/BrandMotifs.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
@@ -18,33 +20,31 @@ export function EnterprisePage() {
 
   return (
     <MarketingShell>
-      <section className="m-section" style={{ paddingBottom: 40 }}>
+      <PageHero
+        variant="mahogany"
+        crumb="Turnkey Execution"
+        kicker="Design & Build"
+        title="DESIGN & BUILD"
+        accentWord="UNDER ONE NAME."
+        subtitle="Our civil and execution teams build exactly what Rachnamudra draws — backed by M.Tech Structural supervision, transparent BOQ pricing, and clean handovers."
+        rightSlot={<IsometricPavilion3D dark />}
+        actions={
+          <>
+            <a
+              href={`https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent('Hello Rachnamudra, I want to schedule a site visit for turnkey execution.')}`}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-lg btn-pill"
+              style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}
+            >
+              Schedule Site Visit
+            </a>
+            <Link to="/app/projects" className="btn btn-outline-light btn-lg btn-pill">View Active Sites</Link>
+          </>
+        }
+      />
+      <section className="m-section" style={{ paddingTop: 48, paddingBottom: 40 }}>
         <div className="container">
-          <div className="grid-2" style={{ gap: 48, alignItems: 'center' }}>
-            <div>
-              <GoldRuleLabel size={11} color="#9A3208">Turnkey Execution</GoldRuleLabel>
-              <h1 className="rm-chapter-title" style={{ marginTop: 12, color: '#141210' }}>
-                DESIGN &amp; BUILD <span style={{ color: '#9A3208' }}>UNDER ONE NAME.</span>
-              </h1>
-              <p className="m-lead">
-                Our civil and execution teams build exactly what Rachnamudra draws — backed by M.Tech Structural supervision, transparent BOQ pricing, and clean milestone handovers.
-              </p>
-              <div className="row wrap" style={{ marginTop: 26, gap: 10 }}>
-                <a
-                  href={`https://wa.me/${STUDIO.whatsappNumber}?text=${encodeURIComponent('Hello Rachnamudra, I want to schedule a site visit for turnkey execution.')}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-accent btn-lg btn-pill"
-                >
-                  Schedule Site Visit
-                </a>
-                <Link to="/app/projects" className="btn btn-secondary btn-lg btn-pill">View Active Sites</Link>
-              </div>
-            </div>
-            <div className="aspect-16-10" style={{ borderRadius: 24, boxShadow: 'var(--shadow-lg)', border: '1px solid var(--border-subtle)' }}>
-              <img src="/generated/style-midcentury.jpg" alt="Completed turnkey interior lounge" className="img-cover" />
-            </div>
-          </div>
 
           <div className="grid-3" style={{ marginTop: 52, gap: 16 }}>
             {stages.map(([num, title, desc]) => (

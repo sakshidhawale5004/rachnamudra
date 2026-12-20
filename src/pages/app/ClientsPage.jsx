@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { CLIENTS } from '../../data/projectsData.js';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
@@ -18,17 +19,17 @@ export function ClientsPage() {
 
   return (
     <AppShell pageTitle="Clients & Approvals">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Clients &amp; Approval Portals</h1>
-          <p className="app-page-subtitle">Manage stakeholder sign-offs, shared review links, and room comments in one calm queue.</p>
-        </div>
-        <div className="app-page-actions">
-          <button className="btn btn-primary btn-sm" onClick={() => toast('Created new white-label client portal invite')}>
+      <AppPageHero
+        kicker="Client Relations"
+        title="Clients & Approval Portals"
+        subtitle="Manage stakeholder sign-offs, shared review links, and room comments in one calm queue."
+        image="/rooms/room-7-view.jpg"
+        actions={
+          <button className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }} onClick={() => toast('Created new client portal invite')}>
             <Icon name="plus" size={14} /> Share Portal Link
           </button>
-        </div>
-      </div>
+        }
+      />
 
       <div className="row wrap" style={{ gap: 6, marginBottom: 18 }}>
         {['All', 'Pending Approval', 'In Review', 'Feedback Sent', 'Approved'].map((st) => (

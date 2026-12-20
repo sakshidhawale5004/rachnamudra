@@ -3,6 +3,7 @@ import { RouterProvider, RouteOutlet, Link } from './router.jsx';
 import { WorkspaceProvider } from './data/workspaceStore.jsx';
 import { CommandPalette } from './components/CommandPalette.jsx';
 import { ToastContainer } from './components/Toast.jsx';
+import { PageLoader } from './components/PageLoader.jsx';
 import { MarketingShell } from './components/MarketingShell.jsx';
 
 // Public Marketing & Discovery (10 pages)
@@ -100,6 +101,7 @@ function NotFoundPage() {
 export default function App() {
   return (
     <WorkspaceProvider>
+      <PageLoader />
       <RouterProvider>
         <RouteOutlet routes={ROUTES} fallback={<NotFoundPage />} />
         <CommandPalette />

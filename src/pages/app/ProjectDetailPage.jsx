@@ -1,5 +1,6 @@
 import React from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link, useNavigate } from '../../router.jsx';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
@@ -11,28 +12,30 @@ export function ProjectDetailPage({ params }) {
 
   return (
     <AppShell pageTitle={project.name}>
-      <div className="app-page-header">
-        <div>
-          <Link to="/app/projects" className="row text-xs muted" style={{ gap: 5, marginBottom: 6 }}>
-            <Icon name="chevronLeft" size={13} /> Back to Projects
-          </Link>
-          <h1 className="app-page-title">{project.name}</h1>
-          <p className="app-page-subtitle">{project.client} · {project.location} · {project.style} · {project.sqft.toLocaleString()} sq ft</p>
-        </div>
-        <div className="app-page-actions">
-          <Link to="/app/floor-plan" className="btn btn-secondary btn-sm"><Icon name="floorplan" size={14} /> Floor Plan</Link>
-          <Link to="/app/compare" className="btn btn-secondary btn-sm"><Icon name="compare" size={14} /> Compare</Link>
-          <button
-            className="btn btn-primary btn-sm"
-            onClick={() => {
-              setStudioPreset({ image: project.cover, style: project.style });
-              navigate('/app/studio');
-            }}
-          >
-            <Icon name="sparkles" size={14} /> Open in Studio
-          </button>
-        </div>
-      </div>
+      <AppPageHero
+        backTo="/app/projects"
+        backLabel="Back to Projects"
+        kicker={`${project.style} · ${project.status}`}
+        title={project.name}
+        subtitle={`${project.client} · ${project.location} · ${project.sqft.toLocaleString()} sq ft`}
+        image={project.cover}
+        actions={
+          <>
+            <Link to="/app/floor-plan" className="btn btn-outline-light btn-sm"><Icon name="floorplan" size={14} /> Floor Plan</Link>
+            <Link to="/app/compare" className="btn btn-outline-light btn-sm"><Icon name="compare" size={14} /> Compare</Link>
+            <button
+              className="btn btn-sm btn-pill"
+              style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }}
+              onClick={() => {
+                setStudioPreset({ image: project.cover, style: project.style });
+                navigate('/app/studio');
+              }}
+            >
+              <Icon name="sparkles" size={14} /> Open in Studio
+            </button>
+          </>
+        }
+      />
 
       <div className="grid-4" style={{ marginBottom: 22 }}>
         <div className="kpi-card">

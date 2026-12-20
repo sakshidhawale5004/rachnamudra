@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
 
@@ -34,18 +35,18 @@ export function LightingPage() {
       : `rgba(176, 212, 255, ${(kelvin - 3500) / 14000})`;
 
   return (
-    <AppShell pageTitle="Lighting Simulator">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Lighting &amp; Atmosphere Simulator</h1>
-          <p className="app-page-subtitle">Scrub solar angle from dawn to night and dial architectural color temperature before ordering fixtures.</p>
-        </div>
-        <div className="app-page-actions">
-          <button className="btn btn-primary btn-sm" onClick={() => toast(`Saved lighting preset (${formatTime(hour)}, ${kelvin}K)`)}>
+    <AppShell pageTitle="Lighting Study">
+      <AppPageHero
+        kicker="Solar & Kelvin Calibration"
+        title="Lighting & Atmosphere Simulator"
+        subtitle="Scrub solar angle from dawn to night and dial architectural color temperature before ordering fixtures."
+        image="/rooms/room-4-suite.jpg"
+        actions={
+          <button className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }} onClick={() => toast(`Saved lighting preset (${formatTime(hour)}, ${kelvin}K)`)}>
             <Icon name="check" size={14} /> Save Preset
           </button>
-        </div>
-      </div>
+        }
+      />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.85fr) minmax(290px, 1fr)', gap: 20 }} className="light-split">
         <div className="card" style={{ padding: 14 }}>

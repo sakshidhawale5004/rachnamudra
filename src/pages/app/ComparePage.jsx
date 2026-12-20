@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell.jsx';
+import { AppPageHero } from '../../components/PageHero.jsx';
 import { BeforeAfterSlider } from '../../components/BeforeAfterSlider.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { useWorkspace } from '../../data/workspaceStore.jsx';
@@ -23,23 +24,23 @@ export function ComparePage() {
   const right = CONCEPTS.find((c) => c.id === rightId) || CONCEPTS[1];
 
   return (
-    <AppShell pageTitle="Side-by-Side Compare">
-      <div className="app-page-header">
-        <div>
-          <h1 className="app-page-title">Side-by-Side Comparison</h1>
-          <p className="app-page-subtitle">Compare baseline photos and style concepts across split slider, dual panel, or quad grid views.</p>
-        </div>
-        <div className="app-page-actions">
-          <div className="tabs">
-            <button className={`tab ${mode === 'split' ? 'active' : ''}`} onClick={() => setMode('split')}>Split Slider</button>
-            <button className={`tab ${mode === 'side' ? 'active' : ''}`} onClick={() => setMode('side')}>Side-by-Side</button>
-            <button className={`tab ${mode === 'quad' ? 'active' : ''}`} onClick={() => setMode('quad')}>Quad Grid</button>
-          </div>
-          <button className="btn btn-primary btn-sm" onClick={() => toast('Copied client voting link')}>
-            <Icon name="share" size={14} /> Share Vote Link
-          </button>
-        </div>
-      </div>
+    <AppShell pageTitle="Concept Compare">
+      <AppPageHero
+        kicker="Visual Revision Review"
+        title="Side-by-Side Comparison"
+        subtitle="Compare raw site shells and style revisions across split slider, dual panel, or quad grid views."
+        image="/generated/style-midcentury.jpg"
+        actions={
+          <>
+            <button className={`btn btn-sm ${mode === 'split' ? 'btn-inverse' : 'btn-outline-light'}`} onClick={() => setMode('split')}>Split</button>
+            <button className={`btn btn-sm ${mode === 'side' ? 'btn-inverse' : 'btn-outline-light'}`} onClick={() => setMode('side')}>Dual</button>
+            <button className={`btn btn-sm ${mode === 'quad' ? 'btn-inverse' : 'btn-outline-light'}`} onClick={() => setMode('quad')}>Quad</button>
+            <button className="btn btn-sm btn-pill" style={{ background: '#EFA724', color: '#141210', fontWeight: 700 }} onClick={() => toast('Copied client voting link')}>
+              <Icon name="share" size={14} /> Share Vote
+            </button>
+          </>
+        }
+      />
 
       {mode !== 'quad' && (
         <div className="card card-padded row-between wrap" style={{ marginBottom: 18, padding: '14px 18px', gap: 14 }}>

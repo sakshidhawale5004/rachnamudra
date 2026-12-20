@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import { PageHero } from '../../components/PageHero.jsx';
 import { GoldRuleLabel } from '../../components/BrandMotifs.jsx';
 import { Icon } from '../../components/Icons.jsx';
 import { Link } from '../../router.jsx';
@@ -53,15 +54,16 @@ export function PricingPage() {
 
   return (
     <MarketingShell>
-      <section className="m-section" style={{ paddingBottom: 40 }}>
+      <PageHero
+        variant="spotlight"
+        crumb="Packages & Fees"
+        kicker="Transparent Scopes"
+        title="Clear scopes."
+        accentWord="Honest delivery."
+        subtitle="Flexible architectural consultancy, bespoke interiors, or end-to-end turnkey design-and-build tailored to your site."
+      />
+      <section className="m-section" style={{ paddingTop: 44, paddingBottom: 40 }}>
         <div className="container">
-          <div className="m-section-head center">
-            <GoldRuleLabel size={11} color="#9A3208">Engagement Packages</GoldRuleLabel>
-            <h1 className="rm-chapter-title" style={{ marginTop: 12, color: '#141210' }}>
-              CLEAR SCOPES. <span style={{ color: '#9A3208' }}>HONEST DELIVERY.</span>
-            </h1>
-            <p className="m-lead">Flexible design consultancy or complete turnkey design-and-build tailored to your plot, flat, or commercial space.</p>
-          </div>
 
           <div className="grid-4" style={{ alignItems: 'stretch' }}>
             {PACKAGES.map((pkg) => (

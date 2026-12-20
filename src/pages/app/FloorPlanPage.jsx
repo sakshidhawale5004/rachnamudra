@@ -112,6 +112,21 @@ export function FloorPlanPage() {
       <div className="fp-layout">
         {/* Left Palette Rail */}
         <aside className="studio-panel">
+          <div
+            style={{
+              padding: '16px 18px',
+              background: 'linear-gradient(135deg, #26120c 0%, #7a2306 100%)',
+              color: '#fff',
+              borderBottom: '2px solid #EFA724',
+            }}
+          >
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '0.16em', color: '#F4C185', textTransform: 'uppercase' }}>
+              Spatial CAD Engine
+            </div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, marginTop: 2 }}>
+              2D Blueprint &amp; 3D Cutaway
+            </div>
+          </div>
           <div className="studio-panel-section">
             <div className="row-between" style={{ marginBottom: 10 }}>
               <span style={{ fontWeight: 700, fontSize: 13.5 }}>View Mode</span>
