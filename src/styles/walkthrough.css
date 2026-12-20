@@ -1,0 +1,370 @@
+/* ==========================================================================
+   Scroll-Driven Continuous Architectural Walkthrough Hero (video.mp4 style)
+   ========================================================================== */
+
+.walk-section {
+  position: relative;
+  height: calc(100vh + 7 * 110vh);
+  background: #141110;
+}
+
+.walk-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #181412;
+  perspective: 1200px;
+}
+
+.walk-frames {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.walk-frame {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform, opacity, filter;
+  user-select: none;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(1.03);
+  opacity: 0;
+}
+
+.walk-dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.65;
+}
+
+.walk-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(10, 9, 8, 0.62) 0%, rgba(10, 9, 8, 0) 24%, rgba(10, 9, 8, 0) 72%, rgba(10, 9, 8, 0.58) 100%),
+    radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 42%, rgba(12, 10, 8, 0.44) 100%);
+}
+
+.walk-side-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: background 0.3s ease;
+}
+
+.walk-stage .mono {
+  font-family: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11.5px;
+}
+
+.room-overlay {
+  position: absolute;
+  z-index: 5;
+  color: #fff;
+  max-width: min(88vw, 760px);
+  pointer-events: none;
+  will-change: opacity, transform;
+  text-shadow: 0 4px 36px rgba(0, 0, 0, 0.52), 0 1px 10px rgba(0, 0, 0, 0.34);
+}
+
+.room-overlay .kicker {
+  margin: 0 0 12px;
+  font-size: clamp(10.5px, 0.95vw, 12.5px);
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.room-overlay h1,
+.room-overlay h2 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 200;
+  text-transform: uppercase;
+  font-size: clamp(44px, 8vw, 126px);
+  letter-spacing: -0.028em;
+  line-height: 0.92;
+  margin: 0 0 22px;
+  color: #ffffff;
+  white-space: pre-line;
+}
+
+.room-overlay h1 {
+  font-weight: 200;
+  font-size: clamp(36px, 8.2vw, 134px);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.room-overlay .subtitle {
+  margin: 0;
+  font-size: clamp(10.5px, 0.95vw, 12.5px);
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.room-overlay.align-center {
+  left: 50%;
+  top: 50%;
+  text-align: center;
+  max-width: 94vw;
+  translate: -50% -50%;
+}
+
+.room-overlay.align-left {
+  left: clamp(20px, 5.2vw, 82px);
+  top: 24%;
+  text-align: left;
+}
+
+.room-overlay.align-right {
+  right: clamp(20px, 5.2vw, 82px);
+  top: 25%;
+  text-align: right;
+}
+
+.room-overlay.align-right-bottom {
+  right: clamp(20px, 5.2vw, 82px);
+  bottom: 16%;
+  text-align: right;
+}
+
+@media (max-width: 680px) {
+  .room-overlay.align-right,
+  .room-overlay.align-right-bottom,
+  .room-overlay.align-left {
+    left: 20px;
+    right: 20px;
+    text-align: left;
+    top: auto;
+    bottom: 20%;
+  }
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 26px;
+  translate: -50% 0;
+  color: rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+}
+
+.scroll-cue-line {
+  width: 1px;
+  height: 38px;
+  background: linear-gradient(180deg, #efa724, rgba(255, 255, 255, 0));
+  animation: cueDrop 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes cueDrop {
+  0% { transform: scaleY(0); transform-origin: top; }
+  48% { transform: scaleY(1); transform-origin: top; }
+  52% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Walk mini HUD controls */
+.walk-controls {
+  position: absolute;
+  z-index: 7;
+  left: clamp(18px, 3.2vw, 42px);
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.walk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(16, 13, 12, 0.42);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.walk-pill:hover,
+.walk-pill.active {
+  border-color: #efa724;
+  background: rgba(154, 50, 8, 0.36);
+  color: #f7c98b;
+}
+
+.walk-arrow {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+}
+
+.walk-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Right-edge room index rail */
+.walk-rail {
+  position: absolute;
+  z-index: 7;
+  right: clamp(14px, 2.2vw, 32px);
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.rail-item {
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.rail-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+}
+
+.rail-item:hover .rail-label,
+.rail-item.active .rail-label {
+  opacity: 0.94;
+  transform: translateX(0);
+}
+
+.rail-tick {
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+
+.rail-item:hover .rail-tick {
+  width: 28px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.rail-item.active .rail-tick {
+  width: 38px;
+  height: 1.5px;
+  background: #efa724;
+}
+
+@media (max-width: 720px) {
+  .walk-rail,
+  .walk-controls .walk-arrow,
+  .scroll-cue {
+    display: none;
+  }
+  .walk-controls {
+    bottom: 18px;
+  }
+}
+
+.walk-counter {
+  position: absolute;
+  z-index: 7;
+  right: clamp(18px, 3.2vw, 42px);
+  bottom: 26px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+}
+
+.walk-counter strong {
+  color: #efa724;
+  font-weight: 500;
+}
+
+.walk-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 8;
+}
+
+.walk-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #9a3208, #efa724);
+  transform-origin: left;
+  will-change: transform;
+}
+
+/* Transparent overlay navbar for the full-bleed walkthrough hero (video.mp4 look) */
+.m-nav.over-hero {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.m-nav.over-hero .m-nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.m-nav.over-hero .m-nav-link:hover,
+.m-nav.over-hero .m-nav-link.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.m-nav.over-hero .btn-icon,
+.m-nav.over-hero .btn-ghost {
+  color: rgba(255, 255, 255, 0.9);
+}
+.m-nav.over-hero .btn-icon:hover,
+.m-nav.over-hero .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}

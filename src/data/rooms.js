@@ -2,7 +2,7 @@ export const ROOMS = [
   {
     id: 'entry',
     index: '00',
-    kicker: 'Rachnamudra — Interior design',
+    kicker: 'Rachnamudra — Architectural Design & Build',
     navLabel: 'Entry',
     title: 'Rachnamudra',
     subtitle: 'A home, unfolding in one continuous walk',

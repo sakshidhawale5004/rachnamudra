@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { MarketingShell } from '../../components/MarketingShell.jsx';
+import Walkthrough from '../../components/Walkthrough.jsx';
 import { ContourLines, GoldRuleLabel, PosterMonogramLockup } from '../../components/BrandMotifs.jsx';
 import { BeforeAfterSlider } from '../../components/BeforeAfterSlider.jsx';
 import { Icon } from '../../components/Icons.jsx';
@@ -45,11 +46,16 @@ const SLIDER_PRESETS = [
 ];
 
 export function HomePage() {
+  const walkRef = useRef(null);
+  const [headerSolid, setHeaderSolid] = useState(false);
   const [activeSlide, setActiveSlide] = useState(SLIDER_PRESETS[0]);
 
   return (
-    <MarketingShell>
-      {/* 1. Poster-3 Diagonal Signature Hero */}
+    <MarketingShell transparentHero headerSolid={headerSolid}>
+      {/* 1. Continuous Scroll-Driven Dolly-Zoom Walkthrough Hero (video.mp4 style) */}
+      <Walkthrough walkRef={walkRef} onHeaderSolidChange={setHeaderSolid} />
+
+      {/* 2. Poster-3 Diagonal Rust & Gold Signature Disciplines Section */}
       <section className="rm-hero">
         <ContourLines position="top-left" color="#EFA724" opacity={0.32} />
         <ContourLines position="bottom-left" color="#EFA724" opacity={0.38} />
@@ -70,7 +76,7 @@ export function HomePage() {
 
             <div style={{ color: '#fff' }}>
               <div className="rm-gold-bar" />
-              <h1 className="rm-poster-headline">
+              <h2 className="rm-poster-headline">
                 YOUR SPACE.
                 <br />
                 <span className="warm">OUR EXPERTISE.</span>
@@ -78,7 +84,7 @@ export function HomePage() {
                 SEAMLESSLY
                 <br />
                 <span className="warm">DELIVERED.</span>
-              </h1>
+              </h2>
               <p style={{ color: 'rgba(250,248,245,0.88)', marginTop: 18, maxWidth: 480, fontSize: 15.5, lineHeight: 1.6 }}>
                 End-to-end architectural design, civil structural engineering, bespoke interiors, and on-site turnkey execution — under one name.
               </p>
@@ -101,7 +107,6 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* 4 Framed Poster-3 Discipline Cards */}
           <div className="rm-service-grid">
             {DISCIPLINE_CARDS.map((card) => (
               <Link key={card.title} to={card.to} className="rm-service-card">
@@ -130,7 +135,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. Poster-1 "A New Name. A New Chapter." Band */}
+      {/* 3. Poster-1 "A New Name. A New Chapter." Band */}
       <section className="rm-chapter-band">
         <ContourLines position="top-right" color="#EFA724" opacity={0.34} />
         <ContourLines position="bottom-left" color="#EFA724" opacity={0.22} />
@@ -192,42 +197,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. Architectural Walkthrough Video Showcase */}
-      <section className="m-section" style={{ paddingBottom: 42 }}>
-        <div className="container">
-          <div className="row-between wrap" style={{ marginBottom: 24, gap: 14 }}>
-            <div>
-              <GoldRuleLabel size={11} color="#9A3208">Walkthrough Film</GoldRuleLabel>
-              <h2 className="m-h2" style={{ marginTop: 10 }}>Experience the home in motion.</h2>
-            </div>
-            <Link to="/showcase" className="btn btn-secondary btn-pill">
-              Explore Full Portfolio <Icon name="arrowRight" size={14} />
-            </Link>
-          </div>
-          <div
-            style={{
-              borderRadius: 24,
-              overflow: 'hidden',
-              background: '#141210',
-              boxShadow: 'var(--shadow-lg)',
-              border: '1px solid rgba(154,50,8,0.14)',
-            }}
-          >
-            <video
-              src="/video.mp4"
-              poster="/rooms/room-0-entry.jpg"
-              controls
-              playsInline
-              muted
-              loop
-              style={{ width: '100%', display: 'block', maxHeight: 580, objectFit: 'cover' }}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* 4. Interactive Before / After Transformation Slider */}
-      <section className="m-section" style={{ paddingTop: 28 }}>
+      <section className="m-section" style={{ paddingTop: 56, paddingBottom: 36 }}>
         <div className="container">
           <div className="card" style={{ padding: 18, borderRadius: 24, boxShadow: 'var(--shadow-md)' }}>
             <div className="row-between wrap" style={{ padding: '4px 8px 16px', gap: 12 }}>

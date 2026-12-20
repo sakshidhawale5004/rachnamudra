@@ -54,7 +54,7 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
       const total = Math.max(1, section.offsetHeight - window.innerHeight);
       const progress = Math.min(Math.max(-rect.top / total, 0), 1);
       scrollTargetRef.current = progress * (N - 1);
-      onHeaderSolidChange(rect.bottom < 78);
+      onHeaderSolidChange?.(rect.bottom < 78);
     };
 
     const onPointerMove = (e) => {
@@ -309,6 +309,7 @@ export default function Walkthrough({ walkRef, onHeaderSolidChange }) {
               src={room.image}
               alt={`${room.title.replace('\n', ' ')} — ${room.subtitle}`}
               className="walk-frame"
+              style={i === 0 ? { opacity: 1, zIndex: 2 } : undefined}
               decoding="async"
               draggable={false}
             />

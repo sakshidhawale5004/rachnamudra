@@ -20,12 +20,13 @@ const RESOURCES_MENU = [
   { to: '/help', icon: 'help', title: 'Client Guide & FAQ', desc: 'How we take sites from sketch to key' },
 ];
 
-export function MarketingShell({ children }) {
+export function MarketingShell({ children, transparentHero = false, headerSolid = true }) {
   const { pathname } = useLocation();
   const { setCmdOpen } = useWorkspace();
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef(null);
+  const isOverHero = transparentHero && !headerSolid;
 
   useEffect(() => {
     const onDocClick = (e) => {
@@ -42,10 +43,24 @@ export function MarketingShell({ children }) {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-canvas)' }}>
-      <header className="m-nav" ref={navRef} style={{ borderBottom: '1px solid rgba(154,50,8,0.1)' }}>
+      <header
+        className={`m-nav ${isOverHero ? 'over-hero' : ''}`}
+        ref={navRef}
+        style={
+          isOverHero
+            ? undefined
+            : {
+                position: transparentHero ? 'fixed' : 'sticky',
+                top: 0,
+                left: 0,
+                right: 0,
+                borderBottom: '1px solid rgba(154,50,8,0.1)',
+              }
+        }
+      >
         <div className="container m-nav-inner">
           <Link to="/" ariaLabel="Rachnamudra Home">
-            <BrandLogo size={36} showTagline />
+            <BrandLogo size={36} showTagline inverse={isOverHero} />
           </Link>
 
           <nav className="m-nav-links" aria-label="Primary navigation">
