@@ -101,15 +101,22 @@ export function MaterialsGalleryPage() {
 
           <div className="grid-4" style={{ gap: 20 }}>
             {list.map((m) => (
-              <div key={m.id} className="card" style={{ overflow: 'hidden' }}>
+              <div key={m.id} className="card mat-specimen-card" style={{ overflow: 'hidden' }}>
                 <div
                   style={{
-                    height: 132,
-                    background: `linear-gradient(145deg, ${m.tone}, ${m.tone}d8)`,
+                    aspectRatio: '3 / 2',
+                    background: m.tone,
                     position: 'relative',
+                    overflow: 'hidden',
                     borderBottom: '1px solid var(--border-subtle)',
                   }}
                 >
+                  <img
+                    src={m.image}
+                    alt={`${m.name} — ${m.finish}`}
+                    className="img-cover mat-specimen-img"
+                    loading="lazy"
+                  />
                   <span className="badge badge-glass" style={{ position: 'absolute', top: 12, left: 12, fontSize: 10 }}>
                     {m.category}
                   </span>
@@ -131,6 +138,12 @@ export function MaterialsGalleryPage() {
       </section>
 
       <style>{`
+        .mat-specimen-img {
+          transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mat-specimen-card:hover .mat-specimen-img {
+          transform: scale(1.05);
+        }
         @media (max-width: 960px) {
           .mat-split {
             grid-template-columns: 1fr !important;
